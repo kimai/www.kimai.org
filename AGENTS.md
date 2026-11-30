@@ -166,8 +166,10 @@ The owner reviews all changes before commit, so agents do not need extra approva
 
 ## Branching And Commits
 
-Work is done directly on `main` unless prompted otherwise.
+Small changes can be done on `main`, for everything else a branch should be used.
 
 - Keep edits reviewable
 - Prefer small, focused diffs
 - Mention skipped verification when relevant
+- Commits may not contain the name of any AI Agent 
+- Do not mention Claude, Claude Code, Anthropic, Codex, Gemini, Qwen, ChatGPT, OpenAI, AI or any other product title 
