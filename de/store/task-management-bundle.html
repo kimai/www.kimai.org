@@ -12,11 +12,11 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://www.kimai.org/images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://www.kimai.org/images/icon_32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="https://www.kimai.org/images/icon_16x16.png">
-<title>Aufgaben-Planung – Kimai</title>
+<title>Aufgaben & Boards – Kimai</title>
 <link type="application/atom+xml" rel="alternate" href="/de/feed.xml" title="Kimai Time-Tracking" />
 <meta property="og:locale" content="de">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Aufgaben-Planung">
+<meta property="og:title" content="Aufgaben & Boards">
 <meta property="og:image" content="https://www.kimai.org/images/social-preview.webp">
 <meta property="og:description" content="">
 <link rel="alternate" hreflang="ca" href="https://www.kimai.org/ca/store/task-management-bundle.html">
@@ -50,7 +50,7 @@
     {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": "Aufgaben-Planung – Kimai",
+        "name": "Aufgaben & Boards – Kimai",
         "inLanguage": "de"
     }
 </script>
@@ -59,8 +59,8 @@
         "@context": "https://schema.org/",
         "@type": "Product",
         "sku": "task-management-bundle",
-        "name":"Aufgaben-Planung",
-        "description": "Aufgaben erstellen, starten/stoppen/pausieren, Benutzern und Teams zuweisen und darüber Zeiten erfassen — verwalte ToDo-Listen mit Kimai",
+        "name":"Aufgaben & Boards",
+        "description": "Aufgaben erstellen, starten/stoppen/pausieren, Benutzern und Teams zuweisen und darüber Zeiten erfassen — ToDo-Listen und Kanban-Boards mit Kimai verwalten",
         "url": "https://www.kimai.org/de/store/task-management-bundle.html",
         "image": [
             "https://www.kimai.org/images/apple-touch-icon.png"
@@ -344,8 +344,8 @@
         
         </div>
 
-        <h1>Aufgaben-Planung</h1>
-        <p class="fs-lg text-light opacity-70">Aufgaben erstellen, starten/stoppen/pausieren, Benutzern und Teams zuweisen und darüber Zeiten erfassen — verwalte ToDo-Listen mit Kimai</p>
+        <h1>Aufgaben & Boards</h1>
+        <p class="fs-lg text-light opacity-70">Aufgaben erstellen, starten/stoppen/pausieren, Benutzern und Teams zuweisen und darüber Zeiten erfassen — ToDo-Listen und Kanban-Boards mit Kimai verwalten</p>
 
         
         <div class="d-flex align-items-center">
@@ -453,83 +453,63 @@
             <div class="tab-content">
                 <div class="tab-pane fade show active" id="store-info" role="tabpanel">
 
-                    <p>A Kimai plugin, which allows you to plan your work and distribute tasks among your users and teams.
-It features two new dashboard widgets and a new “Task management” administration view.</p>
+                    
+<p>Ein Kimai-Plugin, mit dem Sie Ihre Arbeit planen und Aufgaben mit Ihren Benutzern und Teams teilen.
+Jede Aufgabe ist mit Ihrer Zeiterfassung verbunden: Sobald jemand an einer Aufgabe arbeitet, wird die Zeit in der Zeiterfassung gespeichert und dieser Aufgabe zugeordnet.
+Kunde, Projekt und Tätigkeit sowie Tags und Beschreibung werden ebenfalls in Ihren Zeiteintrag übernommen.</p>
 
-<h2 id="features">Features</h2>
+<h2 id="funktionen">Funktionen</h2>
 
-<p>Add “tasks” which are used to start and group timesheet records.</p>
+<p>Behalten Sie Ihre To-dos mit zwei Dashboard-Widgets im Blick, sehen Sie alle Aufgaben in einer Übersicht und organisieren Sie Ihre Arbeit visuell auf Aufgaben-Boards im Kanban-Stil.</p>
 
-<p>Each task has the following fields:</p>
-<ul>
-  <li>Title</li>
-  <li>Work description</li>
-  <li>End date (optional)</li>
-  <li>Time estimation (optional: if given, a progressbar for duration vs estimation will be shown in the listing page)</li>
-  <li>User (optional: if left empty, the task can be self-assigned from the “pending tasks” widget)</li>
-  <li>Team (optional: if given, only users from this team see this task and can assign it)</li>
-  <li>Customer (will be copied to the started timesheet)</li>
-  <li>Project (will be copied to the started timesheet)</li>
-  <li>Activity (will be copied to the started timesheet)</li>
-  <li>Description (will be copied to the started timesheet)</li>
-  <li>Tags (will be copied to the started timesheet)</li>
-  <li>List of comments (to share updates with others)</li>
-</ul>
+<div class="youtube-wrapper" style="max-width: 560px;">
+    <a class="youtube-consent" href="https://www.youtube.com/watch?v=uLAGAH1s2UU" target="_blank" rel="noopener" data-youtube-id="uLAGAH1s2UU" data-youtube-title="Tasks &amp; Boards" aria-label="Video abspielen: Tasks &amp; Boards">
+        <img class="youtube-consent-thumbnail" src="/images/video-thumbnails/tasks-boards.webp" alt="" loading="lazy" width="1280" height="720" />
+        <span class="youtube-consent-play" aria-hidden="true"><i class="bx bx-play"></i></span>
+        <span class="youtube-consent-notice">Klicken, um das Video von YouTube zu laden. Dabei werden Daten an Google übertragen.</span>
+    </a>
+</div>
 
-<p>Ships new reports:</p>
-<ul>
-  <li>List all users with the number of assigned tasks and progress (via estimation / logged duration)</li>
-  <li>List all teams with the number of assigned tasks and progress (via estimation / logged duration)</li>
-</ul>
+<h4 id="arbeit-planen-und-zeiten-an-einem-ort-erfassen">Arbeit planen und Zeiten an einem Ort erfassen</h4>
 
-<p>Users can log work time for tasks with drag &amp; drop support in the calendar view.</p>
+<p>Geben Sie einer Aufgabe einen kurzen Titel, beschreiben Sie, was zu tun ist, und verknüpfen Sie sie mit einem Kunden, einem Projekt und einer Tätigkeit.
+Startet jemand die Aufgabe mit einem Klick, überträgt Kimai diese Angaben zusammen mit Beschreibung und Tags in den neuen Zeiteintrag.
+Niemand muss sie noch einmal eingeben. Auf Wunsch fügen Sie eine Deadline und eine Zeitschätzung hinzu, und ein Fortschrittsbalken zeigt, wie viel der geschätzten Zeit bereits verbraucht ist.
+Aufgaben können neu angelegt werden oder direkt aus einem Kunden, Projekt oder einer Tätigkeit heraus, mit bereits ausgefüllten Angaben.</p>
 
-<p>Ships two new dashboard widgets (see screenshots):</p>
-<ul>
-  <li>The amount of rows in the dashboard widgets can be configured in the user-preferences</li>
-  <li>With the help of the dashboard widgets every user can manage their work</li>
-</ul>
+<h4 id="arbeit-im-team-verteilen">Arbeit im Team verteilen</h4>
 
-<p>You can configure the permissions in multiple ways:</p>
-<ul>
-  <li>First version: allows self-management by the user via the dashboard widgets, by assigning to pending tasks</li>
-  <li>Second version: only the “My tasks” widget will be shown, listing page is hidden from “normal users” and teamleads will  plan the work schedule (a list of tasks) for the users, who then use the widget to start/pause/stop their assigned tasks</li>
-  <li>Third version: Tasks are shared, pending tasks can be started and stopped by everyone/team members</li>
-</ul>
+<p>Weisen Sie eine Aufgabe einer Kollegin oder einem Kollegen zu, oder lassen Sie sie als wartende Aufgabe offen, die jedes Teammitglied übernehmen kann.
+Wenn Sie einer Aufgabe ein Team zuordnen, können nur Mitglieder dieses Teams sie sehen und übernehmen.
+Auf dem Dashboard zeigt „Meine Aufgaben“ alles, was Ihnen zugewiesen ist – bereit zum Starten, Pausieren oder Abschließen.
+„Wartende Aufgaben“ zeigt offene Arbeit, die darauf wartet, dass jemand sie übernimmt.
+Kommentare an jeder Aufgabe halten alle auf dem Laufenden, ohne lange E-Mail-Verläufe.</p>
 
-<p>A task can reach the <code class="language-plaintext highlighter-rouge">overdue</code> status, which means:</p>
-<ul>
-  <li>the task reached its end date without being finished</li>
-  <li>or the duration of all logged entries is higher than the estimation of the task</li>
-</ul>
+<h4 id="ihren-arbeitsablauf-auf-einen-blick-mit-kanban-boards">Ihren Arbeitsablauf auf einen Blick mit Kanban-Boards</h4>
 
-<p>Tasks which are <code class="language-plaintext highlighter-rouge">overdue</code> will be highlighted by a warning color.</p>
+<p>Aufgaben-Boards zeigen Ihre Aufgaben als Karten in Spalten, sodass Sie den Stand jedes Projekts auf einen Blick sehen.
+Jede Spalte kann ein Schritt in Ihrem Arbeitsablauf sein, ein Thema oder jede andere Kategorie, die Sie brauchen.
+Beginnen Sie mit „Zu erledigen“, „Wartend“, „In Arbeit“ und „Erledigt“, oder bauen Sie Ihren eigenen Prozess mit Schritten wie „Kundenprüfung“. Um eine Karte zu verschieben, ziehen Sie sie einfach in die nächste Spalte. Direkt auf der Karte können Sie die Zeiterfassung starten, einen Kommentar hinzufügen oder eine Aufgabe als erledigt markieren. Spaltenfarben und Aufgabenlimits helfen, Ordnung zu halten, und der Zähler wird rot, wenn eine Spalte mehr Aufgaben enthält als geplant.</p>
 
-<p>A task can be created from an Activity, pre-setting all possible values from the project and activity.</p>
+<h4 id="ein-board-für-jeden-zweck">Ein Board für jeden Zweck</h4>
 
-<p>Task can also be managed via the API.</p>
+<p>Erstellen Sie ein gemeinsames Board für Ihr Entwicklungsteam, eines für einen bestimmten Kunden und ein privates Board für Ihre persönlichen To-dos.
+Gemeinsame Boards können für alle sichtbar sein oder nur für ausgewählte Teams. Private Boards gehören nur Ihnen.
+Boards geben niemandem Zugriff auf mehr, als er oder sie sehen darf: Jeder Benutzer sieht nur die Karten der Aufgaben, die er sehen darf. Das Entfernen einer Karte oder das Löschen eines Boards löscht nie die Aufgabe selbst.</p>
 
-<p>API Documentation can be found in the <a href="/de/demo.html">Plugin demo</a>.</p>
+<h4 id="keine-deadline-mehr-verpassen">Keine Deadline mehr verpassen</h4>
 
-<h2 id="dashboard-widgets">Dashboard widgets</h2>
+<p>Wenn eine Aufgabe ihr Enddatum überschreitet oder mehr Zeit als geschätzt verbraucht, wird sie überfällig.
+Überfällige Aufgaben werden in der Aufgabenliste hervorgehoben, zeigen in den Dashboard-Widgets einen roten Status und erhalten auf den Boards eine rote Karte, damit Sie früh reagieren können.
+Berichte für Benutzer und Teams zeigen, wie viele Aufgaben jede Person hat und wie weit sie damit ist.</p>
 
-<p>This bundle ships two new dashboard widgets (see screenshots):</p>
+<h4 id="so-einrichten-wie-ihr-team-arbeitet">So einrichten, wie Ihr Team arbeitet</h4>
 
-<ul>
-  <li>My tasks widget</li>
-  <li>Pending tasks widget</li>
-</ul>
+<p>Der Administrator legt in den Rollen fest, wie mit Aufgaben gearbeitet wird. Benutzer können ihre eigene Arbeit organisieren, indem sie wartende Aufgaben übernehmen.
+Teamleiter können die Aufgaben für ihr Team planen, während Benutzer nur starten und stoppen, was ihnen zugewiesen ist.
+Oder Aufgaben werden geteilt, sodass jedes Teammitglied sie starten kann.</p>
 
-<p>With the help of these dashboard widgets every user can manage their work.</p>
-
-<h2 id="reports">Reports</h2>
-
-<p>This bundle ships two new report</p>
-
-<ul>
-  <li>My tasks</li>
-  <li>Team tasks</li>
-</ul>
+<p>Für Integrationen können Aufgaben auch über die API verwaltet werden.</p>
 
 
 
@@ -932,7 +912,7 @@ then either the directory has a wrong name (must be <strong>var/plugins/TaskMana
                     
                     <div class="swiper-slide store-screenshot-slide pb-3">
                         <figure class="figure store-screenshot-figure">
-                            <img src="/images/marketplace/tasks-screenshot.webp" class="figure-img img-fluid rounded-3 store-screenshot-image" alt="Screenshot">
+                            <img src="/images/marketplace/tasks/tasks-screenshot.webp" class="figure-img img-fluid rounded-3 store-screenshot-image" alt="Screenshot">
                             
                             <figcaption class="figure-caption text-center">Die Übersicht aller Aufgaben mit aufgezeichneter Zeit, dem Status und Benutzer- bzw. Teamzuweisung</figcaption>
                             
@@ -943,7 +923,7 @@ then either the directory has a wrong name (must be <strong>var/plugins/TaskMana
                     
                     <div class="swiper-slide store-screenshot-slide pb-3">
                         <figure class="figure store-screenshot-figure">
-                            <img src="/images/marketplace/tasks-create.webp" class="figure-img img-fluid rounded-3 store-screenshot-image" alt="Screenshot">
+                            <img src="/images/marketplace/tasks/tasks-create.webp" class="figure-img img-fluid rounded-3 store-screenshot-image" alt="Screenshot">
                             
                             <figcaption class="figure-caption text-center">Eine Aufgabe erlaubt die Konfiguration der folgenden Felder</figcaption>
                             
@@ -954,9 +934,53 @@ then either the directory has a wrong name (must be <strong>var/plugins/TaskMana
                     
                     <div class="swiper-slide store-screenshot-slide pb-3">
                         <figure class="figure store-screenshot-figure">
-                            <img src="/images/marketplace/tasks-widget.webp" class="figure-img img-fluid rounded-3 store-screenshot-image" alt="Screenshot">
+                            <img src="/images/marketplace/tasks/tasks-widget.webp" class="figure-img img-fluid rounded-3 store-screenshot-image" alt="Screenshot">
                             
                             <figcaption class="figure-caption text-center">Die neuen Dashboard-Widgets für zugewiesene und wartende Aufgaben</figcaption>
+                            
+                        </figure>
+                    </div>
+                
+                    
+                    
+                    <div class="swiper-slide store-screenshot-slide pb-3">
+                        <figure class="figure store-screenshot-figure">
+                            <img src="/images/marketplace/tasks/tasks-comments.webp" class="figure-img img-fluid rounded-3 store-screenshot-image" alt="Screenshot">
+                            
+                            <figcaption class="figure-caption text-center">Aufgaben kommentieren, um sich mit anderen Benutzern auszutauschen</figcaption>
+                            
+                        </figure>
+                    </div>
+                
+                    
+                    
+                    <div class="swiper-slide store-screenshot-slide pb-3">
+                        <figure class="figure store-screenshot-figure">
+                            <img src="/images/marketplace/tasks/board-kanban.webp" class="figure-img img-fluid rounded-3 store-screenshot-image" alt="Screenshot">
+                            
+                            <figcaption class="figure-caption text-center">Aufgaben als Karten hinzufügen und auf dem Board verschieben, um den Fortschritt zu zeigen</figcaption>
+                            
+                        </figure>
+                    </div>
+                
+                    
+                    
+                    <div class="swiper-slide store-screenshot-slide pb-3">
+                        <figure class="figure store-screenshot-figure">
+                            <img src="/images/marketplace/tasks/board-create.webp" class="figure-img img-fluid rounded-3 store-screenshot-image" alt="Screenshot">
+                            
+                            <figcaption class="figure-caption text-center">Boards erstellen und Reihenfolge, Farben oder Aufgabenlimits der Spalten ändern</figcaption>
+                            
+                        </figure>
+                    </div>
+                
+                    
+                    
+                    <div class="swiper-slide store-screenshot-slide pb-3">
+                        <figure class="figure store-screenshot-figure">
+                            <img src="/images/marketplace/tasks/tasks-report-user.webp" class="figure-img img-fluid rounded-3 store-screenshot-image" alt="Screenshot">
+                            
+                            <figcaption class="figure-caption text-center">Bericht über den Aufgabenfortschritt jedes Benutzers anzeigen</figcaption>
                             
                         </figure>
                     </div>

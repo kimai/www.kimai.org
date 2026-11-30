@@ -463,83 +463,63 @@
             <div class="tab-content">
                 <div class="tab-pane fade show active" id="store-info" role="tabpanel">
 
-                    <p>A Kimai plugin, which allows you to plan your work and distribute tasks among your users and teams.
-It features two new dashboard widgets and a new “Task management” administration view.</p>
+                    
+<p>A Kimai plugin to plan your work and share tasks among your users and teams.
+Every task is connected to your time tracking: whenever someone works on a task, the time is recorded in the timesheet and grouped under that task.
+Customer, project and activity as well as tags and description are copied in your timesheet too.</p>
 
 <h2 id="features">Features</h2>
 
-<p>Add “tasks” which are used to start and group timesheet records.</p>
+<p>Keep your to-dos at hand with two dashboard widgets, see every task in one view, and organize your work visually on Kanban-style task boards.</p>
 
-<p>Each task has the following fields:</p>
-<ul>
-  <li>Title</li>
-  <li>Work description</li>
-  <li>End date (optional)</li>
-  <li>Time estimation (optional: if given, a progressbar for duration vs estimation will be shown in the listing page)</li>
-  <li>User (optional: if left empty, the task can be self-assigned from the “pending tasks” widget)</li>
-  <li>Team (optional: if given, only users from this team see this task and can assign it)</li>
-  <li>Customer (will be copied to the started timesheet)</li>
-  <li>Project (will be copied to the started timesheet)</li>
-  <li>Activity (will be copied to the started timesheet)</li>
-  <li>Description (will be copied to the started timesheet)</li>
-  <li>Tags (will be copied to the started timesheet)</li>
-  <li>List of comments (to share updates with others)</li>
-</ul>
+<div class="youtube-wrapper" style="max-width: 560px;">
+    <a class="youtube-consent" href="https://www.youtube.com/watch?v=uLAGAH1s2UU" target="_blank" rel="noopener" data-youtube-id="uLAGAH1s2UU" data-youtube-title="Tasks &amp; Boards" aria-label="Воспроизвести видео: Tasks &amp; Boards">
+        <img class="youtube-consent-thumbnail" src="/images/video-thumbnails/tasks-boards.webp" alt="" loading="lazy" width="1280" height="720" />
+        <span class="youtube-consent-play" aria-hidden="true"><i class="bx bx-play"></i></span>
+        <span class="youtube-consent-notice">Нажмите, чтобы загрузить видео с YouTube. Данные будут переданы в Google.</span>
+    </a>
+</div>
 
-<p>Ships new reports:</p>
-<ul>
-  <li>List all users with the number of assigned tasks and progress (via estimation / logged duration)</li>
-  <li>List all teams with the number of assigned tasks and progress (via estimation / logged duration)</li>
-</ul>
+<h4 id="plan-your-work-and-track-time-in-one-place">Plan your work and track time in one place</h4>
 
-<p>Users can log work time for tasks with drag &amp; drop support in the calendar view.</p>
+<p>Give a task a short title, describe what needs to be done, and connect it to a customer, project and activity.
+When someone starts the task with one click, Kimai copies these details to the new timesheet entry, together with the description and tags.
+Nobody has to fill them in again. Add a deadline and a time estimate if you like, and a progress bar shows how much of the estimate has already been used.
+Tasks can be created from scratch or right from a customer, project or activity, with the details already filled in.</p>
 
-<p>Ships two new dashboard widgets (see screenshots):</p>
-<ul>
-  <li>The amount of rows in the dashboard widgets can be configured in the user-preferences</li>
-  <li>With the help of the dashboard widgets every user can manage their work</li>
-</ul>
+<h4 id="share-work-across-your-team">Share work across your team</h4>
 
-<p>You can configure the permissions in multiple ways:</p>
-<ul>
-  <li>First version: allows self-management by the user via the dashboard widgets, by assigning to pending tasks</li>
-  <li>Second version: only the “My tasks” widget will be shown, listing page is hidden from “normal users” and teamleads will  plan the work schedule (a list of tasks) for the users, who then use the widget to start/pause/stop their assigned tasks</li>
-  <li>Third version: Tasks are shared, pending tasks can be started and stopped by everyone/team members</li>
-</ul>
+<p>Assign a task to a colleague, or leave it open as a pending task that anyone on the team can pick up.
+If you give a task a team, only members of that team can see it and take it over.
+On the dashboard, “My tasks” lists everything assigned to you, ready to start, pause or complete.
+“Pending tasks” lists open work waiting for someone to claim it.
+Comments on each task keep everyone up to date without long email threads.</p>
 
-<p>A task can reach the <code class="language-plaintext highlighter-rouge">overdue</code> status, which means:</p>
-<ul>
-  <li>the task reached its end date without being finished</li>
-  <li>or the duration of all logged entries is higher than the estimation of the task</li>
-</ul>
+<h4 id="see-your-workflow-at-a-glance-with-kanban-boards">See your workflow at a glance with Kanban boards</h4>
 
-<p>Tasks which are <code class="language-plaintext highlighter-rouge">overdue</code> will be highlighted by a warning color.</p>
+<p>Task boards show your tasks as cards in columns, so you can see the state of every project at a glance.
+Each column can be a step in your workflow, a topic or any category you need.
+Start with To do, Waiting, In progress and Done, or build your own process with steps like “Client review”. Moving a card is as easy as dragging it to the next column. You can start tracking time, add a comment or mark a task as done right on the card. Column colors and task limits help keep things in order, and the counter turns red when a column holds more tasks than planned.</p>
 
-<p>A task can be created from an Activity, pre-setting all possible values from the project and activity.</p>
+<h4 id="a-board-for-every-purpose">A board for every purpose</h4>
 
-<p>Task can also be managed via the API.</p>
+<p>Create a shared board for your development team, one for a specific client, and a private board for your personal to-dos.
+Shared boards can be visible to everyone or only to selected teams. Private boards stay yours alone.
+Boards never give anyone access to more than they’re allowed to see: each user only sees the cards for tasks they are permitted to view. Removing a card or deleting a board never deletes the task itself.</p>
 
-<p>API Documentation can be found in the <a href="/ru/demo.html">Plugin demo</a>.</p>
+<h4 id="never-miss-a-deadline">Never miss a deadline</h4>
 
-<h2 id="dashboard-widgets">Dashboard widgets</h2>
+<p>When a task goes past its end date, or uses more time than estimated, it becomes overdue.
+Overdue tasks are highlighted in the task list, show a red status in the dashboard widgets and get a red card on the boards, so you can react early.
+Reports for users and teams show how many tasks each person has and how far along they are.</p>
 
-<p>This bundle ships two new dashboard widgets (see screenshots):</p>
+<h4 id="set-it-up-the-way-your-team-works">Set it up the way your team works</h4>
 
-<ul>
-  <li>My tasks widget</li>
-  <li>Pending tasks widget</li>
-</ul>
+<p>The administrator decides in the Roles how tasks are handled. Users can organize their own work by picking up pending tasks.
+Team leads can plan the tasks for their team, while users simply start and stop what’s assigned to them.
+Or tasks can be shared, so every team member can start them.</p>
 
-<p>With the help of these dashboard widgets every user can manage their work.</p>
-
-<h2 id="reports">Reports</h2>
-
-<p>This bundle ships two new report</p>
-
-<ul>
-  <li>My tasks</li>
-  <li>Team tasks</li>
-</ul>
+<p>For integrations, tasks can also be managed through the API.</p>
 
 
 
@@ -942,7 +922,7 @@ then either the directory has a wrong name (must be <strong>var/plugins/TaskMana
                     
                     <div class="swiper-slide store-screenshot-slide pb-3">
                         <figure class="figure store-screenshot-figure">
-                            <img src="/images/marketplace/tasks-screenshot.webp" class="figure-img img-fluid rounded-3 store-screenshot-image" alt="Screenshot">
+                            <img src="/images/marketplace/tasks/tasks-screenshot.webp" class="figure-img img-fluid rounded-3 store-screenshot-image" alt="Screenshot">
                             
                             <figcaption class="figure-caption text-center">Новая страница администрирования с обзором всех задач с отслеживаемыми временем, статусом и назначениями</figcaption>
                             
@@ -953,7 +933,7 @@ then either the directory has a wrong name (must be <strong>var/plugins/TaskMana
                     
                     <div class="swiper-slide store-screenshot-slide pb-3">
                         <figure class="figure store-screenshot-figure">
-                            <img src="/images/marketplace/tasks-create.webp" class="figure-img img-fluid rounded-3 store-screenshot-image" alt="Screenshot">
+                            <img src="/images/marketplace/tasks/tasks-create.webp" class="figure-img img-fluid rounded-3 store-screenshot-image" alt="Screenshot">
                             
                             <figcaption class="figure-caption text-center">При создании или обновлении задачи вы можете вводить эти поля</figcaption>
                             
@@ -964,9 +944,45 @@ then either the directory has a wrong name (must be <strong>var/plugins/TaskMana
                     
                     <div class="swiper-slide store-screenshot-slide pb-3">
                         <figure class="figure store-screenshot-figure">
-                            <img src="/images/marketplace/tasks-widget.webp" class="figure-img img-fluid rounded-3 store-screenshot-image" alt="Screenshot">
+                            <img src="/images/marketplace/tasks/tasks-widget.webp" class="figure-img img-fluid rounded-3 store-screenshot-image" alt="Screenshot">
                             
                             <figcaption class="figure-caption text-center">Новые виджеты панели управления для назначенных и ожидающих задач</figcaption>
+                            
+                        </figure>
+                    </div>
+                
+                    
+                    
+                    <div class="swiper-slide store-screenshot-slide pb-3">
+                        <figure class="figure store-screenshot-figure">
+                            <img src="/images/marketplace/tasks/tasks-comments.webp" class="figure-img img-fluid rounded-3 store-screenshot-image" alt="Screenshot">
+                            
+                        </figure>
+                    </div>
+                
+                    
+                    
+                    <div class="swiper-slide store-screenshot-slide pb-3">
+                        <figure class="figure store-screenshot-figure">
+                            <img src="/images/marketplace/tasks/board-kanban.webp" class="figure-img img-fluid rounded-3 store-screenshot-image" alt="Screenshot">
+                            
+                        </figure>
+                    </div>
+                
+                    
+                    
+                    <div class="swiper-slide store-screenshot-slide pb-3">
+                        <figure class="figure store-screenshot-figure">
+                            <img src="/images/marketplace/tasks/board-create.webp" class="figure-img img-fluid rounded-3 store-screenshot-image" alt="Screenshot">
+                            
+                        </figure>
+                    </div>
+                
+                    
+                    
+                    <div class="swiper-slide store-screenshot-slide pb-3">
+                        <figure class="figure store-screenshot-figure">
+                            <img src="/images/marketplace/tasks/tasks-report-user.webp" class="figure-img img-fluid rounded-3 store-screenshot-image" alt="Screenshot">
                             
                         </figure>
                     </div>
