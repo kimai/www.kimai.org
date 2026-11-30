@@ -59,9 +59,9 @@ Visible for all user with `task_start` and either one of `task_assign` or `task_
 
 A task is always in one of the following states:
 
-- `pending`
-- `work in progress`
-- `done`
+- `pending` – means that the task is open and not assigned to any user
+- `work in progress` – means that at there is at least one timesheet recorded for this task
+- `done`– means that the task was marked as complete
  
 ## Task actions
 
