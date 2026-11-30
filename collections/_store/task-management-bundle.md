@@ -1,5 +1,5 @@
 ---
-title: Task planning
+title: Tasks & Boards
 type: featured
 ---
 
