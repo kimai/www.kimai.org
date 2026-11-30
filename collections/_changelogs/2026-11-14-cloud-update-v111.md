@@ -31,5 +31,5 @@ Watch the new [How-To Video on YouTube](https://youtu.be/WorSyqKa3D0) to learn m
 **News**
 
 - We added a [How-To Video about custom export templates](https://youtu.be/Jw2lNhal7s4)
-- A Kimai user from Italy shared his [E-Invoicing story on our blog](https://www.kimai.org/en/stories/solidic-gmbh)
-- We have setup a [public Roadmap](https://www.kimai.org/en/blog/2026/roadmap-website) and invite you to participate
+- A Kimai user from Italy shared his [E-Invoicing story on our blog]({% link _posts/en/2026-11-10-solidic.md %})
+- We have setup a [public Roadmap]({% link _posts/en/2026-10-22-roadmap-website.md %}) and invite you to participate
