@@ -1,0 +1,13 @@
+{%- comment -%}
+    Formats an integer with the thousands separator of the current page language,
+    e.g. {% include number.html number=7500 %} => 7,500 (en) or 7.500 (de)
+{%- endcomment -%}
+{%- assign _separator = site.data[page.lang].translation.thousands-separator | default: ',' -%}
+{%- assign _number = include.number | plus: 0 | append: '' -%}
+{%- assign _digits = _number | split: '' -%}
+{%- for _digit in _digits -%}
+    {%- assign _remaining = _digits.size | minus: forloop.index -%}
+    {%- assign _group = _remaining | modulo: 3 -%}
+    {{- _digit -}}
+    {%- if _remaining > 0 and _group == 0 -%}{{- _separator -}}{%- endif -%}
+{%- endfor -%}

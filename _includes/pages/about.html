@@ -1,0 +1,235 @@
+{% assign about_t = site.data[page.lang].translation.about %}
+{% assign team = "kevinpapst,nikita,valentina" | split: "," %}
+{% assign faces = site.data.testimonials | where_exp: "item", "item.tags contains 'Faces'" | where_exp: "item", "item.avatar != ''" | sample: 5 %}
+{% capture demo_url %}{% link _pages/{{ page.lang }}/demo.md %}{% endcapture %}
+
+{% comment %} ---------- Hero with key numbers ---------- {% endcomment %}
+<section class="about-hero">
+    <div class="container">
+        <p class="eyebrow mb-3">{{ about_t.hero.eyebrow }}</p>
+        <h1 class="page-title display-4 mb-5">{{ about_t.hero.title }}</h1>
+
+        <ul class="about-stats list-unstyled row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 mb-5" aria-label="{{ about_t.stats.label | escape }}">
+            <li class="col">
+                <div class="about-stat card h-100">
+                    <div class="d-flex about-faces" aria-hidden="true">
+                        {% for testimonial in faces %}
+                        <img src="/images/testimonials/{{ testimonial.avatar }}" class="rounded-circle" width="48" height="48" alt="">
+                        {% endfor %}
+                    </div>
+                    <span class="about-stat-value">{% include number.html number=site.kimai_customers %}+</span>
+                    <span class="about-stat-label">{{ about_t.stats.customers }}</span>
+                </div>
+            </li>
+            <li class="col">
+                <div class="about-stat card h-100">
+                    <span class="about-stat-icon" aria-hidden="true"><i class="bx bx-time-five"></i></span>
+                    <span class="about-stat-value">
+                        <span class="visually-hidden">{% include number.html number=site.kimai_timesheets %}+</span>
+                        <span aria-hidden="true"><span data-about-count="{{ site.kimai_timesheets }}" data-lang="{{ page.lang | replace: '_', '-' }}">{% include number.html number=site.kimai_timesheets %}</span><span class="about-plus">+</span></span>
+                    </span>
+                    <span class="about-stat-label">{{ about_t.stats.timesheets }}</span>
+                </div>
+            </li>
+            <li class="col">
+                <div class="about-stat card h-100">
+                    <span class="about-stat-icon about-stat-icon-flag" aria-hidden="true">
+                        <svg width="34" height="24" viewBox="0 0 30 20"><rect width="30" height="20" rx="2" fill="#c8102e"></rect><rect y="6.667" width="30" height="6.667" fill="#ffffff"></rect></svg>
+                    </span>
+                    <span class="about-stat-value">{{ about_t.stats.country }}</span>
+                    <span class="about-stat-label">{{ about_t.stats.country-text }}</span>
+                </div>
+            </li>
+            <li class="col">
+                <div class="about-stat card h-100">
+                    <span class="about-stat-icon" aria-hidden="true"><i class="bx bx-globe"></i></span>
+                    <span class="about-stat-value">40+</span>
+                    <span class="about-stat-label">{{ about_t.stats.languages }}</span>
+                </div>
+            </li>
+        </ul>
+
+        <div class="about-intro fs-lg mb-4">
+            {{ about_t.hero.intro | markdownify }}
+        </div>
+        <div class="d-flex flex-wrap gap-3">
+            {% include link-cloud-start.html classes="btn btn-primary btn-lg" %}
+            <a href="{{ demo_url }}" class="btn btn-outline-primary btn-lg">{{ about_t.hero.demo }}</a>
+        </div>
+    </div>
+</section>
+
+{% comment %} ---------- Our journey ---------- {% endcomment %}
+<section class="about-section">
+    <div class="container">
+        <h2 class="h1 mb-5">{{ about_t.journey.title }}</h2>
+        <ol class="about-journey steps steps-sm steps-horizontal-lg list-unstyled mb-0">
+            {% for item in about_t.journey.items %}
+            <li class="step">
+                <div class="step-number"><div class="step-number-inner"></div></div>
+                <div class="step-body">
+                    <span class="about-journey-year">{{ item.year }}</span>
+                    <p class="about-journey-text mb-0">{{ item.text }}</p>
+                </div>
+            </li>
+            {% endfor %}
+        </ol>
+    </div>
+</section>
+
+{% comment %} ---------- Our values ---------- {% endcomment %}
+<section class="about-section about-values">
+    <div class="container">
+        <h2 class="h1 mb-5">{{ about_t.values.title }}</h2>
+        <div class="about-values-grid">
+            {% assign values = "pricing:bx-purchase-tag-alt,ideas:bx-git-branch,privacy:bx-check-shield,giving:bx-heart" | split: "," %}
+            {% for value in values %}
+            {% assign value_parts = value | split: ":" %}
+            {% assign value_key = value_parts[0] %}
+            <div class="about-value">
+                <span class="about-value-icon" aria-hidden="true"><i class="bx {{ value_parts[1] }}"></i></span>
+                <h3 class="h5 about-value-title">{{ about_t.values[value_key].title }}</h3>
+                <p class="mb-0">{{ about_t.values[value_key].text }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% comment %} ---------- Kimai around the world ---------- {% endcomment %}
+{% capture map_teams %}{% include number.html number=site.kimai_customers %}{% endcapture %}
+{% include pages/about-customer.html split=true text=about_t.map.text teams=map_teams %}
+
+{% comment %} ---------- Who stands behind Kimai ---------- {% endcomment %}
+<section class="about-section about-team" aria-labelledby="about-team-title">
+    <div class="container">
+        <h2 class="h1 mb-5" id="about-team-title">{{ about_t.team.title }}</h2>
+
+        <div class="swiper about-team-swiper" id="about-team" aria-roledescription="carousel" aria-label="{{ about_t.team.label | escape }}" data-swiper-options='{
+            "slidesPerView": 1,
+            "spaceBetween": 24,
+            "rewind": true,
+            "navigation": {
+                "prevEl": "#about-team-prev",
+                "nextEl": "#about-team-next"
+            }
+        }'>
+            <div class="swiper-wrapper" aria-live="polite">
+                {% for username in team %}
+                {% assign member = site.data.developer[username] %}
+                {% assign member_t = about_t.team.members[username] %}
+                <div class="swiper-slide h-auto" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ forloop.length }}">
+                    <div class="about-team-card">
+                        <img src="{{ member.image }}" class="about-team-photo" alt="{{ member.name | escape }}" loading="lazy">
+                        <div class="about-team-body">
+                            <span class="about-team-counter">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }} / {% if forloop.length < 10 %}0{% endif %}{{ forloop.length }}</span>
+                            <h3 class="h2 text-light mb-0">{{ member.name }}</h3>
+                            {% if member_t.role %}<span class="about-team-role">{{ member_t.role }}</span>{% endif %}
+                            {% if member_t.bio and member_t.bio != '' %}<p class="about-team-bio mb-0">{{ member_t.bio }}</p>{% endif %}
+                            <div class="about-team-links">
+                                {% if member.homepage %}<a href="{{ member.homepage }}" target="_blank" rel="noopener"><i class="bx bx-home" aria-hidden="true"></i>{{ about_t.team.website }}</a>{% endif %}
+                                {% if member.github %}<a href="{{ member.github }}" target="_blank" rel="noopener"><i class="bx bxl-github" aria-hidden="true"></i>GitHub</a>{% endif %}
+                                {% if member.linkedin %}<a href="{{ member.linkedin }}" target="_blank" rel="noopener"><i class="bx bxl-linkedin" aria-hidden="true"></i>LinkedIn</a>{% endif %}
+                                {% if member.mastodon %}<a href="{{ member.mastodon }}" target="_blank" rel="me noopener"><i class="bx bxl-mastodon" aria-hidden="true"></i>Mastodon</a>{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between gap-3 mt-4">
+            <div class="d-flex gap-2">
+                {% for username in team %}
+                {% assign member = site.data.developer[username] %}
+                <button type="button" class="about-team-thumb" data-about-team-slide="{{ forloop.index0 }}" aria-label="{{ about_t.team.show | replace: '%name%', member.name | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+                    <img src="{{ member.image }}" class="rounded-circle" alt="" width="46" height="46" loading="lazy">
+                </button>
+                {% endfor %}
+            </div>
+            <div class="d-flex gap-2">
+                <button type="button" id="about-team-prev" class="btn btn-icon rounded-circle about-team-prev" aria-label="{{ about_t.team.previous | escape }}">
+                    <i class="bx bx-chevron-left fs-4" aria-hidden="true"></i>
+                </button>
+                <button type="button" id="about-team-next" class="btn btn-icon btn-primary rounded-circle" aria-label="{{ about_t.team.next | escape }}">
+                    <i class="bx bx-chevron-right fs-4" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% comment %} ---------- Built by many hands ---------- {% endcomment %}
+<section class="about-section">
+    <div class="container">
+        <h2 class="h1 mb-4">{{ about_t.thanks.title }}</h2>
+        <p class="fs-lg about-intro mb-5">{{ about_t.thanks.intro }}</p>
+        <ul class="about-thanks list-unstyled mb-0">
+            {% for item in about_t.thanks.items %}
+            <li><strong>{{ item.who | replace: '%count%', site.data['customer-map'].countries.size }}</strong>, {{ item.why }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+{% comment %} ---------- Call to action ---------- {% endcomment %}
+<section class="container pb-5 mb-md-3 mb-lg-5">
+    <div class="about-cta text-center">
+        <h2 class="h1 text-light mb-4">{{ about_t.cta.title }}</h2>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            {% include link-cloud-start.html classes="btn btn-light btn-lg" %}
+            <a href="{{ demo_url }}" class="btn btn-outline-light btn-lg">{{ about_t.hero.demo }}</a>
+        </div>
+    </div>
+</section>
+
+<script>
+(function () {
+    // count up the timesheets once the number becomes visible
+    const counter = document.querySelector('[data-about-count]');
+    const target = counter === null ? NaN : parseInt(counter.dataset.aboutCount, 10);
+    // keep the server rendered number if the value is missing or animations are not wanted
+    if (target > 0 && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const format = new Intl.NumberFormat(counter.dataset.lang);
+        const duration = 2400;
+        counter.textContent = format.format(0);
+        const observer = new IntersectionObserver((entries) => {
+            if (!entries[0].isIntersecting) {
+                return;
+            }
+            observer.disconnect();
+            const start = performance.now();
+            const step = (now) => {
+                const progress = Math.min(1, (now - start) / duration);
+                counter.textContent = format.format(Math.round(target * (1 - Math.pow(1 - progress, 3))));
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    counter.parentElement.classList.add('about-count-done');
+                }
+            };
+            requestAnimationFrame(step);
+        });
+        observer.observe(counter);
+    }
+
+    // connect the team thumbnails with the slider, Swiper is initialized by the main bundle
+    document.addEventListener('DOMContentLoaded', () => {
+        const slider = document.getElementById('about-team');
+        if (slider === null || slider.swiper === undefined) {
+            return;
+        }
+        const swiper = slider.swiper;
+        const thumbs = document.querySelectorAll('[data-about-team-slide]');
+        thumbs.forEach((thumb) => {
+            thumb.addEventListener('click', () => swiper.slideTo(parseInt(thumb.dataset.aboutTeamSlide, 10)));
+        });
+        swiper.on('slideChange', () => {
+            thumbs.forEach((thumb) => {
+                thumb.setAttribute('aria-pressed', parseInt(thumb.dataset.aboutTeamSlide, 10) === swiper.activeIndex ? 'true' : 'false');
+            });
+        });
+    });
+})();
+</script>

@@ -17,6 +17,35 @@
     {% endfor %}
 {% endfor %}
 
+{% comment %} include.split: heading, text and legend on the left, map on the right (used on the about page) {% endcomment %}
+{% if include.split %}
+{% assign map_teams = include.teams | default: site.kimai_customers %}
+{% assign map_text = include.text | default: t.subtitle %}
+<section class="about-section about-map" id="world-map">
+	<div class="container">
+		<figure class="world-map-figure world-map-split row align-items-center gy-5 gx-lg-5 mb-0" data-world-map data-src="/images/world-map-%projection%.svg" data-projection="miller" data-dataset="{{ datasets.first }}" data-lang="{{ page.lang }}" data-label="{{ t.title | escape }}">
+			<figcaption class="col-lg-4">
+				<h2 class="h1 mb-4">{{ t.title }}</h2>
+				<p class="fs-lg mb-4">{{ map_text | replace: '%count%', map.countries.size | replace: '%teams%', map_teams }}</p>
+				<ul class="list-unstyled world-map-legend mb-0">
+					{% for level in map.levels %}
+					<li><span class="world-map-swatch" data-level="{{ level }}" aria-hidden="true"><i class="bx {% if level == 1 %}bx-user{% else %}bx-group{% endif %}"></i></span><span data-level-label="{{ level }}">{% if level == 1 %}{{ t.level_one }}{% else %}{{ t.level_many | replace: '%count%', level }}{% endif %}</span></li>
+					{% endfor %}
+				</ul>
+			</figcaption>
+			<div class="col-lg-8">
+				<div class="world-map-stage">
+					<div class="world-map-canvas" data-world-map-canvas></div>
+					<div class="tooltip bs-tooltip-top world-map-tooltip" role="tooltip" aria-hidden="true" data-world-map-tooltip>
+						<div class="tooltip-arrow"></div>
+						<div class="tooltip-inner"></div>
+					</div>
+				</div>
+			</div>
+		</figure>
+	</div>
+</section>
+{% else %}
 <section class="pb-5 pt-md-1 pt-lg-4 pt-xl-5 mb-5" id="world-map">
 	<div class="container py-2 py-md-3 py-lg-4 py-xl-5">
 		<div class="mt-4 py-2 pb-sm-3 pb-md-4 pb-lg-5 mx-auto text-center title-header">
@@ -65,6 +94,7 @@
 		</figure>
 	</div>
 </section>
+{% endif %}
 
 <script type="application/json" id="world-map-data">{{ map | jsonify }}</script>
 <script>
