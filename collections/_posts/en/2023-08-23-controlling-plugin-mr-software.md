@@ -27,7 +27,7 @@ On top of that, they also offered:
 - RecordBook for apprentices
 
 I don't know yet what happens to their iOs and Android apps ... I hope that they are not discontinued as well.
-But if, there is Kimai mobile for [iOS]({% link _store/{{ page.lang }}/cloudrizon-kimai-mobile-app-ios.md %}) and [Android]({% link _store/{{ page.lang }}/cloudrizon-kimai-mobile-app-android.md %}y) as replacement.
+But if, there is [Kimai Mobile]({% link _store/{{ page.lang }}/cloudrizon-kimai-mobile-app.md %}) for iOS and Android as replacement.
 
 ### What does this mean for you?
 

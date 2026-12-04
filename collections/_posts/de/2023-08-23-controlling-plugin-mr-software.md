@@ -27,7 +27,7 @@ Darüber hinaus boten sie auch an:
 - Berichtsheft für Auszubildende
 
 Ich weiß noch nicht, was mit ihren iOS- und Android-Apps passiert ... Ich hoffe, dass sie nicht auch eingestellt werden.
-Aber falls doch, gibt es Kimai Mobile für [iOS]({% link _store/{{ page.lang }}/cloudrizon-kimai-mobile-app-ios.md %}) und [Android]({% link _store/{{ page.lang }}/cloudrizon-kimai-mobile-app-android.md %}y) als Ersatz.
+Aber falls doch, gibt es [Kimai Mobile]({% link _store/{{ page.lang }}/cloudrizon-kimai-mobile-app.md %}) für iOS und Android als Ersatz.
 
 ### Was bedeutet das für Sie?
 

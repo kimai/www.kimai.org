@@ -78,6 +78,14 @@ shopping: article
     {% assign isFree = true %}
 {% endif %}
 
+{% if page.type == 'app' %}
+    {% if settings.in-app == 'subscription' %}
+        {% assign pricing = site.data[page.lang].translation.in-app-subscription %}
+    {% elsif settings.in-app == 'purchase' %}
+        {% assign pricing = site.data[page.lang].translation.in-app-purchase %}
+    {% endif %}
+{% endif %}
+
 {% assign showInstallation = false %}
 {% assign showCompatibility = false %}
 {% assign compatibleWithTwo = false %}
@@ -198,6 +206,26 @@ shopping: article
                             </ul>
                             {% endcomment %}
 
+                            {% if page.type == 'app' %}
+                            <div class="h2 mb-4">
+                                <span class="text-nowrap">{{ pricing }}</span>
+                            </div>
+
+                            <div class="d-grid gap-3">
+                                {% if settings.app-store %}
+                                <a class="btn btn-dark btn-lg btn-buy" href="{{ settings.app-store }}" target="_blank" rel="noopener"><i class="bx bxl-apple fs-4 me-2"></i> App Store</a>
+                                {% endif %}
+                                {% if settings.play-store %}
+                                <a class="btn btn-dark btn-lg btn-buy" href="{{ settings.play-store }}" target="_blank" rel="noopener"><i class="bx bxl-play-store fs-4 me-2"></i> Google Play</a>
+                                {% endif %}
+                                {% if settings.download %}
+                                <a class="btn btn-outline-secondary btn-lg btn-buy" href="{{ settings.download }}" target="_blank" rel="noopener"><i class="bx bx-download fs-4 me-2"></i> {{ site.data[page.lang].translation.download-btn }}</a>
+                                {% endif %}
+                                {% if settings.github %}
+                                <a class="btn btn-outline-secondary btn-lg btn-buy" href="{{ settings.github }}" target="_blank" rel="noopener"><i class="bx bxl-github fs-4 me-2"></i> GitHub</a>
+                                {% endif %}
+                            </div>
+                            {% else %}
                             <div class="h2 d-flex align-items-center mb-4">
                                 <span class="text-nowrap">{{ pricing }}</span>
                                 <small class="text-muted fs-xl fw-normal ms-2">
@@ -217,7 +245,7 @@ shopping: article
                             {% endif %}
 
                             <div class="row align-items-center mb-3">
-                                <a class="btn btn-success btn-lg w-100 btn-buy" href="{{ buyLink }}" target="_blank"><i class="{{ buyBtnIcon }} me-2"></i> {{ buyTitle }}</a>
+                                <a class="btn btn-success btn-lg w-100 btn-buy" href="{{ buyLink }}" target="_blank"><i class="{{ buyBtnIcon }} fs-4 me-2"></i> {{ buyTitle }}</a>
                             </div>
 
                             {% if isFree == false %}
@@ -243,6 +271,7 @@ shopping: article
                                     </a>
                                 </div>
                             </div>
+                            {% endif %}
                             {% endif %}
 
                         </div>
@@ -423,9 +452,11 @@ shopping: article
                     <h2 class="h1 text-light">{{ site.data[page.lang].translation.faq.title }}</h2>
                     <p class="fs-xl text-light opacity-70 mb-2">{{ site.data[page.lang].translation.faq.intro }}</p>
                 </div>
+                {% comment %}
                 <div class="card-footer border-0 w-100 pt-0 p-4 p-lg-2">
                     <a class="btn btn-primary btn-lg shadow-primary" href="#buy-item-card"><i class="{{ buyBtnIcon }} me-2"></i> {{ buyTitle }}</a>
                 </div>
+                {% endcomment %}
             </div>
         </div>
         <div class="col-md-7">
