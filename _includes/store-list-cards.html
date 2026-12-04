@@ -45,6 +45,16 @@
             {% endfor %}
         </div>
         <div class="card-footer d-flex align-items-center fs-sm text-muted py-4">
+            {% if product.type == 'app' and settings.in-app %}
+            <div class="d-flex align-items-center me-4 text-nowrap">
+                <i class="bx bx-mobile fs-xl me-1"></i>
+                {% if settings.in-app == 'subscription' %}
+                    {{ site.data[page.lang].translation.in-app-subscription }}
+                {% else %}
+                    {{ site.data[page.lang].translation.in-app-purchase }}
+                {% endif %}
+            </div>
+            {% else %}
             {% unless settings.price == nil and settings.subscription == nil %}
             <div class="d-flex align-items-center me-4 text-nowrap">
             {% if settings.subscription != nil %}
@@ -59,6 +69,7 @@
             {% endif %}
             </div>
             {% endunless %}
+            {% endif %}
             <div class="d-flex align-items-center text-nowrap text-truncate">
                 <i class="bx bx-user fs-xl me-1"></i>
                 {{ developer.name }}
