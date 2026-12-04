@@ -63,6 +63,7 @@ Customers from the following countries must provide a document proving they are 
 
 Due to international tax regulations, we currently cannot provide service in the following countries:
 
+- BR = Brazil
 - IL = Israel
 - PK = Pakistan
 - UY = Uruguay
