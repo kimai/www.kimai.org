@@ -10,7 +10,7 @@ Kimai Mobile for iOS was launched by Cloudrizon GmbH: a game-changing time track
 
 ## The new iOS application
 
-Cloudrizon GmbH is excited to announce that [Kimai Mobile]({% link _store/{{ page.lang }}/cloudrizon-kimai-mobile-app-ios.md %}) is now available for the first time in the [Apple Store](https://apps.apple.com/us/app/kimai-mobile/id1563933145). 
+Cloudrizon GmbH is excited to announce that [Kimai Mobile]({% link _store/{{ page.lang }}/cloudrizon-kimai-mobile-app.md %}) is now available for the first time in the `App Store`.
 Kimai Mobile is a time tracking application that seamlessly integrates with Kimai Time Tracker Server. 
 The App offers users the convenience of managing multiple workspaces simultaneously, enabling efficient time logging for various projects and clients. All time tracking data is securely saved on the self-hosted Kimai Server, ensuring data privacy and accessibility.  
 
@@ -18,7 +18,7 @@ The App offers users the convenience of managing multiple workspaces simultaneou
 
 Kimai Mobile customers highly value the software's effortless integration with their existing Kimai Backend Server. 
 Setting up the application becomes a breeze with API password login, providing users with quick access to their time tracking data. 
-Moreover, the availability of Kimai Mobile on both [PlayStore](https://play.google.com/store/apps/details?id=de.cloudrizon.kimaimobile&pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1&pli=1) and [AppStore](https://apps.apple.com/us/app/kimai-mobile/id1563933145) caters to a diverse user base, accommodating different device preferences seamlessly.  
+Moreover, the availability of Kimai Mobile on both `PlayStore` and `App Store` caters to a diverse user base, accommodating different device preferences seamlessly.  
 
 ### Regulatory compliance and reliable time tracking  
 
@@ -33,9 +33,8 @@ Data safety is prioritized through the implementation of the Server Client Archi
 
 ### Continuous improvement and future features  
 
-Since its launch, [Kimai Mobile](https://www.kimaimobile.com/) has already received several updates, including the introduction of offline mode, dark mode, and additional language options. 
+Since its launch, [Kimai Mobile]({% link _store/{{ page.lang }}/cloudrizon-kimai-mobile-app.md %}) has already received several updates, including the introduction of offline mode, dark mode, and additional language options. 
 Cloudrizon GmbH remains dedicated to improving the application by adding new features and enhancing its overall stability, delivering an ever evolving and exceptional user experience. 
-Stay informed about upcoming features by checking the [website](https://www.kimaimobile.com/features/).  
 
 {% include image.html src="/images/news/Kimai-Mobile-with-offline.webp" title="Kimai Mobile app screenshot" %}
 
