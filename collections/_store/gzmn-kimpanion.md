@@ -1,5 +1,5 @@
 ---
-title: Kimpanion — iPhone and iPad
+title: Kimpanion — iPhone, iPad and Mac
 type: app
 ---
 
