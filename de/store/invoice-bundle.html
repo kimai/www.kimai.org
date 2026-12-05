@@ -522,26 +522,129 @@ required attributes like <code class="language-plaintext highlighter-rouge">Comp
   <li><code class="language-plaintext highlighter-rouge">EN16931</code> (CII)</li>
   <li><code class="language-plaintext highlighter-rouge">EN16931</code> (UBL)</li>
   <li><code class="language-plaintext highlighter-rouge">Extended</code> (CII)</li>
-  <li><code class="language-plaintext highlighter-rouge">Extended</code> (UBL)</li>
   <li><code class="language-plaintext highlighter-rouge">Peppol</code> (UBL) <strong>beta</strong></li>
   <li><code class="language-plaintext highlighter-rouge">XRechnung 3.0</code> (CII)</li>
   <li><code class="language-plaintext highlighter-rouge">XRechnung 3.0</code> (UBL)</li>
 </ul>
 
-<p>Kimai also support generating hybrid formats:</p>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">ZUGFeRD</code> (PDF/A)</li>
-  <li><code class="language-plaintext highlighter-rouge">Factur-X</code> (PDF/A</li>
-</ul>
+<p>Kimai also supports the hybrid formats <code class="language-plaintext highlighter-rouge">ZUGFeRD</code> and <code class="language-plaintext highlighter-rouge">Factur-X</code> (PDF/A-3 with embedded XML), see <a href="#hybrid-pdf-zugferd--factur-x">Hybrid PDF</a> below.</p>
 
 <figure class="d-block figure mb-3" style="max-width: 100%">
     <img src="/images/blog/e-invoicing-eu-profiles.webp" class="figure-img img-fluid rounded border border-primary border-3 p-2" />
     <figcaption class="figure-caption">Supported E-Invoice Profiles</figcaption>
 </figure>
 
-<p>The e-invoice XML is always generated side by side to the original invoice document, no matter if that is PDF or e.g. Word, and the XML can be downloaded. 
-If a hybrid format is chosen, the invoice document must be a PDF. 
-The invoice will then be generated as a <code class="language-plaintext highlighter-rouge">PDF/A + associated files + additional XMP RDF</code> (for <code class="language-plaintext highlighter-rouge">ZUGFeRD</code> and <code class="language-plaintext highlighter-rouge">Factur-X</code>).</p>
+<p>The e-invoice XML is always generated side by side to the original invoice document, no matter if that is PDF or e.g. Word, and the XML can be downloaded.</p>
+
+<h3 id="cii-or-ubl">CII or UBL?</h3>
+
+<p><code class="language-plaintext highlighter-rouge">CII</code> and <code class="language-plaintext highlighter-rouge">UBL</code> are two different XML formats (syntaxes) for the same European e-invoice standard <code class="language-plaintext highlighter-rouge">EN 16931</code>. 
+Both contain the same invoice data, only the XML structure is different. 
+In most cases, your customer decides which format they can receive.</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th> </th>
+      <th>CII</th>
+      <th>UBL</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Full name</td>
+      <td>UN/CEFACT Cross Industry Invoice</td>
+      <td>OASIS Universal Business Language</td>
+    </tr>
+    <tr>
+      <td>Often used in</td>
+      <td>Germany, France</td>
+      <td>Peppol network, Belgium, Netherlands, Scandinavia</td>
+    </tr>
+    <tr>
+      <td>Hybrid PDF (<code class="language-plaintext highlighter-rouge">ZUGFeRD</code> / <code class="language-plaintext highlighter-rouge">Factur-X</code>)</td>
+      <td>Yes</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>Peppol</td>
+      <td>No</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>XRechnung (German public sector)</td>
+      <td>Yes</td>
+      <td>Yes</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Our recommendation:</p>
+<ul>
+  <li>Your customer asks for a specific format: use that format</li>
+  <li>You send invoices through the Peppol network: use <code class="language-plaintext highlighter-rouge">Peppol (UBL)</code></li>
+  <li>Your customer has no preference, or you want to send a PDF that also contains the e-invoice: use a <code class="language-plaintext highlighter-rouge">CII</code> profile</li>
+  <li><code class="language-plaintext highlighter-rouge">EN16931</code> covers all required data of the European standard. Only use <code class="language-plaintext highlighter-rouge">Extended</code> (CII only) if your customer asks for it</li>
+  <li>German public authorities usually require <code class="language-plaintext highlighter-rouge">XRechnung</code>, read their requirements to choose between <code class="language-plaintext highlighter-rouge">CII</code> and <code class="language-plaintext highlighter-rouge">UBL</code></li>
+</ul>
+
+<h3 id="hybrid-pdf-zugferd--factur-x">Hybrid PDF (ZUGFeRD / Factur-X)</h3>
+
+<p>A hybrid invoice is a PDF that people can read, with the e-invoice XML embedded as a file attachment, so that software can process it. 
+<code class="language-plaintext highlighter-rouge">ZUGFeRD</code> (Germany) and <code class="language-plaintext highlighter-rouge">Factur-X</code> (France) are the same standard with different names: <code class="language-plaintext highlighter-rouge">ZUGFeRD 2.x</code> is identical to <code class="language-plaintext highlighter-rouge">Factur-X 1.0</code>.</p>
+
+<p>Kimai creates a hybrid invoice when:</p>
+<ul>
+  <li>the invoice template uses a PDF document (file extension <code class="language-plaintext highlighter-rouge">.pdf.twig</code>) and</li>
+  <li>an <code class="language-plaintext highlighter-rouge">E-Invoice</code> profile is selected in the invoice template</li>
+</ul>
+
+<p>Kimai then creates the invoice as <code class="language-plaintext highlighter-rouge">PDF/A-3B</code> and embeds the XML. Other document types (e.g. Word or Spreadsheet) don’t contain the XML, you can download the XML separately.</p>
+
+<p>The result depends on the profile:</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Profile</th>
+      <th>Embedded file</th>
+      <th>Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">EN16931</code> (CII)</td>
+      <td><code class="language-plaintext highlighter-rouge">factur-x.xml</code></td>
+      <td><code class="language-plaintext highlighter-rouge">ZUGFeRD</code> / <code class="language-plaintext highlighter-rouge">Factur-X</code> invoice with profile <code class="language-plaintext highlighter-rouge">EN 16931</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Extended</code> (CII)</td>
+      <td><code class="language-plaintext highlighter-rouge">factur-x.xml</code></td>
+      <td><code class="language-plaintext highlighter-rouge">ZUGFeRD</code> / <code class="language-plaintext highlighter-rouge">Factur-X</code> invoice with profile <code class="language-plaintext highlighter-rouge">EXTENDED</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">XRechnung 3.0</code> (CII)</td>
+      <td><code class="language-plaintext highlighter-rouge">xrechnung.xml</code></td>
+      <td><code class="language-plaintext highlighter-rouge">ZUGFeRD</code> invoice with profile <code class="language-plaintext highlighter-rouge">XRECHNUNG</code></td>
+    </tr>
+    <tr>
+      <td>All <code class="language-plaintext highlighter-rouge">UBL</code> profiles</td>
+      <td><code class="language-plaintext highlighter-rouge">invoice.xml</code></td>
+      <td><code class="language-plaintext highlighter-rouge">PDF/A-3B</code> with embedded XML, <strong>not</strong> a <code class="language-plaintext highlighter-rouge">ZUGFeRD</code> / <code class="language-plaintext highlighter-rouge">Factur-X</code> invoice</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>For <code class="language-plaintext highlighter-rouge">CII</code> profiles, Kimai writes the ZUGFeRD / Factur-X metadata (XMP) into the PDF. 
+This metadata tells the receiving software that the PDF contains an e-invoice, and which profile it uses, so the invoice can be imported automatically.</p>
+
+<p>The <code class="language-plaintext highlighter-rouge">ZUGFeRD</code> and <code class="language-plaintext highlighter-rouge">Factur-X</code> standards only allow <code class="language-plaintext highlighter-rouge">CII</code>. 
+That’s why Kimai doesn’t add this metadata for <code class="language-plaintext highlighter-rouge">UBL</code> profiles, and the receiving software will usually not find the XML automatically. 
+If you want to send a hybrid PDF, use a <code class="language-plaintext highlighter-rouge">CII</code> profile.
+If your customer needs <code class="language-plaintext highlighter-rouge">UBL</code>, send the XML file instead, either alone or together with the PDF.</p>
+
+<p>The receiving software reads the data from the XML, not from the PDF. 
+Make sure that your PDF template shows the same data as the XML (e.g. amounts, tax rates, dates and invoice number).</p>
 
 <h3 id="payment-type">Payment type</h3>
 
@@ -1365,27 +1468,27 @@ And you probably need to prefix them with <code class="language-plaintext highli
     <div class="nav order-md-2 mb-3 mb-md-0">
         
     
-    <a target="_blank" href="https://github.com/kimai/kimai" class="btn btn-icon btn-secondary btn-github rounded-circle me-3" aria-label="GitHub">
+    <a target="_blank" rel="nofollow external" href="https://github.com/kimai/kimai" class="btn btn-icon btn-secondary btn-github rounded-circle me-3" aria-label="GitHub">
         <i class="bx bxl-github"></i>
     </a>
 
     
-    <a target="_blank" href="https://www.youtube.com/@kimai_org" class="btn btn-icon btn-secondary btn-youtube rounded-circle me-3" aria-label="YouTube">
+    <a target="_blank" rel="nofollow external" href="https://www.youtube.com/@kimai_org" class="btn btn-icon btn-secondary btn-youtube rounded-circle me-3" aria-label="YouTube">
         <i class="bx bxl-youtube"></i>
     </a>
 
     
-    <a target="_blank" href="https://www.linkedin.com/company/kimai-org/" class="btn btn-icon btn-secondary btn-linkedin rounded-circle me-3" aria-label="LinkedIn">
+    <a target="_blank" rel="nofollow external" href="https://www.linkedin.com/company/kimai-org/" class="btn btn-icon btn-secondary btn-linkedin rounded-circle me-3" aria-label="LinkedIn">
         <i class="bx bxl-linkedin"></i>
     </a>
 
     
-    <a target="_blank" href="https://www.reddit.com/r/kimai/" class="btn btn-icon btn-secondary btn-reddit rounded-circle me-3" aria-label="reddit">
+    <a target="_blank" rel="nofollow external" href="https://www.reddit.com/r/kimai/" class="btn btn-icon btn-secondary btn-reddit rounded-circle me-3" aria-label="reddit">
         <i class="bx bxl-reddit"></i>
     </a>
 
     
-    <a target="_blank" href="https://phpc.social/@kimai" class="btn btn-icon btn-secondary btn-messenger rounded-circle me-3" aria-label="Mastodon">
+    <a target="_blank" rel="nofollow external" href="https://phpc.social/@kimai" class="btn btn-icon btn-secondary btn-messenger rounded-circle me-3" aria-label="Mastodon">
         <i class="bx bxl-mastodon"></i>
     </a>
 
