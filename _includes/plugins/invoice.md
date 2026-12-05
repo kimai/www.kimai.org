@@ -46,20 +46,69 @@ Support for EU e-invoices with the following profiles is added:
 - `EN16931` (CII)
 - `EN16931` (UBL)
 - `Extended` (CII)
-- `Extended` (UBL)
 - `Peppol` (UBL) **beta**
 - `XRechnung 3.0` (CII)
 - `XRechnung 3.0` (UBL)
 
-Kimai also support generating hybrid formats: 
-- `ZUGFeRD` (PDF/A)
-- `Factur-X` (PDF/A
+Kimai also supports the hybrid formats `ZUGFeRD` and `Factur-X` (PDF/A-3 with embedded XML), see [Hybrid PDF](#hybrid-pdf-zugferd--factur-x) below.
 
 {% include image.html src="/images/blog/e-invoicing-eu-profiles.webp" title="Supported E-Invoice Profiles" %}
 
 The e-invoice XML is always generated side by side to the original invoice document, no matter if that is PDF or e.g. Word, and the XML can be downloaded. 
-If a hybrid format is chosen, the invoice document must be a PDF. 
-The invoice will then be generated as a `PDF/A + associated files + additional XMP RDF` (for `ZUGFeRD` and `Factur-X`). 
+
+### CII or UBL?
+
+`CII` and `UBL` are two different XML formats (syntaxes) for the same European e-invoice standard `EN 16931`. 
+Both contain the same invoice data, only the XML structure is different. 
+In most cases, your customer decides which format they can receive. 
+
+|                                     | CII                              | UBL                                               |
+|-------------------------------------|----------------------------------|---------------------------------------------------|
+| Full name                           | UN/CEFACT Cross Industry Invoice | OASIS Universal Business Language                 |
+| Often used in                       | Germany, France                  | Peppol network, Belgium, Netherlands, Scandinavia |
+| Hybrid PDF (`ZUGFeRD` / `Factur-X`) | Yes                              | No                                                |
+| Peppol                              | No                               | Yes                                               |
+| XRechnung (German public sector)    | Yes                              | Yes                                               |
+{:.table}
+
+Our recommendation:
+- Your customer asks for a specific format: use that format
+- You send invoices through the Peppol network: use `Peppol (UBL)`
+- Your customer has no preference, or you want to send a PDF that also contains the e-invoice: use a `CII` profile
+- `EN16931` covers all required data of the European standard. Only use `Extended` (CII only) if your customer asks for it
+- German public authorities usually require `XRechnung`, read their requirements to choose between `CII` and `UBL`
+
+### Hybrid PDF (ZUGFeRD / Factur-X)
+
+A hybrid invoice is a PDF that people can read, with the e-invoice XML embedded as a file attachment, so that software can process it. 
+`ZUGFeRD` (Germany) and `Factur-X` (France) are the same standard with different names: `ZUGFeRD 2.x` is identical to `Factur-X 1.0`.
+
+Kimai creates a hybrid invoice when:
+- the invoice template uses a PDF document (file extension `.pdf.twig`) and 
+- an `E-Invoice` profile is selected in the invoice template
+
+Kimai then creates the invoice as `PDF/A-3B` and embeds the XML. Other document types (e.g. Word or Spreadsheet) don't contain the XML, you can download the XML separately.
+
+The result depends on the profile:
+
+| Profile               | Embedded file   | Result                                                                 |
+|-----------------------|-----------------|------------------------------------------------------------------------|
+| `EN16931` (CII)       | `factur-x.xml`  | `ZUGFeRD` / `Factur-X` invoice with profile `EN 16931`                 |
+| `Extended` (CII)      | `factur-x.xml`  | `ZUGFeRD` / `Factur-X` invoice with profile `EXTENDED`                 |
+| `XRechnung 3.0` (CII) | `xrechnung.xml` | `ZUGFeRD` invoice with profile `XRECHNUNG`                             |
+| All `UBL` profiles    | `invoice.xml`   | `PDF/A-3B` with embedded XML, **not** a `ZUGFeRD` / `Factur-X` invoice |
+{:.table}
+
+For `CII` profiles, Kimai writes the ZUGFeRD / Factur-X metadata (XMP) into the PDF. 
+This metadata tells the receiving software that the PDF contains an e-invoice, and which profile it uses, so the invoice can be imported automatically.
+
+The `ZUGFeRD` and `Factur-X` standards only allow `CII`. 
+That's why Kimai doesn't add this metadata for `UBL` profiles, and the receiving software will usually not find the XML automatically. 
+If you want to send a hybrid PDF, use a `CII` profile.
+If your customer needs `UBL`, send the XML file instead, either alone or together with the PDF.
+
+The receiving software reads the data from the XML, not from the PDF. 
+Make sure that your PDF template shows the same data as the XML (e.g. amounts, tax rates, dates and invoice number).
 
 ### Payment type
 
