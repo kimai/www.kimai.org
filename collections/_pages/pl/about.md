@@ -1,7 +1,7 @@
 ---
 title: "About Kimai"
 permalink: /pl/about.html
-cta: cloud
+hero: none
 ---
 
 {% include pages/about.md %}

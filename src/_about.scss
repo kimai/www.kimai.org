@@ -1,0 +1,666 @@
+// About page (/en/about.html)
+// --------------------------------------------------
+// Markup in _includes/pages/about*.html, the world map styles are in _world-map.scss
+
+.about-page {
+    color: $gray-700;
+
+    h1, h2, h3 {
+        color: $gray-900;
+        font-weight: $font-weight-bold;
+    }
+}
+
+.about-section {
+    padding-bottom: 6rem;
+
+    @include media-breakpoint-down(md) {
+        padding-bottom: 4rem;
+    }
+}
+
+.about-heading {
+    margin-bottom: 3rem;
+    font-size: clamp(2.25rem, 3vw + 1rem, 3.5rem);
+    line-height: 1.2;
+}
+
+.about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.about-chip {
+    display: inline-block;
+    padding: .375rem 1.125rem;
+    font-weight: $font-weight-semibold;
+    color: $gray-900;
+    border: 1.5px solid $gray-900;
+    border-radius: 1.25rem;
+}
+
+.about-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+// Hero: title, numbers and introduction
+
+.about-hero {
+    padding-top: 4rem;
+
+    @include media-breakpoint-down(md) {
+        padding-top: 2rem;
+    }
+}
+
+.about-title {
+    margin: 0 0 3rem;
+    font-size: clamp(3.75rem, 14.2vw, 13rem);
+    font-weight: $font-weight-bold;
+    line-height: .9;
+    letter-spacing: -.055em;
+    color: $gray-900;
+
+    span {
+        color: $primary;
+    }
+}
+
+.about-hero-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 3rem 4.5rem;
+    padding-top: .5rem;
+}
+
+.about-stats {
+    display: grid;
+    flex: 0 1 auto;
+    grid-template-columns: max-content max-content;
+    align-content: space-between;
+    align-items: center;
+    gap: 1.5rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: contents;
+    }
+
+    @include media-breakpoint-down(sm) {
+        grid-template-columns: max-content auto;
+        gap: 1.25rem 1.25rem;
+    }
+}
+
+// the final number keeps the width while the counter on top of it runs (see about-hero.html)
+.about-stat-value {
+    display: inline-grid;
+    justify-self: start;
+    font-size: clamp(2.25rem, 3.8vw, 3.5rem);
+    font-weight: $font-weight-bold;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: -.04em;
+    white-space: nowrap;
+
+    > span {
+        grid-area: 1 / 1;
+        background: linear-gradient(90deg, $green-700 0%, $primary 50%, $info 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .about-stat-count {
+        justify-self: end;
+    }
+
+    &.is-counting > span:first-child {
+        opacity: 0;
+    }
+}
+
+.about-stat-label {
+    font-size: 1.125rem;
+    font-weight: $font-weight-semibold;
+    line-height: 1.35;
+    color: $gray-900;
+
+    @include media-breakpoint-up(sm) {
+        white-space: nowrap;
+    }
+}
+
+.about-hero-text {
+    display: flex;
+    flex: 1 1 420px;
+    flex-direction: column;
+
+    h1 {
+        margin-bottom: 1.25rem;
+        font-size: 2.25rem;
+        line-height: 1.2;
+    }
+
+    p {
+        margin-bottom: 1rem;
+    }
+
+    .about-actions {
+        margin-top: auto;
+        padding-top: .75rem;
+    }
+}
+
+// Made in Austria
+
+.about-photo {
+    display: block;
+    width: 100%;
+    margin-bottom: 3.5rem;
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+    object-position: 50% 62%;
+    border-radius: 2rem;
+
+    @include media-breakpoint-down(md) {
+        aspect-ratio: 4 / 3;
+        border-radius: 1.25rem;
+    }
+}
+
+.about-austria {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.about-austria-title {
+    flex: 4 1 340px;
+    padding: 0 3rem 2rem 0;
+
+    h2 {
+        margin: 0;
+        font-size: clamp(2.25rem, 4.4vw, 4rem);
+        line-height: 1.05;
+        letter-spacing: -.035em;
+
+        span {
+            display: block;
+            color: $primary;
+        }
+    }
+}
+
+.about-austria-text {
+    flex: 8 1 560px;
+    padding-left: 2rem;
+    border-left: 1px solid $gray-300;
+
+    p {
+        max-width: 44rem;
+        margin-bottom: 1rem;
+        font-size: 1.125rem;
+        text-align: justify;
+
+        &:last-of-type {
+            margin-bottom: 2rem;
+        }
+    }
+
+    @include media-breakpoint-down(lg) {
+        padding-left: 0;
+        border-left: 0;
+
+        p {
+            text-align: start;
+        }
+    }
+}
+
+// Team
+
+.about-team-card {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+    border: 1px solid $gray-300;
+    border-radius: 2rem;
+}
+
+.about-team-photo {
+    flex: 0 1 400px;
+    min-width: 260px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 25%;
+}
+
+.about-team-body {
+    display: flex;
+    flex: 1 1 360px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 3rem;
+
+    @include media-breakpoint-down(md) {
+        padding: 1.5rem;
+    }
+}
+
+.about-team-counter {
+    font-size: .875rem;
+    font-weight: $font-weight-semibold;
+    color: $green-700;
+}
+
+.about-team-name {
+    margin: 0;
+    font-size: 2.5rem;
+    line-height: 1.2;
+}
+
+.about-team-bio {
+    max-width: 36rem;
+    margin: 0;
+    font-size: 1.125rem;
+}
+
+.about-team-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: .5rem;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: .375rem;
+        font-weight: $font-weight-semibold;
+    }
+
+    i {
+        font-size: 1.125rem;
+    }
+}
+
+.about-team-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.about-team-thumbs {
+    display: flex;
+    gap: .5rem;
+
+    button {
+        width: 3.5rem;
+        height: 3.5rem;
+        padding: 3px;
+        background: transparent;
+        border: 2px solid $gray-300;
+        border-radius: 50%;
+        opacity: .6;
+        transition: opacity .15s ease-in-out, border-color .15s ease-in-out;
+
+        &:hover,
+        &[aria-pressed="true"] {
+            opacity: 1;
+        }
+
+        &[aria-pressed="true"] {
+            border-color: $primary;
+        }
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+}
+
+.about-team-arrows {
+    display: flex;
+    gap: .5rem;
+
+    button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 3rem;
+        height: 3rem;
+        font-size: 1.5rem;
+        border-radius: 50%;
+        transition: background-color .15s ease-in-out;
+    }
+
+    .about-team-prev {
+        color: $gray-900;
+        background: $white;
+        border: 1px solid $gray-300;
+
+        &:hover {
+            background: $gray-100;
+        }
+    }
+
+    .about-team-next {
+        color: $white;
+        background: $green-700;
+        border: 0;
+
+        &:hover {
+            background: $green-800;
+        }
+    }
+}
+
+// Values
+
+.about-values {
+    margin-bottom: 6rem;
+    padding: 6rem 0;
+    background: $green-50;
+    border-top: 1px solid $green-100;
+    border-bottom: 1px solid $green-100;
+
+    @include media-breakpoint-down(md) {
+        margin-bottom: 4rem;
+        padding: 4rem 0;
+    }
+}
+
+// the 1px gap shows the grid background as border between the cards
+.about-values-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: $green-200;
+    border: 1px solid $green-200;
+
+    @include media-breakpoint-up(md) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.about-value {
+    display: flex;
+    flex-direction: column;
+    gap: .625rem;
+    padding: 1.5rem 1.5rem 2rem;
+    background: $white;
+
+    h3 {
+        margin: 0;
+        font-size: 1.25rem;
+        line-height: 1.3;
+        color: $green-700;
+    }
+
+    p {
+        margin: 0;
+    }
+}
+
+.about-value-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 4rem;
+    font-size: 1.625rem;
+    color: $green-700;
+    background: $green-100;
+    border-radius: .5rem;
+
+    @include media-breakpoint-down(md) {
+        margin-bottom: 1.5rem;
+    }
+}
+
+// Journey
+
+.about-journey {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        flex-direction: column;
+        gap: .5rem;
+        padding-right: 1.5rem;
+    }
+}
+
+// line to the next year with a dot on top
+.about-journey-marker {
+    position: relative;
+    height: 21px;
+    margin-bottom: 1rem;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 9px;
+        left: 10px;
+        right: -1.5rem;
+        height: 3px;
+        background: $gray-300;
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 21px;
+        height: 21px;
+        background: $green-600;
+        border: 5px solid $green-100;
+        border-radius: 50%;
+    }
+}
+
+.about-journey-year {
+    font-size: 2.25rem;
+    font-weight: $font-weight-bold;
+    line-height: 1.1;
+    color: $green-700;
+}
+
+.about-journey-text {
+    font-size: 1.125rem;
+    font-weight: $font-weight-medium;
+    color: $gray-900;
+}
+
+// Community
+
+.about-community-intro {
+    max-width: 47.5rem;
+    margin-bottom: 3rem;
+    font-size: 1.125rem;
+}
+
+.about-thanks {
+    max-width: 53.75rem;
+    margin: 0;
+    padding: 0;
+    font-size: 1.125rem;
+    list-style: none;
+    border-top: 1px solid $gray-300;
+
+    li {
+        display: flex;
+        gap: .875rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid $gray-300;
+
+        &::before {
+            content: "";
+            flex: none;
+            width: 8px;
+            height: 8px;
+            margin-top: .75rem;
+            background: $primary;
+            border-radius: 50%;
+        }
+    }
+
+    strong {
+        font-weight: $font-weight-bold;
+        color: $gray-900;
+    }
+}
+
+// Reviews, two rows that scroll endlessly in opposite directions
+
+.about-reviews {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.about-reviews-row {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+
+    &:hover .about-reviews-track,
+    &:focus-within .about-reviews-track {
+        animation-play-state: paused;
+    }
+}
+
+.about-reviews-track {
+    display: flex;
+    gap: 1.5rem;
+    width: max-content;
+    animation: about-reviews-left 120s linear infinite;
+
+    .about-reviews-reverse & {
+        animation-name: about-reviews-right;
+    }
+}
+
+// the track holds every review twice: moving by one copy (half the track plus half a gap) loops without a jump
+@keyframes about-reviews-left {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-50% - .75rem)); }
+}
+
+@keyframes about-reviews-right {
+    from { transform: translateX(calc(-50% - .75rem)); }
+    to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-reviews-track {
+        animation: none;
+    }
+
+    .about-reviews-row {
+        overflow-x: auto;
+    }
+}
+
+.about-review {
+    display: flex;
+    flex: 0 0 22rem;
+    flex-direction: column;
+    margin: 0;
+    padding: 1.5rem;
+    background: $white;
+    border: 1px solid $gray-300;
+    border-radius: $border-radius;
+
+    @include media-breakpoint-down(sm) {
+        flex-basis: 18rem;
+    }
+}
+
+.about-review-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    img, svg {
+        flex: none;
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+}
+
+.about-review-name {
+    margin: 0;
+    font-weight: $font-weight-semibold;
+    color: $gray-900;
+}
+
+.about-review-role {
+    font-size: .875rem;
+    color: $gray-600;
+}
+
+.about-review-rating {
+    padding: .5rem 0;
+    color: $warning;
+}
+
+.about-review-text {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    -webkit-line-clamp: 7;
+    -webkit-box-orient: vertical;
+}
+
+// Call to action
+
+.about-cta {
+    padding: 4rem 1.5rem;
+    text-align: center;
+    background: $green-700;
+    border-radius: 1.25rem;
+
+    h2 {
+        max-width: 46rem;
+        margin: 0 auto 1.5rem;
+        font-size: clamp(2.25rem, 3vw + 1rem, 3.5rem);
+        line-height: 1.2;
+        color: $white;
+    }
+
+    .btn-light {
+        --#{$prefix}btn-color: #{$green-700};
+        --#{$prefix}btn-hover-color: #{$green-800};
+        --#{$prefix}btn-active-color: #{$green-800};
+    }
+}

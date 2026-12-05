@@ -17,7 +17,9 @@ layout: default
     {% assign eyebrow = site.data[page.lang].translation[pageTranslationKey].eyebrow %}
 {% endif %}
 
-{% if page.hero == 'screenshot' %}
+{% if page.hero == 'none' %}
+    {% comment %} the page content brings its own hero section {% endcomment %}
+{% elsif page.hero == 'screenshot' %}
     {% include hero-screenshot.html %}
 {% else %}
     {% include hero-plain-text.html %}

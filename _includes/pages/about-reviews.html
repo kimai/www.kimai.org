@@ -1,0 +1,52 @@
+{% comment %}
+    Shows all testimonials with the tag "About" in two rows that scroll in opposite directions.
+    Every row is rendered twice, so the animation can loop without a gap, the copy is hidden from screen readers.
+{% endcomment %}
+{% assign reviews = site.data.testimonials | where_exp: "item", "item.tags contains 'About'" %}
+{% assign half = reviews.size | plus: 1 | divided_by: 2 %}
+{% assign row_first = reviews | slice: 0, half %}
+{% assign row_second = reviews | slice: half, reviews.size %}
+<section class="about-section about-reviews-section">
+    <div class="container">
+        <h2 class="about-heading">{{ t.reviews.title | default: en.reviews.title }}</h2>
+    </div>
+    <div class="about-reviews">
+        {% for row_index in (1..2) %}
+        {% if row_index == 1 %}{% assign row = row_first %}{% else %}{% assign row = row_second %}{% endif %}
+        {% if row.size > 0 %}
+        <div class="about-reviews-row{% if row_index == 2 %} about-reviews-reverse{% endif %}">
+            <div class="about-reviews-track">
+                {% for copy in (1..2) %}
+                {% for testimonial in row %}
+                {% if testimonial.translations[page.lang] %}
+                    {% assign testimonial_text = testimonial.translations[page.lang] %}
+                {% else %}
+                    {% assign testimonial_text = testimonial.translations[english_german] %}
+                {% endif %}
+                <figure class="about-review"{% if copy == 2 %} aria-hidden="true"{% endif %}>
+                    <figcaption class="about-review-author">
+                        {% if testimonial.avatar != '' %}
+                            <img src="/images/testimonials/{{ testimonial.avatar }}" width="48" height="48" alt="" loading="lazy">
+                        {% elsif testimonial.logo != '' %}
+                            <img src="/images/testimonials/{{ testimonial.logo }}" width="48" height="48" alt="" loading="lazy">
+                        {% else %}
+                            {{ site.avatar_fallback }}
+                        {% endif %}
+                        <div>
+                            <p class="about-review-name">{{ testimonial.name }}</p>
+                            <span class="about-review-role">{{ testimonial.position }}{% if testimonial.position != '' and testimonial.company != '' %} &ndash; {% endif %}{{ testimonial.company }}</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="{{ testimonial.rating }} / 5">
+                        {% for i in (1..testimonial.rating) %}<i class="bx bxs-star" aria-hidden="true"></i>{% endfor %}
+                    </div>
+                    <p class="about-review-text">{{ testimonial_text | markdownify | strip_html | strip }}</p>
+                </figure>
+                {% endfor %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+</section>
