@@ -777,9 +777,10 @@ full list of available sizes <a href="https://mpdf.github.io/reference/mpdf-func
 <div class="language-twig highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;img</span> <span class="na">style=</span><span class="s">"height: 150px;margin: 10px;"</span> <span class="na">src=</span><span class="s">"https://www.kimai.org/images/kimai_logo.png"</span> <span class="nt">/&gt;</span>
 </code></pre></div></div>
 
-<p>This method has a few limitations, which are in place to prevent SSRF attacks.</p>
+<p>Be aware: if you generate <code class="language-plaintext highlighter-rouge">PDF/A</code> files (e.g. when generating E-Invoices), transparency in images is not supported.
+You can work around that by placing your logo on a white background.</p>
 
-<p>The following URLs are blocked:</p>
+<p>In order to prevent SSRF attacks, the following URLs are blocked:</p>
 
 <ul>
   <li>the host that runs Kimai
@@ -809,7 +810,7 @@ full list of available sizes <a href="https://mpdf.github.io/reference/mpdf-func
 
 <p>You can change the used font for your PDF templates.</p>
 
-<p>Supported options: <code class="language-plaintext highlighter-rouge">default_font</code>, <code class="language-plaintext highlighter-rouge">default_font_size</code>, <code class="language-plaintext highlighter-rouge">fonts'</code></p>
+<p>Supported options: <code class="language-plaintext highlighter-rouge">default_font</code>, <code class="language-plaintext highlighter-rouge">default_font_size</code>, <code class="language-plaintext highlighter-rouge">fonts</code></p>
 
 <h3 id="available-fonts">Available fonts</h3>
 
@@ -916,6 +917,8 @@ Activate them in your template by using e.g. this CSS: <code class="language-pla
   <li><code class="language-plaintext highlighter-rouge">watermarkTextAlpha</code></li>
   <li><code class="language-plaintext highlighter-rouge">watermarkImageAlpha</code></li>
 </ul>
+
+<p>Be aware: if you generate <code class="language-plaintext highlighter-rouge">PDF/A</code> files (e.g. when generating E-Invoices), watermarks are not supported.</p>
 
                         </div>
                         

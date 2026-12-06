@@ -774,18 +774,9 @@
   <li><code class="language-plaintext highlighter-rouge">entries</code> which is an array of arrays, representing the invoice items and their <code class="language-plaintext highlighter-rouge">Invoice items</code></li>
 </ul>
 
-<div class="alert alert-danger d-flex" role="alert"><i class="bx bx-info-circle lead me-3"></i>
-<p><strong>Attention</strong>: accessing the <code class="language-plaintext highlighter-rouge">model</code> variable (instance of <code class="language-plaintext highlighter-rouge">App\Model\InvoiceModel</code>) directly is deprecated since 2022 and will be removed in the near future.</p>
-</div>
-
 <p>Please see the <a href="https://github.com/kimai/kimai/blob/main/templates/invoice/renderer">default templates</a> at GitHub to find out which variables can be used.</p>
 
-<p>Want to include an image in your template? Use the <code class="language-plaintext highlighter-rouge">asset</code> tag for referencing relative URLs (this example points to the directory <code class="language-plaintext highlighter-rouge">public/images/my-logo.png</code>):</p>
-
-<div class="language-twig highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;img</span> <span class="na">src=</span><span class="s">"</span><span class="cp">{{</span> <span class="nv">asset</span><span class="p">(</span><span class="s1">'images/my-logo.png'</span><span class="p">)</span> <span class="cp">}}</span><span class="s">"</span><span class="nt">&gt;</span>
-</code></pre></div></div>
-
-<p>But the safest way is to host your images on your own domain:</p>
+<p>Want to include an image in your template? Host the images on your own domain and then use this:</p>
 
 <div class="language-twig highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;img</span> <span class="na">src=</span><span class="s">"https://www.example.com/images/my-logo.png"</span><span class="nt">&gt;</span>
 </code></pre></div></div>
@@ -794,6 +785,10 @@
 Therefor you cannot use <code class="language-plaintext highlighter-rouge">include</code> or <code class="language-plaintext highlighter-rouge">embed</code> to include other templates.</p>
 
 <p>After you changed a twig template, you have to <a href="/documentation/cache.html">clear the cache</a> to see the results.</p>
+
+<div class="alert alert-danger d-flex" role="alert"><i class="bx bx-info-circle lead me-3"></i>
+<p>Since 2022 accessing the <code class="language-plaintext highlighter-rouge">model</code> variable is deprecated: it <strong>will be removed</strong> soon.</p>
+</div>
 
 <h4 id="custom-fields">Custom fields</h4>
 
@@ -861,10 +856,6 @@ This error might also happen if you have multiple sheets in your spreadsheet, an
 <p>See below in <code class="language-plaintext highlighter-rouge">Template variables</code> to find out which variables you can use.</p>
 
 <h2 id="template-variables">Template variables</h2>
-
-<p>Be aware, that the following list of variables is working for the “document” based formats (ODS, XLSX, DOCX).</p>
-
-<p>Twig rendering is different, you have to access the variables with <code class="language-plaintext highlighter-rouge">{{ invoice['xxx.yyy'] }}</code> instead of <code class="language-plaintext highlighter-rouge">${xxx.yyy}</code>.</p>
 
 <p>Date variables have equivalents with the suffix <code class="language-plaintext highlighter-rouge">_process</code>, so you can use them in combination with the Twig filter for date formatting e.g. <code class="language-plaintext highlighter-rouge">|date('d. m. Y.')</code>.
 So you can either use the pre-formatted date value or you can convert it yourself.
