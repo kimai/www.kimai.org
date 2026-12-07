@@ -1,3 +1,13 @@
+**Version 2.13.0**
+
+Compatibility: requires minimum Kimai 2.63.0
+
+- Fixed PDF/A-3b validation of hybrid PDF invoices (mPDF): added the required PDF/A extension schema for the e-invoice XMP properties
+- Use the Factur-X / ZUGFeRD 2.x XMP namespace `urn:factur-x:pdfa:CrossIndustryDocument:invoice:1p0#` instead of the outdated ZUGFeRD 1.0 namespace
+- UBL based e-invoices (EN16931 UBL, XRechnung UBL, Peppol) are embedded as `invoice.xml` and no longer declare Factur-X / ZUGFeRD conformance in the XMP metadata, as hybrid invoices are only defined for CII
+- E-invoice profiles in the invoice template are grouped by `Hybrid (PDF + XML)` and `XML only`
+- Removed the e-invoice profile `Extended (UBL)`: the EXTENDED profile only exists for CII, existing invoice templates are switched to `EN16931 (UBL)`
+
 **Version 2.12.0**
 
 Compatibility: requires minimum Kimai 2.63.0
