@@ -33,7 +33,9 @@ The final location for the plugin `FooBarBundle` must be `var/plugins/FooBarBund
 
 After installing the plugin, you will need to [clear the cache]({% link _documentation/cache.md %}).
 
-In case your plugin comes with a database, you might have to call something like `bin/console kimai:bundle:foobar:install`.
+In case your plugin comes with a database, you might have to call either:
+- `bin/console kimai:plugins --install`
+- something like `bin/console kimai:bundle:foobar:install` for older installations of Kimai
 
 {% alert %}Additional installation steps might be required (like the database creation step above). The plugin specific docs will explain that.{% endalert %}
 
@@ -50,7 +52,9 @@ mv FooBarBundle-1.1 FooBarBundle
 
 You will then need to [clear the cache]({% link _documentation/cache.md %}). 
 
-In case your plugin comes with a database, you might have to call something like `bin/console kimai:bundle:foobar:install`.
+In case your plugin comes with a database, you might have to call either:
+- `bin/console kimai:plugins --install`
+- something like `bin/console kimai:bundle:foobar:install` for older installations of Kimai
 
 ## Deactivate plugins
 
