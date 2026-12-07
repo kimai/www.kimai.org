@@ -3,7 +3,7 @@ title: Custom domain
 description: How to set up and configure your custom domain
 ---
 
-{% alert info %}This feature is **available for annual PRO subscriptions**, check the feature comparison page for more details.{% endalert %}
+{% alert info %}This feature is **only available** for **annual PRO & NPO** subscriptions, it can't be tested during trial.{% endalert %}
 
 Your Kimai Cloud can be hosted under your own domain name, including **SSL certificate support**.
 
