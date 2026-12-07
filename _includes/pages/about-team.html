@@ -17,8 +17,8 @@
             <div class="about-team-body">
                 <span class="about-team-counter">{{ forloop.index | prepend: '0' }} / {{ team.size | prepend: '0' }}</span>
                 <h3 class="about-team-name">{{ member.name }}</h3>
-                <span class="about-chip">{{ t.team[member_key].role | default: en.team[member_key].role }}</span>
-                <p class="about-team-bio">{{ t.team[member_key].bio | default: en.team[member_key].bio }}</p>
+                <span class="about-chip">{{ t.team[member_key].role | default: en.team[member_key].role| default: member.role[page.lang] | default: member.role.en }}</span>
+                <p class="about-team-bio">{{ t.team[member_key].bio | default: en.team[member_key].bio | default: member.about[page.lang] | default: member.about.en }}</p>
                 <div class="about-team-links">
                     {% for team_link in team_links %}
                     {% assign link_parts = team_link | split: ":" %}
