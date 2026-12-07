@@ -591,8 +591,10 @@
 
 .about-review {
     display: flex;
-    flex: 0 0 22rem;
+    flex: none;
     flex-direction: column;
+    // must be a width, not a flex-basis: Safari ignores the latter when sizing the max-content track
+    width: 22rem;
     margin: 0;
     padding: 1.5rem;
     background: $white;
@@ -600,7 +602,7 @@
     border-radius: $border-radius;
 
     @include media-breakpoint-down(sm) {
-        flex-basis: 18rem;
+        width: 18rem;
     }
 }
 
