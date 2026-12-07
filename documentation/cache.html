@@ -20,7 +20,7 @@
 <meta property="og:title" content="Reloading cache">
 <meta property="og:image" content="https://www.kimai.org/images/social-preview.webp">
 <meta property="og:description" content="How to reload the Kimai cache system">
-<link href="/assets/build/main.css?v17" rel="stylesheet" />
+<link href="/assets/build/main.css?v18" rel="stylesheet" />
 
 </head>
 <body class="">
@@ -618,10 +618,17 @@ time-consuming to calculate and which should not be evaluated on every request.<
 <div class="card border-primary mb-3">
                        <p class="card-title bg-faded-primary p-1 mb-1"><strong><i class="bx bxs-info-circle ms-2 me-2 text-primary fs-5"></i>How to reload Kimai cache</strong></p>
                        <div class="card-body card-note m-0 pt-3 px-3">
+<p>The following commands must be executed from within the Kimai directory.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>./kimai.sh cache
+</code></pre></div></div>
+
+<p>In case the above command fails, try this:</p>
+
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>bin/console kimai:reload --env=prod
 </code></pre></div></div>
 
-<p>It is not advised, but in case the above command fails you could try:</p>
+<p>If you are stuck, the cache is file-system based and can be deleted. This command will not re-built the cache, so execute the first command afterward.</p>
 
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>rm -r var/cache/prod/*
 </code></pre></div></div>
@@ -636,13 +643,18 @@ read the <a href="/documentation/installation.html">Installation docs</a> for mo
 <div class="card border-primary mb-3">
                        <p class="card-title bg-faded-primary p-1 mb-1"><strong><i class="bx bxs-info-circle ms-2 me-2 text-primary fs-5"></i>Adjust file permission</strong></p>
                        <div class="card-body card-note m-0 pt-3 px-3">
-<p>You have to allow PHP (your webserver process) to write to <code class="language-plaintext highlighter-rouge">var/</code> and it subdirectories.</p>
+<p>You have to allow the PHP process (usually your webserver user) to write to <code class="language-plaintext highlighter-rouge">var/</code> and it’s subdirectories.</p>
 
-<p>Here is an example for Debian/Ubuntu, to be executed inside the Kimai directory:</p>
+<p>The following commands must be executed from within the Kimai directory.</p>
 
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>chown -R :www-data .
-chmod -R g+r .
-chmod -R g+rw var/
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>./kimai.sh permission
+</code></pre></div></div>
+
+<p>A manual version that works across most Linux systems is:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">chown</span> <span class="nt">-R</span> :www-data <span class="nb">.</span>
+<span class="nb">chmod</span> <span class="nt">-R</span> g+r <span class="nb">.</span>
+<span class="nb">chmod</span> <span class="nt">-R</span> g+rw var/
 </code></pre></div></div>
 
 <p>You might not need these commands in a shared-hosting environment.
@@ -650,58 +662,24 @@ And you probably need to prefix them with <code class="language-plaintext highli
 </div>
                    </div>
 
-<h3 id="troubleshooting">Troubleshooting</h3>
+<h2 id="troubleshooting">Troubleshooting</h2>
 
-<h4 id="warning-cache-could-not-be-rebuilt">[WARNING] Cache could not be rebuilt.</h4>
+<h3 id="cache-could-not-be-rebuilt">Cache could not be rebuilt</h3>
 
 <p>Sometimes the cache cannot be rebuilt, because of technical dependencies that changed between versions. 
 That is more likely to happen if you miss single updates steps, e.g. going from 2.1 to 2.5 directly.</p>
 
 <p>The solution is usually to manually delete the cache files before executing the reload command:</p>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd</span> /var/www/kimai/
-<span class="nb">rm</span> <span class="nt">-r</span> var/cache/prod/<span class="k">*</span>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">rm</span> <span class="nt">-r</span> var/cache/prod/<span class="k">*</span>
 </code></pre></div></div>
 
-<p>Now you can run <code class="language-plaintext highlighter-rouge">bin/console kimai:reload --env=prod</code>.</p>
-
-<h4 id="something-went-wrong--500-error">Something went wrong / 500 error</h4>
+<h3 id="500-something-went-wrong">500: Something went wrong</h3>
 
 <p>This is very often caused by rebuilding the cache without fixing the file permissions.</p>
 
 <p>Please check your logs at <code class="language-plaintext highlighter-rouge">var/log/prod.log</code> - if you can’t find that file it is even more likely that you have a permission problem!</p>
 
-<h3 id="helper-script">Helper script</h3>
-
-<p>This little script can simplify the cache rebuilding task. <strong>Be careful if you don’t understand what it does!</strong></p>
-
-<ul>
-  <li>Adjust the line <code class="language-plaintext highlighter-rouge">chgrp -R www-data .</code> and replace <code class="language-plaintext highlighter-rouge">www-data</code> with the username for your webserver</li>
-  <li>Create the file <code class="language-plaintext highlighter-rouge">cache.sh</code> in the Kimai base directory</li>
-  <li>Allow to execute the file with <code class="language-plaintext highlighter-rouge">chmod +x cache.sh</code></li>
-  <li>Run the script <code class="language-plaintext highlighter-rouge">./cache.sh</code></li>
-</ul>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
-
-<span class="k">if</span> <span class="o">[[</span> <span class="o">!</span> <span class="nt">-d</span> <span class="s2">"var/"</span> <span class="o">||</span> <span class="o">!</span> <span class="nt">-d</span> <span class="s2">"var/cache/prod/"</span> <span class="o">]]</span><span class="p">;</span>
-<span class="k">then
- </span><span class="nb">echo</span> <span class="s2">"Cache directory does not exist at: var/cache/prod/"</span>
- <span class="nb">exit </span>1
-<span class="k">fi
-
-if</span> <span class="o">[[</span> <span class="o">!</span> <span class="nt">-f</span> <span class="s2">"bin/console"</span> <span class="o">]]</span><span class="p">;</span>
-<span class="k">then
- </span><span class="nb">echo</span> <span class="s2">"Kimai console does not exist at: bin/console"</span>
- <span class="nb">exit </span>1
-<span class="k">fi
-
-</span><span class="nb">rm</span> <span class="nt">-r</span> var/cache/prod/<span class="k">*</span>
-bin/console kimai:reload <span class="nt">--env</span><span class="o">=</span>prod
-<span class="nb">chgrp</span> <span class="nt">-R</span> www-data <span class="nb">.</span>
-<span class="nb">chmod</span> <span class="nt">-R</span> g+r <span class="nb">.</span>
-<span class="nb">chmod</span> <span class="nt">-R</span> 775 var/
-</code></pre></div></div>
 
                         </div>
                         
@@ -726,7 +704,7 @@ bin/console kimai:reload <span class="nt">--env</span><span class="o">=</span>pr
             
                 <aside class="side-nav side-nav-end d-none d-xxl-block docs-toc pe-0">
                     <h3 class="fs-lg mt-2">Jump to</h3>
-                    <ul class="nav" id="jumpToNav"><li class="nav-item"><a href="#troubleshooting" class="nav-link">Troubleshooting</a></li><li class="nav-item"><a href="#helper-script" class="nav-link">Helper script</a></li></ul>
+                    <ul class="nav" id="jumpToNav"><li class="nav-item"><a href="#troubleshooting" class="nav-link">Troubleshooting</a><ul><li class="nav-item"><a href="#cache-could-not-be-rebuilt" class="nav-link">Cache could not be rebuilt</a></li><li class="nav-item"><a href="#500-something-went-wrong" class="nav-link">500: Something went wrong</a></li></ul></li></ul>
                     
                     <ul class="nav">
                         <li>

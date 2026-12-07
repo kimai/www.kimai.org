@@ -21,7 +21,7 @@
 <meta property="og:image" content="https://www.kimai.org/images/social-preview.webp">
 <meta property="og:description" content="Export your timesheet data with Kimai into several different formats">
 <link rel="canonical" href="https://www.kimai.org/documentation/export.html" />
-<link href="/assets/build/main.css?v17" rel="stylesheet" />
+<link href="/assets/build/main.css?v18" rel="stylesheet" />
 
 </head>
 <body class="">
@@ -756,10 +756,17 @@ These records cannot be edited any longer by regular users and are excluded by d
 <div class="card border-primary mb-3">
                        <p class="card-title bg-faded-primary p-1 mb-1"><strong><i class="bx bxs-info-circle ms-2 me-2 text-primary fs-5"></i>How to reload Kimai cache</strong></p>
                        <div class="card-body card-note m-0 pt-3 px-3">
+<p>The following commands must be executed from within the Kimai directory.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>./kimai.sh cache
+</code></pre></div></div>
+
+<p>In case the above command fails, try this:</p>
+
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>bin/console kimai:reload --env=prod
 </code></pre></div></div>
 
-<p>It is not advised, but in case the above command fails you could try:</p>
+<p>If you are stuck, the cache is file-system based and can be deleted. This command will not re-built the cache, so execute the first command afterward.</p>
 
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>rm -r var/cache/prod/*
 </code></pre></div></div>

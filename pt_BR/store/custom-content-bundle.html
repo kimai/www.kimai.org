@@ -40,7 +40,7 @@
 <link rel="alternate" hreflang="uk" href="https://www.kimai.org/uk/store/custom-content-bundle.html">
 <link rel="alternate" hreflang="zh-hans" href="https://www.kimai.org/zh_Hans/store/custom-content-bundle.html">
 <link rel="alternate" hreflang="zh-hant" href="https://www.kimai.tw/store/custom-content-bundle.html">
-<link href="/assets/build/main.css?v17" rel="stylesheet" />
+<link href="/assets/build/main.css?v18" rel="stylesheet" />
 
 
 
@@ -529,10 +529,17 @@
     <div class="card border-primary mb-3">
                        <p class="card-title bg-faded-primary p-1 mb-1"><strong><i class="bx bxs-info-circle ms-2 me-2 text-primary fs-5"></i>How to reload Kimai cache</strong></p>
                        <div class="card-body card-note m-0 pt-3 px-3">
+<p>The following commands must be executed from within the Kimai directory.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>./kimai.sh cache
+</code></pre></div></div>
+
+<p>In case the above command fails, try this:</p>
+
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>bin/console kimai:reload --env=prod
 </code></pre></div></div>
 
-<p>It is not advised, but in case the above command fails you could try:</p>
+<p>If you are stuck, the cache is file-system based and can be deleted. This command will not re-built the cache, so execute the first command afterward.</p>
 
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>rm -r var/cache/prod/*
 </code></pre></div></div>
@@ -540,18 +547,23 @@
                    </div>
 
 
-    <p>You might have to set file permissions afterwards:</p>
+    <p>You might have to set file permissions afterward:</p>
 
 <div class="card border-primary mb-3">
                        <p class="card-title bg-faded-primary p-1 mb-1"><strong><i class="bx bxs-info-circle ms-2 me-2 text-primary fs-5"></i>Adjust file permission</strong></p>
                        <div class="card-body card-note m-0 pt-3 px-3">
-<p>You have to allow PHP (your webserver process) to write to <code class="language-plaintext highlighter-rouge">var/</code> and it subdirectories.</p>
+<p>You have to allow the PHP process (usually your webserver user) to write to <code class="language-plaintext highlighter-rouge">var/</code> and it’s subdirectories.</p>
 
-<p>Here is an example for Debian/Ubuntu, to be executed inside the Kimai directory:</p>
+<p>The following commands must be executed from within the Kimai directory.</p>
 
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>chown -R :www-data .
-chmod -R g+r .
-chmod -R g+rw var/
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>./kimai.sh permission
+</code></pre></div></div>
+
+<p>A manual version that works across most Linux systems is:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">chown</span> <span class="nt">-R</span> :www-data <span class="nb">.</span>
+<span class="nb">chmod</span> <span class="nt">-R</span> g+r <span class="nb">.</span>
+<span class="nb">chmod</span> <span class="nt">-R</span> g+rw var/
 </code></pre></div></div>
 
 <p>You might not need these commands in a shared-hosting environment.
@@ -560,7 +572,17 @@ And you probably need to prefix them with <code class="language-plaintext highli
                    </div>
 
 
+    <h3>Criar um novo banco de dados</h3>
+
+    <p>Run the following command:</p>
+
     
+        
+<figure class="highlight"><pre><code class="language-plaintext" data-lang="plaintext">bin/console kimai:plugins --install</code></pre></figure>
+
+    
+
+<p>This will create the required database tables and update them to the latest version.</p>
 
     
 
@@ -578,6 +600,8 @@ And you probably need to prefix them with <code class="language-plaintext highli
             <ul>
                 <li>Copiar os arquivos</li>
                 <li>Limpar o cache</li>
+                <li>Update database with <code class="language-plaintext highlighter-rouge">bin/console kimai:plugins --install</code>
+                
             </ul>
         </li>
     </ul>

@@ -20,7 +20,7 @@
 <meta property="og:title" content="Install and update Kimai plugins">
 <meta property="og:image" content="https://www.kimai.org/images/social-preview.webp">
 <meta property="og:description" content="How to install, update, deactivate and uninstall Kimai plugins">
-<link href="/assets/build/main.css?v17" rel="stylesheet" />
+<link href="/assets/build/main.css?v18" rel="stylesheet" />
 
 </head>
 <body class="">
@@ -630,7 +630,11 @@ called <code class="language-plaintext highlighter-rouge">var/plugins/FooBarBund
 
 <p>After installing the plugin, you will need to <a href="/documentation/cache.html">clear the cache</a>.</p>
 
-<p>In case your plugin comes with a database, you might have to call something like <code class="language-plaintext highlighter-rouge">bin/console kimai:bundle:foobar:install</code>.</p>
+<p>In case your plugin comes with a database, you might have to call either:</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">bin/console kimai:plugins --install</code></li>
+  <li>something like <code class="language-plaintext highlighter-rouge">bin/console kimai:bundle:foobar:install</code> for older installations of Kimai</li>
+</ul>
 
 <div class="alert alert-info d-flex" role="alert"><i class="bx bx-message-rounded-detail lead me-3"></i><p>Additional installation steps might be required (like the database creation step above). The plugin specific docs will explain that.</p>
 </div>
@@ -647,7 +651,11 @@ unzip FooBarBundle-1.1.zip
 
 <p>You will then need to <a href="/documentation/cache.html">clear the cache</a>.</p>
 
-<p>In case your plugin comes with a database, you might have to call something like <code class="language-plaintext highlighter-rouge">bin/console kimai:bundle:foobar:install</code>.</p>
+<p>In case your plugin comes with a database, you might have to call either:</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">bin/console kimai:plugins --install</code></li>
+  <li>something like <code class="language-plaintext highlighter-rouge">bin/console kimai:bundle:foobar:install</code> for older installations of Kimai</li>
+</ul>
 
 <h2 id="deactivate-plugins">Deactivate plugins</h2>
 
