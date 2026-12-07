@@ -78,19 +78,9 @@ Generally speaking, you have two main variables in your template which you shoul
 - `invoice` which is an array of variables (see `Global variables` below) 
 - `entries` which is an array of arrays, representing the invoice items and their `Invoice items`
 
-{% alert danger %}
-**Attention**: accessing the `model` variable (instance of `App\Model\InvoiceModel`) directly is deprecated since 2022 and will be removed in the near future.
-{% endalert %}
-
 Please see the [default templates]({{ site.kimai_v2_file }}/templates/invoice/renderer) at GitHub to find out which variables can be used.
 
-Want to include an image in your template? Use the `asset` tag for referencing relative URLs (this example points to the directory `public/images/my-logo.png`):
-
-```twig
-{% raw %}<img src="{{ asset('images/my-logo.png') }}">{% endraw %}
-```
- 
-But the safest way is to host your images on your own domain:
+Want to include an image in your template? Host the images on your own domain and then use this:
 
 ```twig
 {% raw %}<img src="https://www.example.com/images/my-logo.png">{% endraw %}
@@ -100,6 +90,10 @@ Due to security reasons, most twig functions and filters are disabled in the inv
 Therefor you cannot use `include` or `embed` to include other templates.
 
 After you changed a twig template, you have to [clear the cache]({% link _documentation/cache.md %}) to see the results.
+
+{% alert danger %}
+Since 2022 accessing the `model` variable is deprecated: it **will be removed** soon.
+{% endalert %}
 
 #### Custom fields
 
@@ -169,10 +163,6 @@ The row containing the `${entry.` template will be cloned for every timesheet en
 See below in `Template variables` to find out which variables you can use.
 
 ## Template variables
-
-Be aware, that the following list of variables is working for the "document" based formats (ODS, XLSX, DOCX).
-
-Twig rendering is different, you have to access the variables with `{% raw %}{{ invoice['xxx.yyy'] }}{% endraw %}` instead of `${xxx.yyy}`. 
 
 Date variables have equivalents with the suffix `_process`, so you can use them in combination with the Twig filter for date formatting e.g. `|date('d. m. Y.')`.
 So you can either use the pre-formatted date value or you can convert it yourself.

@@ -96,9 +96,10 @@ It is also possible to include images via absolute URLs:
 <img style="height: 150px;margin: 10px;" src="https://www.kimai.org/images/kimai_logo.png" />
 ```
 
-This method has a few limitations, which are in place to prevent SSRF attacks.
+Be aware: if you generate `PDF/A` files (e.g. when generating E-Invoices), transparency in images is not supported.
+You can work around that by placing your logo on a white background.
 
-The following URLs are blocked:
+In order to prevent SSRF attacks, the following URLs are blocked:
 
 - the host that runs Kimai
     - e.g. Kimai runs at `https://kimai.example.com/` then the image src cannot be `https://kimai.example.com/logo.png`
@@ -120,7 +121,7 @@ The following URLs are blocked:
 
 You can change the used font for your PDF templates. 
 
-Supported options: `default_font`, `default_font_size`, `fonts'`
+Supported options: `default_font`, `default_font_size`, `fonts`
 
 ### Available fonts
 
@@ -222,3 +223,5 @@ Read the [mPDF documentation](https://mpdf.github.io/what-else-can-i-do/watermar
 - `watermark_font`
 - `watermarkTextAlpha`
 - `watermarkImageAlpha`
+
+Be aware: if you generate `PDF/A` files (e.g. when generating E-Invoices), watermarks are not supported.
