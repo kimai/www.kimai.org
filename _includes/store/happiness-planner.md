@@ -30,6 +30,7 @@ The Planner plugin adds a lightweight weekly capacity planner to Kimai. Teams an
 | `delete_planner` | Delete your own plannings | User, Teamlead, Admin, Super-Admin |
 | `view_other_planner` | View other team members | Teamlead, Admin, Super-Admin |
 | `edit_other_planner` | Create, edit and delete plannings for other users | Teamlead, Admin, Super-Admin |
+{:.table}
 
 Permissions can be adjusted under **System > Role permissions**.
 
