@@ -19,21 +19,6 @@ The Planner plugin adds a lightweight weekly capacity planner to Kimai. Teams an
 - Kimai 2.60.0 or newer
 - PHP 8.2 or newer
 
-## Installation
-
-1. Copy or clone the plugin into `var/plugins/PlannerBundle`:
-
-```bash
-cd /path/to/kimai/var/plugins
-git clone https://github.com/happiness/PlannerBundle.git
-```
-
-2. Run the database migrations and clear the cache:
-
-```bash
-bin/console kimai:plugins --install
-bin/console cache:clear
-```
 
 ## Permissions
 
