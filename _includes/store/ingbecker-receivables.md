@@ -15,11 +15,11 @@ Receivables for Kimai begleitet Ihre Rechnungen von der Erstellung in Kimai bis 
 ## Voraussetzungen
 
 - Kimai ab Version 2.69, selbst betrieben, PHP ab 8.2
-- ein Hintergrunddienst, am besten jede Minute (Cron, systemd oder Container)
+- ein Hintergrunddienst (Cron, systemd oder Container)
 - für E-Rechnungen: das [InvoiceBundle]({% link _store/{{ page.lang }}/invoice-bundle.md %}) und der KoSIT-Validator als Container
 - für Rechnungsvorlagen im Format DOCX, ODT oder XLSX: Gotenberg oder LibreOffice
 
-Ohne InvoiceBundle funktionieren Versand, Fälligkeit, Zahlungsabgleich und Mahnwesen. Der volle Funktionsumfang, vor allem die E-Rechnung, steht nur mit dem InvoiceBundle zur Verfügung. Das Plugin gibt es auf Deutsch und Englisch.
+Am besten zusammen mit Kimais [InvoiceBundle]({% link _store/{{ page.lang }}/invoice-bundle.md %}): Es erzeugt die E-Rechnung, Receivables for Kimai prüft, versendet und archiviert sie und verfolgt sie bis zum Zahlungseingang. Ohne InvoiceBundle funktionieren Versand, Fälligkeit, Zahlungsabgleich und Mahnwesen für das Rechnungsdokument (PDF). Das Plugin gibt es auf Deutsch und Englisch.
 
 ## Dokumentation und Support
 
@@ -41,11 +41,11 @@ Receivables for Kimai follows your invoices from their creation in Kimai to the 
 ## Requirements
 
 - Kimai 2.69 or later, self-hosted, PHP 8.2 or later
-- a background service, ideally every minute (cron, systemd or container)
+- a background service (cron, systemd or container)
 - for e-invoices: the [InvoiceBundle]({% link _store/{{ page.lang }}/invoice-bundle.md %}) and the KoSIT validator as a container
 - for invoice templates in DOCX, ODT or XLSX format: Gotenberg or LibreOffice
 
-Without the InvoiceBundle, dispatch, due dates, payment reconciliation and dunning work. The full range of functions, above all e-invoicing, is only available with the InvoiceBundle. The plugin is available in English and German.
+Best combined with Kimai's [InvoiceBundle]({% link _store/{{ page.lang }}/invoice-bundle.md %}): it creates the e-invoice, Receivables for Kimai validates, sends and archives it and follows it to the incoming payment. Without the InvoiceBundle, dispatch, due dates, payment reconciliation and dunning work for the invoice document (PDF). The plugin is available in English and German.
 
 ## Documentation and support
 
