@@ -1,0 +1,34 @@
+{%- comment -%}
+Shows how a success story customer runs Kimai: as "Kimai Cloud" or "Self-hosted" tag.
+Reads the story front matter:
+  version: cloud | onpremise
+Parameters:
+  story  - the story document (default: page)
+  links  - true to link the tag to the pricing or download page
+  class  - extra classes for the wrapper
+{%- endcomment -%}
+{%- assign story = include.story | default: page -%}
+{%- if story.version == 'cloud' or story.version == 'onpremise' -%}
+{%- assign lang = story.lang | default: page.lang -%}
+{%- assign t = site.data[lang].translation.stories -%}
+{%- assign t_en = site.data.en.translation.stories -%}
+{%- if story.version == 'cloud' -%}
+    {%- assign color = 'primary' -%}
+    {%- assign icon = 'bx bx-cloud' -%}
+    {%- assign label = t.tag-cloud | default: t_en.tag-cloud -%}
+    {%- assign tooltip = t.tag-cloud-title | default: t_en.tag-cloud-title -%}
+    {%- assign link_target = site.pages | filter_slug_lang: 'pricing' -%}
+{%- else -%}
+    {%- assign color = 'info' -%}
+    {%- assign icon = 'bx bx-server' -%}
+    {%- assign label = t.tag-onpremise | default: t_en.tag-onpremise -%}
+    {%- assign tooltip = t.tag-onpremise-title | default: t_en.tag-onpremise-title -%}
+    {%- assign link_target = site.pages | filter_slug_lang: 'download' -%}
+{%- endif -%}
+{%- if include.links -%}{%- assign tag_el = 'a' -%}{%- else -%}{%- assign tag_el = 'span' -%}{%- endif -%}
+<div class="d-flex flex-wrap gap-2 {{ include.class }}">
+    <{{ tag_el }}{% if include.links %} href="{{ link_target.url }}"{% endif %} class="badge rounded-pill fs-sm fw-semibold d-inline-flex align-items-center text-decoration-none bg-faded-{{ color }} text-{{ color }}" title="{{ tooltip }}">
+        <i class="{{ icon }} fs-base me-1"></i>{{ label }}
+    </{{ tag_el }}>
+</div>
+{%- endif -%}
