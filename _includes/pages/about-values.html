@@ -1,0 +1,17 @@
+{% assign values = "pricing:bx bx-purchase-tag-alt,ideas:bx bx-git-branch,privacy:bx bx-check-shield,giving-back:bx bx-heart" | split: "," %}
+<section class="about-values">
+    <div class="container">
+        <h2 class="about-heading">{{ t.values.title | default: en.values.title }}</h2>
+        <div class="about-values-grid">
+            {% for value in values %}
+            {% assign parts = value | split: ":" %}
+            {% assign key = parts[0] %}
+            <div class="about-value">
+                <span class="about-value-icon"><i class="{{ parts[1] }}" aria-hidden="true"></i></span>
+                <h3>{{ t.values[key].title | default: en.values[key].title }}</h3>
+                <p>{{ t.values[key].content | default: en.values[key].content }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

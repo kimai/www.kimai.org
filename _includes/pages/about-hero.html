@@ -1,0 +1,126 @@
+{% comment %}
+    "<translation key for the label>:<config key for the number>[:currency]", the numbers are in _config.yml
+    and formatted with _plugins/number_format.rb, all but the amount in Euro get a "+"
+{% endcomment %}
+{% assign stats = "timesheets:cloud_timesheets,teams:kimai_customers,countries:customer_countries,languages:kimai_translations,funding:vc_funding:currency" | split: "," %}
+<section class="about-section about-hero">
+    <div class="container">
+        <p class="about-title">{{ t.name | default: en.name }}<span>.</span></p>
+        <div class="about-hero-row">
+            <ul class="about-stats" data-about-stats>
+                {% for entry in stats %}
+                {% assign entry_parts = entry | split: ":" %}
+                {% assign stat = entry_parts[0] %}
+                {% assign stat_config = entry_parts[1] %}
+                <li>
+                    <span class="about-stat-value" data-about-count><span>
+                        {%- if entry_parts[2] == 'currency' -%}
+                            {{- site[stat_config] | currency_format -}}
+                        {%- else -%}
+                            {{- site[stat_config] | number_format -}}+
+                        {%- endif -%}
+                    </span></span>
+                    <span class="about-stat-label">{{ t.stats[stat].label | default: en.stats[stat].label }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+            <div class="about-hero-text">
+                <h1>{{ t.headline | default: en.headline }}</h1>
+                {{ t.intro | default: en.intro | markdownify }}
+                <div class="about-actions">
+                    {% include link-cloud-start.html classes="btn btn-primary btn-lg" %}
+                    {% assign demo_title = t.demo-button | default: en.demo-button %}
+                    {% include link-translated-menu.html item="demo" class="btn btn-outline-primary btn-lg" title=demo_title %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+(function () {
+    // Counts every number up to its final value, starting at the smallest number with the same amount of digits
+    // (40 starts at 10, 110 at 100), so the length never changes. The smallest number finishes first.
+    // The final text stays in place (invisible, but readable for screen readers) and keeps the width,
+    // the counter is laid on top of it and puts its digits into the final text, so it keeps the separators of the language.
+    const list = document.querySelector('[data-about-stats]');
+    if (list === null || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+
+    const counters = [];
+    list.querySelectorAll('[data-about-count]').forEach((element) => {
+        const final = element.firstElementChild;
+        const match = final.textContent.trim().match(/^(\D*)(\d(?:[\d.,'\s\u00a0\u202f]*\d)?)(\D*)$/);
+        if (match === null) {
+            return;
+        }
+        const digits = match[2].replace(/\D/g, '');
+        const target = parseInt(digits, 10);
+        const from = Math.pow(10, digits.length - 1);
+        if (target <= from) {
+            return;
+        }
+        const count = document.createElement('span');
+        count.className = 'about-stat-count';
+        count.setAttribute('aria-hidden', 'true');
+        element.appendChild(count);
+        counters.push({ element, count, from, target, prefix: match[1], pattern: match[2], suffix: match[3] });
+    });
+
+    // every value has as many digits as the final number, so it replaces the digits of the final text one by one
+    const format = (counter, value) => {
+        const digits = String(value);
+        let position = 0;
+        return counter.prefix + counter.pattern.replace(/\d/g, () => digits.charAt(position++)) + counter.suffix;
+    };
+
+    // duration in milliseconds, from the smallest to the largest number
+    const durations = [1500, 1700, 1900, 2300];
+    counters.slice().sort((a, b) => a.target - b.target).forEach((counter, rank) => {
+        counter.duration = durations[Math.min(rank, durations.length - 1)] + Math.max(0, rank - durations.length + 1) * 400;
+    });
+
+    const render = (counter, value) => {
+        counter.count.textContent = format(counter, value);
+    };
+
+    counters.forEach((counter) => {
+        counter.element.classList.add('is-counting');
+        render(counter, counter.from);
+    });
+
+    const start = (now) => {
+        const step = (time) => {
+            let running = false;
+            counters.forEach((counter) => {
+                const progress = Math.min((time - now) / counter.duration, 1);
+                if (progress < 1) {
+                    running = true;
+                    // ease out: fast at the start, slow towards the final number
+                    render(counter, Math.round(counter.from + (counter.target - counter.from) * (1 - Math.pow(1 - progress, 3))));
+                } else if (counter.element.classList.contains('is-counting')) {
+                    counter.count.remove();
+                    counter.element.classList.remove('is-counting');
+                }
+            });
+            if (running) {
+                window.requestAnimationFrame(step);
+            }
+        };
+        window.requestAnimationFrame(step);
+    };
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+                observer.disconnect();
+                window.requestAnimationFrame(start);
+            }
+        });
+        observer.observe(list);
+    } else {
+        window.requestAnimationFrame(start);
+    }
+})();
+</script>

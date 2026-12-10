@@ -1,0 +1,16 @@
+{% assign years = "2018,2020,2022,2025,2027" | split: "," %}
+<section class="about-section about-journey-section">
+    <div class="container">
+        <h2 class="about-heading">{{ t.journey.title | default: en.journey.title }}</h2>
+        <ol class="about-journey">
+            {% for year in years %}
+            {% assign key = 'year-' | append: year %}
+            <li>
+                <span class="about-journey-marker" aria-hidden="true"></span>
+                <span class="about-journey-year">{{ year }}</span>
+                <span class="about-journey-text">{{ t.journey[key] | default: en.journey[key] }}</span>
+            </li>
+            {% endfor %}
+        </ol>
+    </div>
+</section>

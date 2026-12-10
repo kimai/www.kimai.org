@@ -1,0 +1,12 @@
+<section class="about-section">
+    <div class="container">
+        <div class="about-cta">
+            <h2>{{ t.cta | default: en.cta }}</h2>
+            <div class="about-actions justify-content-center">
+                {% include link-cloud-start.html classes="btn btn-light btn-lg" %}
+                {% assign demo_title = t.demo-button | default: en.demo-button %}
+                {% include link-translated-menu.html item="demo" class="btn btn-outline-light btn-lg" title=demo_title %}
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,19 @@
+{% comment %} Unsplash image: https://unsplash.com/de/fotos/weisser-palast-tagsuber-Th2MisvdKr0 {% endcomment %}
+<section class="about-section">
+    <div class="container">
+        <img src="/images/about/vienna-belvedere.webp" alt="{{ t.austria.image-alt | default: en.austria.image-alt }}" class="about-photo" loading="lazy">
+        <div class="about-austria">
+            <div class="about-austria-title">
+                <h2>{{ t.austria.title | default: en.austria.title }} <span>{{ t.austria.subtitle | default: en.austria.subtitle }}</span></h2>
+            </div>
+            <div class="about-austria-text">
+                {{ t.austria.content | default: en.austria.content | markdownify }}
+                <ul class="about-chips">
+                    <li class="about-chip">{{ t.austria.provider | default: en.austria.provider }}</li>
+                    <li class="about-chip">{{ t.austria.servers | default: en.austria.servers }}</li>
+                    <li class="about-chip">{{ t.austria.github | default: en.austria.github }}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>

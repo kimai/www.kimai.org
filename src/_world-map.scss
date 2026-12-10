@@ -17,6 +17,8 @@
 
 .world-map-stage {
     position: relative;
+    flex: 2 1 560px;
+    min-width: 0;
 }
 
 .world-map-canvas {
@@ -75,27 +77,33 @@
     }
 }
 
-.world-map-legend {
+// caption with title and legend next to the map, below it on small screens
+.world-map-figure {
     display: flex;
     flex-wrap: wrap;
-    gap: .5rem 1.5rem;
     align-items: center;
-    justify-content: center;
-    margin-top: 2rem;
-    font-size: $font-size-sm;
+    gap: 3rem;
+    margin: 0;
+}
 
-    ul {
-        display: flex;
-        flex-wrap: wrap;
-        gap: .5rem 1.5rem;
-        justify-content: center;
-        margin: 0;
+.world-map-caption {
+    flex: 1 1 320px;
+
+    p {
+        font-size: 1.125rem;
     }
+}
+
+.world-map-legend {
+    display: flex;
+    flex-direction: column;
+    gap: .625rem;
+    margin: 0;
 
     li {
         display: flex;
         align-items: center;
-        gap: .5rem;
+        gap: .625rem;
     }
 }
 
@@ -112,8 +120,8 @@
 .world-map-swatch {
     display: inline-block;
     flex-shrink: 0;
-    width: 1rem;
-    height: 1rem;
+    width: 2.25rem;
+    height: 2.25rem;
     background: var(--world-map-fill, var(--world-map-land));
-    border-radius: .25rem;
+    border-radius: .625rem;
 }
