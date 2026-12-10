@@ -11,7 +11,7 @@ Receivables for Kimai begleitet Ihre Rechnungen von der Erstellung in Kimai bis 
 - **Integrationen**: beliebige Webhooks für Ereignisse von der Rechnung bis zur Zahlung, mit frei zusammenstellbaren Schritten. Vorkonfigurierte Abläufe gibt es für die Archivierung in Paperless-ngx, für n8n und für Push-Nachrichten über ntfy.
 - **Fälligkeit**: Zahlungsziel in Geschäftstagen (ohne Wochenenden und Feiertage) oder Kalendertagen
 - **Überblick**: Kennzahlen, Berichte zu offenen Posten und Altersstruktur mit Excel-Export, Dashboard-Widgets und eine REST-API
-- **Sprachen**: Oberfläche auf Deutsch und Englisch; Mails, Briefe und Signaturen an Kunden in beliebiger Sprache, je Kunde nach seiner Sprache in Kimai – Vorlagen für Deutsch und Englisch liegen bei, weitere legen Sie selbst an
+- **Sprachen**: Oberfläche auf Deutsch und Englisch, weitere Sprachen auf Anfrage; Mails, Briefe und Signaturen an Kunden in beliebiger Sprache, je Kunde nach seiner Sprache in Kimai – Vorlagen für Deutsch und Englisch liegen bei, weitere legen Sie selbst an
 
 ## Voraussetzungen
 
@@ -38,7 +38,7 @@ Receivables for Kimai follows your invoices from their creation in Kimai to the 
 - **Integrations**: custom webhooks for events from the invoice to the payment, with freely combined steps. Preconfigured flows are available for archiving in Paperless-ngx, for n8n and for push messages via ntfy.
 - **Due dates**: payment terms in business days (without weekends and public holidays) or calendar days
 - **Overview**: key figures, reports on open items and receivables aging with Excel export, dashboard widgets and a REST API
-- **Languages**: user interface in English and German; e-mails, letters and signatures to customers in any language, per customer by their language in Kimai – templates for English and German are included, you add others yourself
+- **Languages**: user interface in English and German, further languages on request; e-mails, letters and signatures to customers in any language, per customer by their language in Kimai – templates for English and German are included, you add others yourself
 
 ## Requirements
 
