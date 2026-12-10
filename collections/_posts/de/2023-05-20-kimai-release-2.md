@@ -1,7 +1,7 @@
 ---
 title: "Kimai 2.0 – Es ist da!"
 date: "2023-05-20 10:00:00 +0200"
-image: /images/blog/cover-9.webp
+image: /images/blog/kimai-release-2.webp
 author: kevinpapst
 tags: [on-premise]
 ---
