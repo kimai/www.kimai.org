@@ -41,7 +41,7 @@
 <link rel="alternate" hreflang="uk" href="https://www.kimai.org/uk/about.html">
 <link rel="alternate" hreflang="zh-hans" href="https://www.kimai.org/zh_Hans/about.html">
 <link rel="alternate" hreflang="zh-hant" href="https://www.kimai.tw/about.html">
-<link href="/assets/build/main.css?v18" rel="stylesheet" />
+<link href="/assets/build/main.css?v19" rel="stylesheet" />
 
 </head>
 <body class="">
@@ -274,16 +274,183 @@
 
 
 
+<div class="about-page">
 
-<section class="hero container pt-md-1 pt-lg-4 pt-xl-5">
-    <div class="mt-4 py-2 pb-sm-3 pb-md-4 pb-lg-5 mx-auto text-center title-header">
-        
-        <h1 class="page-title  mb-lg-4 mb-3">
-            Sobre o Kimai
-        </h1>
-        
-        <p class="mb-4">O que começou como um projeto de hobby é agora a principal aplicação de rastreamento de tempo de código aberto do mundo. Vamos mergulhar em sua história.</p>
-        
+
+<section class="about-section about-hero">
+    <div class="container">
+        <p class="about-title">Sobre o Kimai<span>.</span></p>
+        <div class="about-hero-row">
+            <ul class="about-stats" data-about-stats="">
+                
+                
+                
+                
+                <li>
+                    <span class="about-stat-value" data-about-count=""><span>8 500 000+</span></span>
+                    <span class="about-stat-label">Registos de tempo criados</span>
+                </li>
+                
+                
+                
+                
+                <li>
+                    <span class="about-stat-value" data-about-count=""><span>7500+</span></span>
+                    <span class="about-stat-label">Equipas que usam o Kimai</span>
+                </li>
+                
+                
+                
+                
+                <li>
+                    <span class="about-stat-value" data-about-count=""><span>110+</span></span>
+                    <span class="about-stat-label">Países</span>
+                </li>
+                
+                
+                
+                
+                <li>
+                    <span class="about-stat-value" data-about-count=""><span>40+</span></span>
+                    <span class="about-stat-label">Idiomas</span>
+                </li>
+                
+                
+                
+                
+                <li>
+                    <span class="about-stat-value" data-about-count=""><span>0 €</span></span>
+                    <span class="about-stat-label">Capital de risco</span>
+                </li>
+                
+            </ul>
+            <div class="about-hero-text">
+                <h1>A aplicação de gestão de tempo de código aberto n.º 1 para equipas</h1>
+                <p>O Kimai é uma aplicação de gestão de tempo para empresas de todas as dimensões, desde profissionais independentes a empresas com milhares de colaboradores.</p>
+
+<p>Faz uma coisa e fá-la bem: regista as suas horas de trabalho, organiza-as por cliente e projeto e transforma-as em relatórios e faturas.</p>
+
+<p>Quer esteja a registar o seu primeiro projeto ou a migrar dez anos de dados de tempo da sua equipa, o Kimai mantém as suas horas e a sua faturação num só lugar. Veja por si: experimente a demonstração gratuita ou comece gratuitamente hoje mesmo.</p>
+
+                <div class="about-actions">
+                    <a href="https://www.kimai.cloud/auth/registration" class="btn btn-primary btn-lg">Comece gratuitamente</a>
+
+                    
+                    <a href="/pt/demo.html" class="btn btn-outline-primary btn-lg">Experimentar a demonstração</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+(function () {
+    // Counts every number up to its final value, starting at the smallest number with the same amount of digits
+    // (40 starts at 10, 110 at 100), so the length never changes. The smallest number finishes first.
+    // The final text stays in place (invisible, but readable for screen readers) and keeps the width,
+    // the counter is laid on top of it and puts its digits into the final text, so it keeps the separators of the language.
+    const list = document.querySelector('[data-about-stats]');
+    if (list === null || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+
+    const counters = [];
+    list.querySelectorAll('[data-about-count]').forEach((element) => {
+        const final = element.firstElementChild;
+        const match = final.textContent.trim().match(/^(\D*)(\d(?:[\d.,'\s\u00a0\u202f]*\d)?)(\D*)$/);
+        if (match === null) {
+            return;
+        }
+        const digits = match[2].replace(/\D/g, '');
+        const target = parseInt(digits, 10);
+        const from = Math.pow(10, digits.length - 1);
+        if (target <= from) {
+            return;
+        }
+        const count = document.createElement('span');
+        count.className = 'about-stat-count';
+        count.setAttribute('aria-hidden', 'true');
+        element.appendChild(count);
+        counters.push({ element, count, from, target, prefix: match[1], pattern: match[2], suffix: match[3] });
+    });
+
+    // every value has as many digits as the final number, so it replaces the digits of the final text one by one
+    const format = (counter, value) => {
+        const digits = String(value);
+        let position = 0;
+        return counter.prefix + counter.pattern.replace(/\d/g, () => digits.charAt(position++)) + counter.suffix;
+    };
+
+    // duration in milliseconds, from the smallest to the largest number
+    const durations = [1500, 1700, 1900, 2300];
+    counters.slice().sort((a, b) => a.target - b.target).forEach((counter, rank) => {
+        counter.duration = durations[Math.min(rank, durations.length - 1)] + Math.max(0, rank - durations.length + 1) * 400;
+    });
+
+    const render = (counter, value) => {
+        counter.count.textContent = format(counter, value);
+    };
+
+    counters.forEach((counter) => {
+        counter.element.classList.add('is-counting');
+        render(counter, counter.from);
+    });
+
+    const start = (now) => {
+        const step = (time) => {
+            let running = false;
+            counters.forEach((counter) => {
+                const progress = Math.min((time - now) / counter.duration, 1);
+                if (progress < 1) {
+                    running = true;
+                    // ease out: fast at the start, slow towards the final number
+                    render(counter, Math.round(counter.from + (counter.target - counter.from) * (1 - Math.pow(1 - progress, 3))));
+                } else if (counter.element.classList.contains('is-counting')) {
+                    counter.count.remove();
+                    counter.element.classList.remove('is-counting');
+                }
+            });
+            if (running) {
+                window.requestAnimationFrame(step);
+            }
+        };
+        window.requestAnimationFrame(step);
+    };
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+                observer.disconnect();
+                window.requestAnimationFrame(start);
+            }
+        });
+        observer.observe(list);
+    } else {
+        window.requestAnimationFrame(start);
+    }
+})();
+</script>
+
+
+<section class="about-section">
+    <div class="container">
+        <img src="/images/about/vienna-belvedere.webp" alt="O Palácio de Belvedere, em Viena" class="about-photo" loading="lazy" />
+        <div class="about-austria">
+            <div class="about-austria-title">
+                <h2>Made in Austria. <span>Desenvolvido em Viena.</span></h2>
+            </div>
+            <div class="about-austria-text">
+                <p>O Kimai foi desenvolvido em Viena, a capital da Áustria, pela Kimai GmbH, uma empresa de TI independente e autofinanciada.</p>
+
+<p>Somos uma empresa europeia e trabalhamos, agimos e comunicamos como tal. O Kimai Cloud está alojado na Alemanha desde sempre, muito antes de a soberania dos dados se tornar notícia. Os seus dados de tempo permanecem na União Europeia e estão protegidos pelo RGPD. O nosso parceiro de alojamento, a Hetzner, é uma empresa alemã conhecida pela infraestrutura estável e pelo funcionamento fiável.</p>
+
+                <ul class="about-chips">
+                    <li class="about-chip">Fornecedor da Áustria</li>
+                    <li class="about-chip">Servidores na Alemanha</li>
+                    <li class="about-chip">Código aberto no GitHub</li>
+                </ul>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -291,74 +458,318 @@
 
 
 
-<section class="container mb-5">
-    <div class="steps steps-center steps-sm steps-horizontal-lg" style="--bs-steps-number-size-sm: 1.5rem; --bs-steps-number-inner-size-sm: 1rem;">
 
-        <div class="step">
-            <div class="step-number"><div class="step-number-inner"></div></div>
-            <div class="step-body">
-                <h3 class="mb-3">2018</h3>
-                <p class="mb-0">A reescrita do Kimai chega à comunidade, a migração de dados funciona, a adoção está a subir.</p>
+<section class="about-section">
+    <div class="container" data-about-team="">
+        <h2 class="about-heading">Quem está por trás do Kimai</h2>
+        
+        
+        <article class="about-team-card" id="team-kevinpapst" data-about-team-member="">
+            <img src="/images/kevin-papst.webp" alt="Kevin Papst" class="about-team-photo" loading="lazy" />
+            <div class="about-team-body">
+                <span class="about-team-counter">01 / 03</span>
+                <h3 class="about-team-name">Kevin Papst</h3>
+                <span class="about-chip">Desenvolvimento</span>
+                <p class="about-team-bio">Desenvolve o Kimai desde 2018 e, como gerente, dirige a Kimai GmbH. Faz parte da comunidade de código aberto há mais de 25 anos.</p>
+                <div class="about-team-links">
+                    
+                    
+                    
+                    
+                    
+                    <a href="https://www.kevinpapst.de" target="_blank" rel="noopener" class="btn btn-sm btn-secondary" title="Website">
+                        <i class="bx bx-home" aria-hidden="true"></i>
+                    </a>
+                    
+                    
+                    
+                    
+                    
+                    
+                    <a href="https://github.com/kevinpapst" target="_blank" rel="noopener" class="btn btn-sm btn-secondary" title="GitHub">
+                        <i class="bx bxl-github" aria-hidden="true"></i>
+                    </a>
+                    
+                    
+                    
+                    
+                    
+                    
+                    <a href="https://www.linkedin.com/in/kevinpapst/" target="_blank" rel="noopener" class="btn btn-sm btn-secondary" title="LinkedIn">
+                        <i class="bx bxl-linkedin" aria-hidden="true"></i>
+                    </a>
+                    
+                    
+                    
+                    
+                    
+                    
+                    <a href="https://phpc.social/@kevinpapst" target="_blank" rel="noopener" class="btn btn-sm btn-secondary" title="Mastodon">
+                        <i class="bx bxl-mastodon" aria-hidden="true"></i>
+                    </a>
+                    
+                    
+                </div>
+            </div>
+        </article>
+        
+        
+        <article class="about-team-card" id="team-nikita" data-about-team-member="" hidden="">
+            <img src="/images/nikita.webp" alt="Nikita" class="about-team-photo" loading="lazy" />
+            <div class="about-team-body">
+                <span class="about-team-counter">02 / 03</span>
+                <h3 class="about-team-name">Nikita</h3>
+                <span class="about-chip">Comunicação</span>
+                <p class="about-team-bio">Ajuda a tirar o máximo partido do Kimai, desde responder a questões de suporte até criar tutoriais e fluxos de onboarding.</p>
+                <div class="about-team-links">
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    <a href="https://www.linkedin.com/in/welcome2nikita-ermakov/" target="_blank" rel="noopener" class="btn btn-sm btn-secondary" title="LinkedIn">
+                        <i class="bx bxl-linkedin" aria-hidden="true"></i>
+                    </a>
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                </div>
+            </div>
+        </article>
+        
+        
+        <article class="about-team-card" id="team-valentina" data-about-team-member="" hidden="">
+            <img src="/images/valentina.webp" alt="Valentina" class="about-team-photo" loading="lazy" />
+            <div class="about-team-body">
+                <span class="about-team-counter">03 / 03</span>
+                <h3 class="about-team-name">Valentina</h3>
+                <span class="about-chip">Marketing</span>
+                <p class="about-team-bio">Cuida dos perfis nas redes sociais, do blogue e da imagem visual do Kimai.</p>
+                <div class="about-team-links">
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    <a href="https://www.linkedin.com/in/ivalentina/" target="_blank" rel="noopener" class="btn btn-sm btn-secondary" title="LinkedIn">
+                        <i class="bx bxl-linkedin" aria-hidden="true"></i>
+                    </a>
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                </div>
+            </div>
+        </article>
+        
+        
+        <div class="about-team-nav">
+            <div class="about-team-thumbs">
+                
+                
+                <button type="button" aria-controls="team-kevinpapst" aria-pressed="true" aria-label="Mostrar Kevin Papst" data-about-team-thumb="0">
+                    <img src="/images/kevin-papst.webp" alt="" loading="lazy" />
+                </button>
+                
+                <button type="button" aria-controls="team-nikita" aria-pressed="false" aria-label="Mostrar Nikita" data-about-team-thumb="1">
+                    <img src="/images/nikita.webp" alt="" loading="lazy" />
+                </button>
+                
+                <button type="button" aria-controls="team-valentina" aria-pressed="false" aria-label="Mostrar Valentina" data-about-team-thumb="2">
+                    <img src="/images/valentina.webp" alt="" loading="lazy" />
+                </button>
+                
+            </div>
+            <div class="about-team-arrows">
+                <button type="button" class="about-team-prev" aria-label="Membro anterior da equipa" data-about-team-step="-1"><i class="bx bx-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="about-team-next" aria-label="Membro seguinte da equipa" data-about-team-step="1"><i class="bx bx-chevron-right" aria-hidden="true"></i></button>
             </div>
         </div>
-
-        <div class="step">
-            <div class="step-number"><div class="step-number-inner"></div></div>
-            <div class="step-body">
-                <h3 class="mb-3">2019</h3>
-                <p class="mb-0">Os primeiros plug-ins foram criados para avaliar o interesse por software de código aberto pago.</p>
-            </div>
-        </div>
-
-        <div class="step">
-            <div class="step-number"><div class="step-number-inner"></div></div>
-            <div class="step-body">
-                <h3 class="mb-3">2020</h3>
-                <p class="mb-0">Kimai é oferecido como um SaaS baseado em assinatura, com um plano grátis e dois pagos.</p>
-            </div>
-        </div>
-
-        <div class="step">
-            <div class="step-number"><div class="step-number-inner"></div></div>
-            <div class="step-body">
-                <h3 class="mb-3">2023</h3>
-                <p class="mb-0">O trabalho árduo finalmente está valendo a pena, e o Kimai agora é meu trabalho em tempo integral. Obrigado!</p>
-            </div>
-        </div>
-
+        
     </div>
 </section>
 
-<section class="container mb-5 py-md-3 py-lg-4 py-xl-5">
-    <img src="/images/kimai_logo.webp" class="float-sm-end" style="margin-left: 20px" alt="Kimai logo" />
-    <p>O Kimai é um software de rasteamento de tempo com uma longa história, a primeira versão foi lançada em 2006. Por que é que falo disto? Porque vi muitos programas vir e desaparecer desde lá - acredite-me quando digo: o Kimai existe para permanecer. Passei muitos anos a desenvolver o Kimai para me divertir, hoje Kimai é o meu negócio e nunca fui mais motivado a continuar a melhorar.</p>
+<script>
+(function () {
+    const root = document.querySelector('[data-about-team]');
+    const members = root.querySelectorAll('[data-about-team-member]');
+    const thumbs = root.querySelectorAll('[data-about-team-thumb]');
+    let current = 0;
 
-<p>Construo Kimai com um propósito: para gravar, gerir, avaliar e contabilizar horas de trabalho. Kimai suporta uma quantidade ilimitada de utilizadores, clientes, projetos e entradas de tempo, para poder gerir todas as suas equipas numa instalação fácil de usar. O Kimai é traduzido em dezenas de idiomas e é executado em qualquer dispositivo com acesso à Internet e um navegador, mesmo no seu dispositivo móvel quando está em movimento graças ao desenho responsivo.</p>
+    const show = (index) => {
+        current = (index + members.length) % members.length;
+        members.forEach((member, i) => { member.hidden = i !== current; });
+        thumbs.forEach((thumb, i) => thumb.setAttribute('aria-pressed', i === current ? 'true' : 'false'));
+    };
 
-<p>Pode criar faturas das suas planilhas de tempo diretamente no seu navegador, com modelos de fatura personalizáveis. Kimai também pode ser estendido de muitas maneiras, especialmente através dos muitos plugins criados por uma comunidade ativa.</p>
+    thumbs.forEach((thumb) => {
+        thumb.addEventListener('click', () => show(parseInt(thumb.dataset.aboutTeamThumb, 10)));
+    });
+    root.querySelectorAll('[data-about-team-step]').forEach((button) => {
+        button.addEventListener('click', () => show(current + parseInt(button.dataset.aboutTeamStep, 10)));
+    });
+})();
+</script>
 
-<p>Se é um freelancer, uma pequena organização ou uma empresa com centenas de funcionários, a Kimai pode ajudá-lo a gerir os seus negócios. Por favor, decida por si próprio e teste Kimai com a ajuda das instalações de demonstração.</p>
 
+<section class="about-values">
+    <div class="container">
+        <h2 class="about-heading">Os nossos valores</h2>
+        <div class="about-values-grid">
+            
+            
+            
+            <div class="about-value">
+                <span class="about-value-icon"><i class="bx bx-purchase-tag-alt" aria-hidden="true"></i></span>
+                <h3>Preços justos</h3>
+                <p>Os nossos preços só mudaram uma vez desde 2018. Oferecemos preços transparentes e mantemos o Kimai acessível durante todo o ano. As organizações sem fins lucrativos têm uma tarifa especial e, para os plugins, também oferecemos preços baseados no PIB de cada país.</p>
+            </div>
+            
+            
+            
+            <div class="about-value">
+                <span class="about-value-icon"><i class="bx bx-git-branch" aria-hidden="true"></i></span>
+                <h3>Abertos a ideias</h3>
+                <p>O Kimai é de código aberto, desenvolvido com a comunidade do GitHub e com colaboradores, e recebe sempre de braços abertos novas extensões, colaborações e pedidos de funcionalidades através de um roadmap público.</p>
+            </div>
+            
+            
+            
+            <div class="about-value">
+                <span class="about-value-icon"><i class="bx bx-check-shield" aria-hidden="true"></i></span>
+                <h3>Privacidade em primeiro lugar</h3>
+                <p>Os seus dados são sua propriedade. Vamos além dos requisitos do RGPD e reduzimos ao mínimo o número de subcontratantes utilizados. Os utilizadores do Cloud podem descarregar uma cópia de segurança completa dos seus dados.</p>
+            </div>
+            
+            
+            
+            <div class="about-value">
+                <span class="about-value-icon"><i class="bx bx-heart" aria-hidden="true"></i></span>
+                <h3>Dar algo em troca</h3>
+                <p>O código do Kimai é público e o núcleo pode ser alojado gratuitamente num servidor próprio. Com as nossas contribuições, apoiamos as ferramentas que utilizamos e a comunidade de código aberto de que fazemos parte.</p>
+            </div>
+            
+        </div>
+    </div>
 </section>
 
-<section class="pb-5 pt-md-1 pt-lg-4 pt-xl-5 mb-5" id="world-map">
-	<div class="container py-2 py-md-3 py-lg-4 py-xl-5">
-		<div class="mt-4 py-2 pb-sm-3 pb-md-4 pb-lg-5 mx-auto text-center title-header">
-			<h2 class="h1 mb-4">Kimai em todo o mundo</h2>
-			<p class="mb-4">Mais de 7500 equipas em mais de 113 países em todo o mundo utilizam o Kimai para registar o seu tempo de trabalho — estamos gratos pela sua enorme confiança.</p>
-		</div>
+
+<section class="about-section about-journey-section">
+    <div class="container">
+        <h2 class="about-heading">O nosso percurso</h2>
+        <ol class="about-journey">
+            
+            
+            <li>
+                <span class="about-journey-marker" aria-hidden="true"></span>
+                <span class="about-journey-year">2018</span>
+                <span class="about-journey-text">O Kevin lança o Kimai como aplicação de controlo de tempo para alojar num servidor próprio</span>
+            </li>
+            
+            
+            <li>
+                <span class="about-journey-marker" aria-hidden="true"></span>
+                <span class="about-journey-year">2020</span>
+                <span class="about-journey-text">O Kimai Cloud fica disponível como software alojado</span>
+            </li>
+            
+            
+            <li>
+                <span class="about-journey-marker" aria-hidden="true"></span>
+                <span class="about-journey-year">2022</span>
+                <span class="about-journey-text">1.000 empresas registam oficialmente o seu tempo no Kimai</span>
+            </li>
+            
+            
+            <li>
+                <span class="about-journey-marker" aria-hidden="true"></span>
+                <span class="about-journey-year">2025</span>
+                <span class="about-journey-text">Mais de 5 milhões de registos de tempo criados no Kimai Cloud</span>
+            </li>
+            
+            
+            <li>
+                <span class="about-journey-marker" aria-hidden="true"></span>
+                <span class="about-journey-year">2027</span>
+                <span class="about-journey-text">O Kimai Cloud passa a ser operado pela Kimai GmbH</span>
+            </li>
+            
+        </ol>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+    
+        
+            
+            
+
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+            
+            
+
+    
+        
+            
+            
+
+
+<section class="about-section" id="world-map">
+	<div class="container">
 		
 
 		<figure class="world-map-figure" data-world-map="" data-src="/images/world-map-%projection%.svg" data-projection="miller" data-dataset="all" data-lang="pt" data-label="Kimai em todo o mundo">
-			<div class="world-map-stage">
-				<div class="world-map-canvas" data-world-map-canvas=""></div>
-				<div class="tooltip bs-tooltip-top world-map-tooltip" role="tooltip" aria-hidden="true" data-world-map-tooltip="">
-					<div class="tooltip-arrow"></div>
-					<div class="tooltip-inner"></div>
-				</div>
-			</div>
-			<figcaption class="world-map-legend">
-				<ul class="list-unstyled">
+			<figcaption class="world-map-caption">
+				<h2 class="about-heading mb-4">Kimai em todo o mundo</h2>
+				<p class="mb-4">Mais de 7500 equipas em mais de 113 países em todo o mundo utilizam o Kimai para registar o seu tempo de trabalho — estamos gratos pela sua enorme confiança.</p>
+				<ul class="world-map-legend list-unstyled" data-world-map-legend="">
 					
 					<li><span class="world-map-swatch" data-level="1"></span><span data-level-label="1">Mais de 1 cliente</span></li>
 					
@@ -368,13 +779,19 @@
 					
 				</ul>
 			</figcaption>
+			<div class="world-map-stage" data-world-map-stage="">
+				<div class="world-map-canvas" data-world-map-canvas=""></div>
+				<div class="tooltip bs-tooltip-top world-map-tooltip" role="tooltip" aria-hidden="true" data-world-map-tooltip="">
+					<div class="tooltip-arrow"></div>
+					<div class="tooltip-inner"></div>
+				</div>
+			</div>
 			
 		</figure>
 	</div>
 </section>
 
 <script type="application/json" id="world-map-data">{"levels":[1,10,100],"datasets":["all","cloud","onpremise"],"countries":{"AD":{"all":1,"onpremise":1},"AE":{"all":10,"onpremise":10},"AL":{"all":1,"onpremise":1},"AM":{"all":1,"onpremise":1},"AO":{"all":1,"onpremise":1},"AR":{"all":10,"onpremise":10},"AT":{"all":100,"cloud":100,"onpremise":100},"AU":{"all":100,"cloud":10,"onpremise":10},"BA":{"all":1,"onpremise":1},"BD":{"all":1,"onpremise":1},"BE":{"all":100,"cloud":10,"onpremise":10},"BG":{"all":10,"cloud":1,"onpremise":10},"BH":{"all":1,"onpremise":1},"BR":{"all":10,"onpremise":10},"BY":{"all":1,"onpremise":1},"BZ":{"all":1,"onpremise":1},"CA":{"all":100,"cloud":10,"onpremise":100},"CH":{"all":100,"cloud":100,"onpremise":100},"CL":{"all":10,"onpremise":10},"CN":{"all":10,"onpremise":10},"CO":{"all":10,"cloud":1,"onpremise":10},"CR":{"all":1,"onpremise":1},"CY":{"all":10,"cloud":1,"onpremise":1},"CZ":{"all":100,"cloud":10,"onpremise":10},"DE":{"all":100,"cloud":100,"onpremise":100},"DK":{"all":10,"cloud":10,"onpremise":10},"DO":{"all":1,"onpremise":1},"DZ":{"all":1,"onpremise":1},"EC":{"all":1,"onpremise":1},"EE":{"all":10,"cloud":1,"onpremise":10},"EG":{"all":10,"onpremise":10},"ES":{"all":100,"cloud":10,"onpremise":100},"ET":{"all":1,"onpremise":1},"FI":{"all":10,"cloud":10,"onpremise":10},"FR":{"all":100,"cloud":10,"onpremise":100},"GB":{"all":100,"cloud":10,"onpremise":100},"GE":{"all":1,"onpremise":1},"GH":{"all":1,"onpremise":1},"GP":{"all":1,"onpremise":1},"GR":{"all":10,"cloud":1,"onpremise":1},"GT":{"all":1,"onpremise":1},"HK":{"all":1,"onpremise":1},"HN":{"all":1,"onpremise":1},"HR":{"all":10,"cloud":1,"onpremise":10},"HU":{"all":10,"cloud":1,"onpremise":10},"ID":{"all":10,"onpremise":10},"IE":{"all":10,"cloud":1,"onpremise":10},"IL":{"all":10,"cloud":1,"onpremise":10},"IN":{"all":100,"cloud":1,"onpremise":100},"IS":{"all":1,"cloud":1,"onpremise":1},"IT":{"all":100,"cloud":10,"onpremise":100},"JO":{"all":1,"onpremise":1},"JP":{"all":10,"cloud":1,"onpremise":10},"KE":{"all":1,"onpremise":1},"KG":{"all":1,"onpremise":1},"KR":{"all":10,"cloud":1,"onpremise":10},"KY":{"all":1,"onpremise":1},"KZ":{"all":1,"onpremise":1},"LI":{"all":1,"onpremise":1},"LK":{"all":1,"onpremise":1},"LT":{"all":10,"cloud":1,"onpremise":1},"LU":{"all":10,"cloud":1,"onpremise":10},"LV":{"all":1,"cloud":1,"onpremise":1},"MA":{"all":1,"onpremise":1},"MD":{"all":1,"onpremise":1},"ME":{"all":1,"onpremise":1},"MG":{"all":1,"onpremise":1},"MK":{"all":1,"onpremise":1},"MQ":{"all":1,"onpremise":1},"MT":{"all":1,"onpremise":1},"MU":{"all":1,"onpremise":1},"MV":{"all":1,"onpremise":1},"MX":{"all":10,"onpremise":10},"MY":{"all":10,"onpremise":10},"NA":{"all":1,"onpremise":1},"NC":{"all":1,"onpremise":1},"NI":{"all":1,"onpremise":1},"NL":{"all":100,"cloud":10,"onpremise":100},"NO":{"all":10,"cloud":10,"onpremise":10},"NP":{"all":1,"onpremise":1},"NZ":{"all":10,"cloud":1,"onpremise":10},"OM":{"all":1,"onpremise":1},"PA":{"all":1,"onpremise":1},"PE":{"all":1,"onpremise":1},"PG":{"all":1,"onpremise":1},"PH":{"all":10,"onpremise":10},"PK":{"all":10,"cloud":1,"onpremise":10},"PL":{"all":100,"cloud":10,"onpremise":100},"PT":{"all":10,"cloud":10,"onpremise":10},"PY":{"all":1,"cloud":1,"onpremise":1},"RO":{"all":10,"cloud":10,"onpremise":10},"RS":{"all":10,"cloud":1,"onpremise":1},"RU":{"all":10,"onpremise":10},"SA":{"all":1,"onpremise":1},"SC":{"all":1,"onpremise":1},"SE":{"all":10,"cloud":10,"onpremise":10},"SG":{"all":10,"cloud":1,"onpremise":10},"SI":{"all":10,"cloud":1,"onpremise":10},"SK":{"all":10,"cloud":1,"onpremise":10},"SN":{"all":1,"onpremise":1},"SV":{"all":1,"onpremise":1},"TH":{"all":10,"onpremise":10},"TJ":{"all":1,"onpremise":1},"TN":{"all":1,"onpremise":1},"TR":{"all":10,"cloud":1,"onpremise":10},"TW":{"all":10,"onpremise":10},"UA":{"all":10,"cloud":1,"onpremise":10},"US":{"all":100,"cloud":100,"onpremise":100},"UY":{"all":1,"cloud":1,"onpremise":1},"VE":{"all":1,"onpremise":1},"VN":{"all":10,"onpremise":10},"ZA":{"all":10,"cloud":1,"onpremise":10},"ZW":{"all":1,"onpremise":1}}}</script>
-
 <script>
 (function () {
     const figure = document.querySelector('[data-world-map]');
@@ -479,7 +896,11 @@
         });
     };
 
-    loadProjection(figure.dataset.projection).catch(() => figure.classList.add('d-none'));
+    // without a map, the legend has nothing to explain
+    loadProjection(figure.dataset.projection).catch(() => {
+        figure.querySelector('[data-world-map-stage]').classList.add('d-none');
+        figure.querySelector('[data-world-map-legend]').classList.add('d-none');
+    });
 
     document.querySelectorAll('input[name="world-map-projection"]').forEach((input) => {
         input.addEventListener('change', (event) => {
@@ -496,160 +917,537 @@
 })();
 </script>
 
-<section class="bg-secondary pb-5 pt-md-1 pt-lg-4 pt-xl-5">
-    <div class="container py-2 py-md-3 py-lg-4 py-xl-5">
-        <div class="row justify-content-center pb-sm-3 pb-md-4 pb-lg-5">
-            <div class="col-md-10 col-lg-8 text-center">
-                <h2 class="h1 mb-4">Quem está construindo o Kimai?</h2>
-                <p>O Kimai e a Cloud são desenvolvidos e operados por Kevin, um programador de software independente de Viena (Áustria).</p>
-            </div>
-        </div>
-        <div class="row row-cols-1 row-cols-md-2 gx-3 gx-lg-4 pb-sm-3 pb-md-4 pb-lg-5">
-            <div class="col-md-4">
-                <div class="position-relative d-flex h-100">
-                    <div class="position-absolute top-0 start-0 w-100 h-100 rounded-3 bg-size-cover bg-repeat-0 bg-position-center" style="background-image: url(/images/kevin-papst.webp);"></div>
-                </div>
-            </div>
-            <div class="col-md-8">
-                <figure class="card position-relative border-0 shadow-sm py-3 p-0 p-lg-4 mt-4 mb-0 ms-xl-5">
-                    <span class="btn btn-icon btn-primary btn-lg shadow-primary pe-none position-absolute top-0 start-0 translate-middle-y ms-4 ms-lg-5">
-                        <i class="bx bxs-quote-left"></i>
-                    </span>
-                    <div class="card-body mt-2 mb-0">
-                        <p class="fs-lg">
-                        
-                            <p>Sempre foi o meu sonho ganhar a vida com um produto de código aberto. Com o Kimai, consegui desenvolver um software que oferece grande valor aos meus clientes e cujo desenvolvimento me motiva todos os dias.</p>
 
-<p>Meus agradecimentos especiais à grande comunidade pela sua lealdade ao longo dos anos. Estou ansioso pelos próximos 10 anos do Kimai 🚀</p>
-
-                        
-                        </p>
-                    </div>
-                    <figcaption class="card-footer border-0 d-sm-flex pt-0 mt-n3 mt-lg-0">
-                        <div class="d-flex align-items-center border-end-sm pe-sm-4 me-sm-4">
-                            <img src="/images/kevin-papst.webp" width="48" class="d-md-none rounded-circle" alt="Kevin Papst" />
-                            <div class="ps-3 ps-md-0">
-                                <h5 class="fw-semibold lh-base mb-0">Kevin Papst</h5>
-                                <span class="fs-sm text-muted">Building Kimai since 2009</span>
-                            </div>
-                        </div>
-                        <p class="d-block my-1 ms-5 mt-sm-0 ms-sm-0">
-                            
-                            <a href="https://www.kevinpapst.de" class="btn btn-icon btn-secondary btn-dribbble btn-lg me-1" role="button" target="_blank">
-                                <i class="bx bx-home"></i>
-                            </a>
-                            
-                            
-                            <a href="https://phpc.social/@kevinpapst" class="btn btn-icon btn-secondary btn-messenger btn-lg me-1" role="button" target="_blank">
-                                <i class="bx bxl-mastodon"></i>
-                            </a>
-                            
-                            
-                            <a href="https://www.linkedin.com/in/kevinpapst/" class="btn btn-icon btn-secondary btn-linkedin btn-lg me-1" role="button" target="_blank">
-                                <i class="bx bxl-linkedin"></i>
-                            </a>
-                            
-                            
-                            <a href="https://github.com/kevinpapst" class="btn btn-icon btn-secondary btn-github btn-lg me-1" role="button" target="_blank">
-                                <i class="bx bxl-github"></i>
-                            </a>
-                            
-                        </p>
-                    </figcaption>
-                </figure>
-            </div>
-        </div>
-        <div class="row mt-3">
-            <div class="col-md-4">
-                <div class="feature">
-                    <p class="fs-5">Colaboração</p>
-                    <p>Os clientes apreciam a conveniência que vem com o suporte gratuito, e a troca é uma parte essencial do meu trabalho. Eu adoro o envolvimento da comunidade no GitHub, a colaboração e o trabalho ágil. A melhoria constante com base no seu feedback torna esta jornada uma experiência extraordinária.</p>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="feature">
-                    <p class="fs-5">Tecnologia</p>
-                    <p>Como desenvolvedor, adoro testar novas tecnologias. E se isso melhorar a forma como você interage com o Kimai, chamaria de uma situação ganha-ganha. A UI (Interface do Usuário) e a UX (Experiência do Usuário) são cruciais para mim, pois o software deve ser fácil de usar. A segurança é um requisito padrão, e o software de código aberto é um fator de sucesso importante para muitos negócios.</p>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="feature">
-                    <p class="fs-5">Alegria no Trabalho</p>
-                    <p>O desenvolvimento do Kimai é a combinação ideal da profissão que amo, com suas infinitas possibilidades de educação, e a necessidade de ganhar dinheiro para sustentar minha família. Graças ao Kimai, posso passar mais tempo com minha esposa e filho, o que provavelmente é a melhor motivação que se pode imaginar.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="pb-5 pt-md-1 pt-lg-4 pt-xl-5 mb-5">
-    <div class="container py-2 py-md-3 py-lg-4 py-xl-5">
-        <div class="mt-4 py-2 pb-sm-3 pb-md-4 pb-lg-5 mx-auto text-center title-header">
-            <h2 class="h1 mb-4">Como tudo começou</h2>
-            <p class="mb-4">O Kimai tem uma longa história e existe desde 2006. Aqui está uma breve visão geral de como tudo começou.</p>
-        </div>
-
-        <div class="steps steps-center steps-sm steps-horizontal-lg" style="--bs-steps-number-size-sm: 1.5rem; --bs-steps-number-inner-size-sm: 1rem;;">
-            <div class="step">
-                <div class="step-number"><div class="step-number-inner"></div></div>
-                <div class="step-body">
-                    <h3 class="mb-3">2006</h3>
-                    <p class="mb-0">A primeira versão do Kimai é lançada e gradualmente ganha uma base crescente de usuários e desenvolvedores.</p>
-                </div>
-            </div>
-
-            <div class="step">
-                <div class="step-number"><div class="step-number-inner"></div></div>
-                <div class="step-body">
-                    <h3 class="mb-3">2009</h3>
-                    <p class="mb-0">Torsten, o desenvolvedor inicial, queria encerrar o Kimai. Kevin assume e se torna o mantenedor.</p>
-                </div>
-            </div>
-
-            <div class="step">
-                <div class="step-number"><div class="step-number-inner"></div></div>
-                <div class="step-body">
-                    <h3 class="mb-3">2014</h3>
-                    <p class="mb-0">A última versão do Kimai 1 é criada, o desenvolvimento é interrompido e não há muito mais atividade.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="container py-2 py-md-3 py-lg-4 py-xl-5">
-        <p>O Kimai tem uma longa história e estava muito à frente do seu tempo quando a equipa de Torsten Höltge começou a desenvolvê-lo em 2006. Tinha um design responsivo (graças a muita magia do Javascript) numa altura em que a palavra ainda nem sequer tinha sido oficialmente inventada.
-Assumi o desenvolvimento do Kimai em 2009, quando Torsten quis pará-lo por falta de tempo, e mantive e ampliei o Kimai durante vários anos com a ajuda de outros entusiastas do código aberto.</p>
-
-<p>Entretanto, a comunidade PHP estava a fazer grandes progressos, enquanto o Kimai estava a ficar cada vez mais para trás devido à sua história. A base tinha muitas fraquezas técnicas e, após muitos anos de desenvolvimento, a base de código estava a tornar-se cada vez mais difícil de manter.
-A ideia de reescrever o Kimai com frameworks modernas já existia há algum tempo, também impulsionada por pedidos da comunidade, mas ninguém tinha os recursos para levar essa ideia adiante. No final de 2017, vários factores juntaram-se e aproveitei o momento para começar a desenvolver o próximo passo evolutivo, o “Kimai 2”.</p>
-
-<p>O Kimai original foi lançado em 2006 e tem sido utilizado por muitas pessoas em todo o mundo, pelo que me orgulho disso e também da sua grande comunidade. Gostaria de agradecer a todos os que contribuíram para o Kimai.</p>
-
-        <p>
-            <a href="/pt/blog/tags-version-1.html" class="btn btn-outline-primary">
-                Encontre notícias mais antigas sobre Kimai 1 aqui
-                <i class="bx bx-right-arrow-alt ms-1 fs-lg"></i>
-            </a>
-        </p>
+<section class="about-section">
+    <div class="container">
+        <h2 class="about-heading mb-4">Apoiados por uma comunidade viva</h2>
+        <p class="about-community-intro">O Kimai não seria o mesmo sem as pessoas que contribuem para ele, que o usam para registar o seu tempo e que continuam a impulsionar o seu desenvolvimento. Valorizamos a nossa grande comunidade e estamos-lhe gratos:</p>
+        <ul class="about-thanks">
+            
+            <li><span><strong>Todas as pessoas, em todo o mundo, que registam o seu tempo</strong> e usam o Kimai todos os dias</span></li>
+            
+            <li><span><strong>Os responsáveis por projetos de código aberto</strong> que criaram as frameworks e as bibliotecas em que o Kimai se baseia</span></li>
+            
+            <li><span><strong>Os membros do fórum</strong> que reportam problemas, partilham ideias e ajudam outros utilizadores</span></li>
+            
+            <li><span><strong>Torsten Höltge</strong>, que criou a primeira aplicação gratuita de controlo de tempo em 2006</span></li>
+            
+            <li><span><strong>Os programadores e as programadoras</strong> que escrevem código, corrigem erros e expandem o Kimai muito além das suas funcionalidades principais</span></li>
+            
+            <li><span><strong>Os tradutores e as tradutoras</strong> que tornam o Kimai disponível em mais idiomas</span></li>
+            
+        </ul>
     </div>
 </section>
 
 
 
 
-    
+
+
+<section class="about-section about-reviews-section">
+    <div class="container">
+        <h2 class="about-heading">Adorado por muitas equipas</h2>
+    </div>
+    <div class="about-reviews">
         
-<section class="container pt-3 pb-4 pb-md-5">
-    <div class="card border-0 bg-dark">
-        <div class="card-body p-md-5 p-4 bg-size-cover" style="background-image: url(/images/layout/contact-bg.webp);">
-            <div class="py-md-5 py-4 text-center">
-                <p class="lead text-light opacity-70 mb-3">Pronto para começar?</p>
-                <h2 class="text-light pb-3 pb-lg-0 mb-lg-5">Comece já a controlar o seu tempo</h2>
-                <a href="https://www.kimai.cloud/auth/registration" class="btn btn-success btn-lg">Comece gratuitamente</a>
+        
+        
+        <div class="about-reviews-row">
+            <div class="about-reviews-track">
+                
+                
+                
+                <figure class="about-review">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/logo_emilum.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Ronald Schiefer</p>
+                            <span class="about-review-role">Owner, CEO &ndash; Emilum</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">We are absolutely convinced by the solution. Above all, open source and self-hosting – that's great!
+It runs very stably for us on an Ubuntu server in Hyper-V.
+The support is first-rate, competent, fast and friendly.
+My absolute recommendation.</p>
+                </figure>
+                
+                
+                <figure class="about-review">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/schuett.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Stefan Schütt</p>
+                            <span class="about-review-role">Member of the Board &ndash; Pagemachine AG</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">We recently made the switch from Toggl to a self-hosted Kimai. As a TYPO3 agency, open source, data sovereignty, and full control over the software were essential to us. We wanted to decide ourselves when to enable specific features and have the freedom to implement our own customizations. The migration of data from Toggl to Kimai was smooth, and our team quickly adapted to the interface, which resembles Toggl but offers more advanced options—especially for reporting and analytics.</p>
+                </figure>
+                
+                
+                <figure class="about-review">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/steven-broos.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Steven Broos</p>
+                            <span class="about-review-role">Freelance System Engineer &ndash; BITS</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">As a freelancer, time keeping is really important. Kimai makes it a breeze doing so.
+Thanks to the API I can automatically start and stop timings when arriving/leaving my customers' premises.
+And best of all, it’s from Europe! :-)
+Thanks for making such a nice software !</p>
+                </figure>
+                
+                
+                <figure class="about-review">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/integrament.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Rüdiger</p>
+                            <span class="about-review-role">Informático &ndash; Integrament</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">At this point, I would like to say a big thank you to Kimai.
+Any queries you may have are answered promptly, politely and competently.
+For us as a small provider of social services, it's great that we can use such a professional programme as a basic version free of charge. Even if paid modules are added, it’s a good feeling to know that the money is going to a dedicated, small software company.
+👍🏼👍🏼👍🏼
+❤️</p>
+                </figure>
+                
+                
+                <figure class="about-review">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/laurin-berli.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Laurin Berli</p>
+                            <span class="about-review-role">CEO &ndash; AlpineLink GmbH</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">Kimai has been with my company since the very beginning. As a service provider, it is important for us and our customers that we can bill for projects down to the minute. Our customers appreciate the clear overview of the work performed (duration, activity, etc.). We appreciate no Excel, everything in one place, faster and easier support, open source, and many other features.</p>
+                </figure>
+                
+                
+                <figure class="about-review">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/trintec.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Thomas Reutimann</p>
+                            <span class="about-review-role">Inhaber &ndash; TRINTEC Informatik GmbH</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">We’ve been using the brilliant Kimai tool for a while now and have recommended it to many people. Recently, we came up with an idea internally that we’ve implemented and are currently expanding. It involves an order management system with a management portal built on the Kimai platform. By the way, it’s absolutely fantastic. It’s truly impressive how well the tool has been documented and how open it is to customizations.</p>
+                </figure>
+                
+                
+                
+                
+                <figure class="about-review" aria-hidden="true">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/logo_emilum.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Ronald Schiefer</p>
+                            <span class="about-review-role">Owner, CEO &ndash; Emilum</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">We are absolutely convinced by the solution. Above all, open source and self-hosting – that's great!
+It runs very stably for us on an Ubuntu server in Hyper-V.
+The support is first-rate, competent, fast and friendly.
+My absolute recommendation.</p>
+                </figure>
+                
+                
+                <figure class="about-review" aria-hidden="true">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/schuett.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Stefan Schütt</p>
+                            <span class="about-review-role">Member of the Board &ndash; Pagemachine AG</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">We recently made the switch from Toggl to a self-hosted Kimai. As a TYPO3 agency, open source, data sovereignty, and full control over the software were essential to us. We wanted to decide ourselves when to enable specific features and have the freedom to implement our own customizations. The migration of data from Toggl to Kimai was smooth, and our team quickly adapted to the interface, which resembles Toggl but offers more advanced options—especially for reporting and analytics.</p>
+                </figure>
+                
+                
+                <figure class="about-review" aria-hidden="true">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/steven-broos.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Steven Broos</p>
+                            <span class="about-review-role">Freelance System Engineer &ndash; BITS</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">As a freelancer, time keeping is really important. Kimai makes it a breeze doing so.
+Thanks to the API I can automatically start and stop timings when arriving/leaving my customers' premises.
+And best of all, it’s from Europe! :-)
+Thanks for making such a nice software !</p>
+                </figure>
+                
+                
+                <figure class="about-review" aria-hidden="true">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/integrament.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Rüdiger</p>
+                            <span class="about-review-role">Informático &ndash; Integrament</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">At this point, I would like to say a big thank you to Kimai.
+Any queries you may have are answered promptly, politely and competently.
+For us as a small provider of social services, it's great that we can use such a professional programme as a basic version free of charge. Even if paid modules are added, it’s a good feeling to know that the money is going to a dedicated, small software company.
+👍🏼👍🏼👍🏼
+❤️</p>
+                </figure>
+                
+                
+                <figure class="about-review" aria-hidden="true">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/laurin-berli.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Laurin Berli</p>
+                            <span class="about-review-role">CEO &ndash; AlpineLink GmbH</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">Kimai has been with my company since the very beginning. As a service provider, it is important for us and our customers that we can bill for projects down to the minute. Our customers appreciate the clear overview of the work performed (duration, activity, etc.). We appreciate no Excel, everything in one place, faster and easier support, open source, and many other features.</p>
+                </figure>
+                
+                
+                <figure class="about-review" aria-hidden="true">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/trintec.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Thomas Reutimann</p>
+                            <span class="about-review-role">Inhaber &ndash; TRINTEC Informatik GmbH</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">We’ve been using the brilliant Kimai tool for a while now and have recommended it to many people. Recently, we came up with an idea internally that we’ve implemented and are currently expanding. It involves an order management system with a management portal built on the Kimai platform. By the way, it’s absolutely fantastic. It’s truly impressive how well the tool has been documented and how open it is to customizations.</p>
+                </figure>
+                
+                
+            </div>
+        </div>
+        
+        
+        
+        
+        <div class="about-reviews-row about-reviews-reverse">
+            <div class="about-reviews-track">
+                
+                
+                
+                <figure class="about-review">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/oteloegen.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Michael Hazel</p>
+                            <span class="about-review-role">Project Manager &ndash; Otelo eGen</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">Huge congratulations to you on Kimai—it’s such an awesome, really well-designed tool. It has everything you could want for time tracking, all wrapped up in a modern layout and style.
 
+Sounds like I was bribed to write this review. But I wasn’t 😅</p>
+                </figure>
+                
+                
+                <figure class="about-review">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/clark-technical-logo.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Tony Clark</p>
+                            <span class="about-review-role">Systems Engineer &ndash; Clark Technical Services</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">Kimai is a great platform for small business to get started in time and cost tracking. It is feature rich, well documented, and well supported.</p>
+                </figure>
+                
+                
+                <figure class="about-review">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/all-we-shape.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Florian</p>
+                            <span class="about-review-role">Projektentwicklung &ndash; All We Shape gGmbH</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">As a non-profit organization, when it comes to digital tools, we care not only about costs but also about transparency, data privacy, and long-term independence. Kimai won us over with its open-source approach, the fair non-profit pricing, and the fast, personal support.</p>
+                </figure>
+                
+                
+                <figure class="about-review">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/hendrik-michel.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Hendrik Michel, PoE</p>
+                            <span class="about-review-role">Head of Office &amp; Administration &ndash; Pulse of Europe e.V.</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">We have been using Kimai for time tracking at Pulse of Europe for quite some time now and are extremely satisfied with the experience.
+
+As a non-profit, pro-European citizens’ movement, we coordinate a wide range of projects, campaigns and activities involving both staff members and volunteers. Having a reliable and transparent time-tracking solution is therefore essential for our daily work.
+
+What particularly impresses us about Kimai is its simple and intuitive user experience. Working hours can be recorded quickly and easily, while projects and tasks can be clearly categorised and flexibly filtered. This allows us to maintain an overview even across multiple teams, projects and responsibilities.
+
+Kimai helps us make our internal processes more transparent and efficient – both in our day-to-day operations and when evaluating project-related working hours.
+
+For organisations and teams looking for a powerful yet user-friendly time-tracking solution, we can wholeheartedly recommend Kimai.</p>
+                </figure>
+                
+                
+                <figure class="about-review">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/pulse-of-europe.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Wolf Peter K.</p>
+                            <span class="about-review-role">Vorstand für Finanzen und IT &ndash; Pulse of Europe e.V.</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">Pulse of Europe e.V. is a citizens’ movement dedicated to European unity. We rely on many small and micro-donations. Before every new issue, I ask myself: Can I justify this to our donors?
+With Kimai, the answer is a resounding “YES”: Not only the generosity toward NGOs and the lightning-fast, always helpful support, but also the ease of use and the range of features justify this decision to use Kimai every single day.</p>
+                </figure>
+                
+                
+                <figure class="about-review">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/gstf.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Nicole S.</p>
+                            <span class="about-review-role">Koordinatorin &ndash; Gesellschaft Schweizerisch-Tibetische Freundschaft</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">A user-friendly and reliable time-tracking tool that exceeds our expectations. It offers excellent value for the price, and the support team responds quickly, competently, and courteously.</p>
+                </figure>
+                
+                
+                
+                
+                <figure class="about-review" aria-hidden="true">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/oteloegen.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Michael Hazel</p>
+                            <span class="about-review-role">Project Manager &ndash; Otelo eGen</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">Huge congratulations to you on Kimai—it’s such an awesome, really well-designed tool. It has everything you could want for time tracking, all wrapped up in a modern layout and style.
+
+Sounds like I was bribed to write this review. But I wasn’t 😅</p>
+                </figure>
+                
+                
+                <figure class="about-review" aria-hidden="true">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/clark-technical-logo.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Tony Clark</p>
+                            <span class="about-review-role">Systems Engineer &ndash; Clark Technical Services</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">Kimai is a great platform for small business to get started in time and cost tracking. It is feature rich, well documented, and well supported.</p>
+                </figure>
+                
+                
+                <figure class="about-review" aria-hidden="true">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/all-we-shape.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Florian</p>
+                            <span class="about-review-role">Projektentwicklung &ndash; All We Shape gGmbH</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">As a non-profit organization, when it comes to digital tools, we care not only about costs but also about transparency, data privacy, and long-term independence. Kimai won us over with its open-source approach, the fair non-profit pricing, and the fast, personal support.</p>
+                </figure>
+                
+                
+                <figure class="about-review" aria-hidden="true">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/hendrik-michel.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Hendrik Michel, PoE</p>
+                            <span class="about-review-role">Head of Office &amp; Administration &ndash; Pulse of Europe e.V.</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">We have been using Kimai for time tracking at Pulse of Europe for quite some time now and are extremely satisfied with the experience.
+
+As a non-profit, pro-European citizens’ movement, we coordinate a wide range of projects, campaigns and activities involving both staff members and volunteers. Having a reliable and transparent time-tracking solution is therefore essential for our daily work.
+
+What particularly impresses us about Kimai is its simple and intuitive user experience. Working hours can be recorded quickly and easily, while projects and tasks can be clearly categorised and flexibly filtered. This allows us to maintain an overview even across multiple teams, projects and responsibilities.
+
+Kimai helps us make our internal processes more transparent and efficient – both in our day-to-day operations and when evaluating project-related working hours.
+
+For organisations and teams looking for a powerful yet user-friendly time-tracking solution, we can wholeheartedly recommend Kimai.</p>
+                </figure>
+                
+                
+                <figure class="about-review" aria-hidden="true">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/pulse-of-europe.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Wolf Peter K.</p>
+                            <span class="about-review-role">Vorstand für Finanzen und IT &ndash; Pulse of Europe e.V.</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">Pulse of Europe e.V. is a citizens’ movement dedicated to European unity. We rely on many small and micro-donations. Before every new issue, I ask myself: Can I justify this to our donors?
+With Kimai, the answer is a resounding “YES”: Not only the generosity toward NGOs and the lightning-fast, always helpful support, but also the ease of use and the range of features justify this decision to use Kimai every single day.</p>
+                </figure>
+                
+                
+                <figure class="about-review" aria-hidden="true">
+                    <figcaption class="about-review-author">
+                        
+                            <img src="/images/testimonials/gstf.webp" width="48" height="48" alt="" loading="lazy" />
+                        
+                        <div>
+                            <p class="about-review-name">Nicole S.</p>
+                            <span class="about-review-role">Koordinatorin &ndash; Gesellschaft Schweizerisch-Tibetische Freundschaft</span>
+                        </div>
+                    </figcaption>
+                    <div class="about-review-rating" role="img" aria-label="5 / 5">
+                        <i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i><i class="bx bxs-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="about-review-text">A user-friendly and reliable time-tracking tool that exceeds our expectations. It offers excellent value for the price, and the support team responds quickly, competently, and courteously.</p>
+                </figure>
+                
+                
+            </div>
+        </div>
+        
+        
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="container">
+        <div class="about-cta">
+            <h2>Experimente o Kimai e veja por si – 30 dias grátis</h2>
+            <div class="about-actions justify-content-center">
+                <a href="https://www.kimai.cloud/auth/registration" class="btn btn-light btn-lg">Comece gratuitamente</a>
+
+                
+                <a href="/pt/demo.html" class="btn btn-outline-light btn-lg">Experimentar a demonstração</a>
             </div>
         </div>
     </div>
 </section>
+
+</div>
+
+
+
 
     
 </main>
