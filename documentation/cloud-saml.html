@@ -417,8 +417,11 @@ You’ll find the configuration after logging in at: <strong><a href="https://ww
 <ul>
   <li><code class="language-plaintext highlighter-rouge">Activate SSO Login</code> — shows or hides the SSO login button</li>
   <li><code class="language-plaintext highlighter-rouge">Activate regular login with username</code> — enables or disables the username/password form (can be turned off if all users log in via SSO)</li>
-  <li><code class="language-plaintext highlighter-rouge">Reset assigned user roles during login</code> — if enabled, user roles are reset on every login; custom role assignments are temporary and only last until the next login</li>
+  <li><code class="language-plaintext highlighter-rouge">Reset assigned user roles during login</code> — if enabled, user roles are reset on every login (see details below); custom role assignments are then temporary and only last until the next login</li>
 </ul>
+
+<div class="alert alert-danger d-flex" role="alert"><i class="bx bx-info-circle lead me-3"></i><p>The role reset only works if the <code class="language-plaintext highlighter-rouge">Role mapping</code> is configured and the fields exist in the SAML response. If it is not active or the configured role attribute is absent, roles will not be reset.</p>
+</div>
 
 <h2 id="google-saml">Google SAML</h2>
 
