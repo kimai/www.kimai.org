@@ -19,7 +19,9 @@ Receivables for Kimai begleitet Ihre Rechnungen von der Erstellung in Kimai bis 
 - für E-Rechnungen: das [InvoiceBundle]({% link _store/{{ page.lang }}/invoice-bundle.md %}) und der KoSIT-Validator als Container
 - für Rechnungsvorlagen im Format DOCX, ODT oder XLSX: Gotenberg oder LibreOffice
 
-Am besten zusammen mit Kimais [InvoiceBundle]({% link _store/{{ page.lang }}/invoice-bundle.md %}): Es erzeugt die E-Rechnung, Receivables for Kimai prüft, versendet und archiviert sie und verfolgt sie bis zum Zahlungseingang. Ohne InvoiceBundle funktionieren Versand, Fälligkeit, Zahlungsabgleich und Mahnwesen für das Rechnungsdokument (PDF). Das Plugin gibt es auf Deutsch und Englisch.
+Am besten zusammen mit Kimais [InvoiceBundle]({% link _store/{{ page.lang }}/invoice-bundle.md %}): Es erzeugt die E-Rechnung, Receivables for Kimai prüft, versendet und archiviert sie und verfolgt sie bis zum Zahlungseingang. Ohne InvoiceBundle funktionieren Versand, Fälligkeit, Zahlungsabgleich und Mahnwesen für das Rechnungsdokument (PDF).
+
+Receivables for Kimai gibt es auf Deutsch und Englisch.
 
 ## Dokumentation und Support
 
@@ -45,7 +47,9 @@ Receivables for Kimai follows your invoices from their creation in Kimai to the 
 - for e-invoices: the [InvoiceBundle]({% link _store/{{ page.lang }}/invoice-bundle.md %}) and the KoSIT validator as a container
 - for invoice templates in DOCX, ODT or XLSX format: Gotenberg or LibreOffice
 
-Best combined with Kimai's [InvoiceBundle]({% link _store/{{ page.lang }}/invoice-bundle.md %}): it creates the e-invoice, Receivables for Kimai validates, sends and archives it and follows it to the incoming payment. Without the InvoiceBundle, dispatch, due dates, payment reconciliation and dunning work for the invoice document (PDF). The plugin is available in English and German.
+Best combined with Kimai's [InvoiceBundle]({% link _store/{{ page.lang }}/invoice-bundle.md %}): it creates the e-invoice, Receivables for Kimai validates, sends and archives it and follows it to the incoming payment. Without the InvoiceBundle, dispatch, due dates, payment reconciliation and dunning work for the invoice document (PDF).
+
+Receivables for Kimai is available in English and German.
 
 ## Documentation and support
 
