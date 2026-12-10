@@ -3,7 +3,7 @@ title: IP access restriction
 description: Limit access to your Kimai Cloud by configuring IP access restrictions.
 ---
 
-{% alert info %}This feature is **available for annual PRO subscriptions**, check the feature comparison page for more details.{% endalert %}
+{% alert info %}This feature is **only available** for **annual PRO & NPO** subscriptions, it can't be tested during trial.{% endalert %}
 
 This feature lets you restrict access to your time tracking to up to 5 specific IPv4 addresses.
 Once an IP address is saved, only requests from that address are allowed.

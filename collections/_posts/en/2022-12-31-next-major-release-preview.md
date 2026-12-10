@@ -1,7 +1,7 @@
 ---
 title: "Next major release"
 date: "2022-12-31 20:00:00 +0200"
-image: /images/blog/cover-16.webp
+image: /images/blog/cover-developer.webp
 author: kevinpapst
 tags: [on-premise]
 ---

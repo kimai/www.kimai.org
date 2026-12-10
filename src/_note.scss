@@ -1,0 +1,31 @@
+// Collapsible note box, rendered by {% note "Title" collapsed %} (see _plugins/note.rb)
+// --------------------------------------------------
+// The whole title row is the toggle button, the chevron at the end shows the state.
+
+.card-note-collapsible {
+    .card-note-toggle {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding: $spacer * .25;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: start;
+        cursor: pointer;
+    }
+
+    .card-note-toggle-icon {
+        flex-shrink: 0;
+        transition: transform .2s ease-in-out;
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+
+    .card-note-toggle:not(.collapsed) .card-note-toggle-icon {
+        transform: rotate(180deg);
+    }
+}

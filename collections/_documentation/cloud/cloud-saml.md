@@ -3,7 +3,7 @@ title: Single Sign-On (SAML)
 description: Sign in to your Kimai Cloud with your company credentials
 ---
 
-{% alert info %}This feature is **available for annual PRO subscriptions**, check the feature comparison page for more details.{% endalert %}
+{% alert info %}This feature is **only available** for **annual PRO & NPO** subscriptions, it can't be tested during trial.{% endalert %}
 
 Your Kimai Cloud users can authenticate via any identity provider that supports SAML-based Single Sign-On (SSO).
 You'll find the configuration after logging in at: **[My Kimai Cloud]({{ site.cloud.my_cloud }}) > SSO Authentication**.
@@ -31,7 +31,9 @@ The SSO configuration includes three toggle settings:
 
 - `Activate SSO Login` — shows or hides the SSO login button
 - `Activate regular login with username` — enables or disables the username/password form (can be turned off if all users log in via SSO)
-- `Reset assigned user roles during login` — if enabled, user roles are reset on every login; custom role assignments are temporary and only last until the next login
+- `Reset assigned user roles during login` — if enabled, user roles are reset on every login (see details below); custom role assignments are then temporary and only last until the next login
+
+{% alert danger %}The role reset only works if the `Role mapping` is configured and the fields exist in the SAML response. If it is not active or the configured role attribute is absent, roles will not be reset.{% endalert %}
 
 ## Google SAML
 

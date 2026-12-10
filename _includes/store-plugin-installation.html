@@ -37,24 +37,25 @@ var/plugins/
 
     {% include snippets/cache-refresh.md %}
 
-    <p>You might have to set file permissions afterwards:</p>
+    <p>You might have to set file permissions afterward:</p>
 
 {% include snippets/file-permissions.md %}
 
+    <h3>{{ site.data[page.lang].translation.create-database }}</h3>
+
+    <p>Run the following command:</p>
+
     {% if include.command != nil %}
-        <h3>{{ site.data[page.lang].translation.create-database }}</h3>
-
-        <p>Run the following command:</p>
-
         {% highlight plaintext %}bin/console {{ include.command }}{% endhighlight %}
-
-        <p>This will create the required database tables and update them to the latest version.</p>
-
 {% alert warning %}
 If you see an error like `There are no commands defined in the "kimai:bundle:XYZ" namespace.`,
 then either the directory has a wrong name (must be **var/plugins/{{ plugin }}/**) or you forgot to clear the cache (look above).
 {% endalert %}
+    {% else %}
+        {% highlight plaintext %}bin/console kimai:plugins --install{% endhighlight %}
     {% endif %}
+
+<p>This will create the required database tables and update them to the latest version.</p>
 
     {% if include.assets != nil %}
         <h3>{{ site.data[page.lang].translation.install-assets }}</h3>

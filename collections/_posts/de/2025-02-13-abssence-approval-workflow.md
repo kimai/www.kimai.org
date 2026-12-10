@@ -1,5 +1,5 @@
 ---
-title: "Neuer Abwesenheitsgenehmigungsworkflow"
+title: "Neuer Genehmigungsworkflow für Abwesenheiten"
 date: "2025-02-13 10:00:00 +0200"
 image: /images/blog/absence-approval-workflow.webp
 author: valentina

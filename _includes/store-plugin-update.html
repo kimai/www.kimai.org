@@ -11,6 +11,8 @@
                 <li>{{ site.data[page.lang].translation.clear-cache }}</li>
                 {%- if include.command != nil %}
                 <li>Update database with <code class="language-plaintext highlighter-rouge">bin/console {{ include.command }}</code>
+                {% else %}
+                <li>Update database with <code class="language-plaintext highlighter-rouge">bin/console kimai:plugins --install</code>
                 {% endif %}
                 {%- if include.assets != nil %}
                 <li>Update assets with <code class="language-plaintext highlighter-rouge">bin/console assets:install</code></li>

@@ -281,6 +281,9 @@ rewrite ^/blog/2019/updating-cloud-instances-to-1-6$ /en/changelog/2019/updating
 # Redirect moved blog pages
 rewrite ^/blog/2025/managing-easter-holidays/$ /en/blog/2026/managing-easter-holidays permanent;
 rewrite ^/en/blog/2025/managing-easter-holidays$ /en/blog/2026/managing-easter-holidays permanent;
+rewrite ^/de/blog/2023/kimai-mobile-ios-release$ /de/store/cloudrizon-kimai-mobile-app.html permanent;
+rewrite ^/en/blog/2023/kimai-mobile-ios-release$ /en/store/cloudrizon-kimai-mobile-app.html permanent;
+rewrite ^/en/blog/2021/kimai-mobile-release$ /en/store/cloudrizon-kimai-mobile-app.html permanent;
 
 # Redirect remaining /blog/{year}/{slug} URLs to /en/blog/{year}/{slug}
 rewrite "^/blog/([0-9]{4})/([a-z0-9-]+)/?$" /en/blog/$1/$2 permanent;
