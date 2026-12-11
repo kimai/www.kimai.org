@@ -75,11 +75,3 @@ Lust auf eine kurze Tour? In diesem YouTube-Tutorial zeigen wir Ihnen Aufgaben u
 {% include youtube-video.html id="task_management" %}
 
 Auf jeder Karte stehen die tatsächlich gearbeiteten Stunden, und die fließen direkt in die Berichte, Rechnungen und Exporte von Kimai. Jede Karte, die Sie verschieben, weiß also schon, wie lange sie gedauert hat. Probieren Sie es in der Demo aus und sehen Sie selbst, was sich zeigt, wenn Zeitdaten und Projekte endlich an einem Ort zusammenkommen.
-
-## Jetzt ausprobieren
-
-- [Aufgaben und Boards in Kimai (Video auf YouTube)](https://www.youtube.com/watch?v=uLAGAH1s2UU)
-- [Kimai Demo]({% link _pages/{{page.lang}}/demo.md %})
-- [Kostenlose Version zum Selbsthosten]({% link _pages/{{page.lang}}/download.md %})
-- [Kimai Apps und Integrationen]({% link _pages/{{page.lang}}/integrations.html %})
-- [Preise für Kimai Cloud]({% link _pages/{{page.lang}}/pricing.md %})
