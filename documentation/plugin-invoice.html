@@ -12,14 +12,14 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://www.kimai.org/images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://www.kimai.org/images/icon_32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="https://www.kimai.org/images/icon_16x16.png">
-<title>Invoice+ – Kimai</title>
-<meta name="description" content="Enhanced invoice features">
+<title>E-Invoice + – Kimai</title>
 <link type="application/atom+xml" rel="alternate" href="/en/feed.xml" title="Kimai Time-Tracking" />
 <meta property="og:locale" content="en">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Invoice+">
+<meta property="og:title" content="E-Invoice +">
 <meta property="og:image" content="https://www.kimai.org/images/social-preview.webp">
 <meta property="og:description" content="Enhanced invoice features">
+<meta name="description" content="Enhanced invoice features">
 <link href="/assets/build/main.css?v19" rel="stylesheet" />
 
 </head>
@@ -340,7 +340,7 @@
                             
                             <a href="/documentation/plugin-invoice.html" class="list-group-item list-group-item-action border-0  active" id="docnavi-plugin-invoice">
                                 
-                                Invoice+
+                                E-Invoice +
                                 
                             </a>
                         
@@ -650,7 +650,7 @@
                         <div class="d-flex align-items-baseline justify-content-between gap-3 pb-1">
                             <div class="d-flex align-items-baseline flex-wrap gap-2">
                                 <h1 class="mb-0" data-pagefind-meta="title" data-pagefind-weight="10.0">
-                                    Invoice+
+                                    E-Invoice +
                                 </h1>
                                 <div id="availability-pills" class="d-flex flex-shrink-0 gap-2">
                                     
@@ -689,8 +689,7 @@
                     <div>
                         
                         <div id="documentation-content">
-                            
-<p>This bundle has the following features:</p>
+                            <p>This bundle has the following features:</p>
 
 <ol>
   <li>Parallel e-invoice creation next to the normal invoice flow</li>
@@ -698,7 +697,7 @@
   <li>Configuration of a global language, which is used to format all invoices data (money, date, time).</li>
 </ol>
 
-<h2 id="e-invoices">E-Invoices</h2>
+<h2 id="summary">Summary</h2>
 
 <p>Electronic invoicing is limited to commonly used EU formats.</p>
 
@@ -711,13 +710,31 @@
   <li>Fixed price line items will use the reported amount, which varies between grouping and item type</li>
 </ul>
 
+<div class="youtube-wrapper" style="max-width: 560px;">
+    <a class="youtube-consent" href="https://www.youtube.com/watch?v=A204-AzbQCE" target="_blank" rel="noopener" data-youtube-id="A204-AzbQCE" data-youtube-title="Create E-Invoices with Kimai" aria-label="Play video: Create E-Invoices with Kimai">
+        <img class="youtube-consent-thumbnail" src="/images/video-thumbnails/electronic-invoice.webp" alt="" loading="lazy" width="1280" height="720" />
+        <span class="youtube-consent-play" aria-hidden="true"><i class="bx bx-play"></i></span>
+        <span class="youtube-consent-notice">Click to load the video from YouTube. Data will be transferred to Google.</span>
+    </a>
+</div>
+
 <h2 id="customer">Customer</h2>
 
+<p>You need at least two Customer entries in Kimai:</p>
+<ul>
+  <li>the one that reflects your company, and which is used as the <code class="language-plaintext highlighter-rouge">Invoice issuer</code></li>
+  <li>your actual customer, that receives the invoice</li>
+</ul>
+
+<h3 id="invoice-issuer">Invoice Issuer</h3>
+
 <p>The data for the “invoice sender” is pulled from the <code class="language-plaintext highlighter-rouge">Invoice issuer</code> company, which is configured in the invoice template.<br />
-That means you need to <a href="/documentation/customer.html">create a customer</a> for your own company and add all the 
+That means you need to <a href="/documentation/customer.html">create a customer</a> for your own company and add all the
 required attributes like <code class="language-plaintext highlighter-rouge">Company name</code>, <code class="language-plaintext highlighter-rouge">Vat ID</code> and the <code class="language-plaintext highlighter-rouge">address fields</code>.</p>
 
-<p>The customer also has these fields, that influence the invoice:</p>
+<h3 id="recipient">Recipient</h3>
+
+<p>Your actual customer (who you worked for and who will receive the invoice) also has these fields, which influence the invoice:</p>
 <ul>
   <li><code class="language-plaintext highlighter-rouge">Buyer reference</code> - free text info that identifies the customer as sender or receiver</li>
   <li><code class="language-plaintext highlighter-rouge">Invoice template</code> - which template will be used when creating an invoice for the customer</li>
@@ -768,8 +785,8 @@ required attributes like <code class="language-plaintext highlighter-rouge">Comp
 
 <h3 id="cii-or-ubl">CII or UBL?</h3>
 
-<p><code class="language-plaintext highlighter-rouge">CII</code> and <code class="language-plaintext highlighter-rouge">UBL</code> are two different XML formats (syntaxes) for the same European e-invoice standard <code class="language-plaintext highlighter-rouge">EN 16931</code>. 
-Both contain the same invoice data, only the XML structure is different. 
+<p><code class="language-plaintext highlighter-rouge">CII</code> and <code class="language-plaintext highlighter-rouge">UBL</code> are two different XML formats (syntaxes) for the same European e-invoice standard <code class="language-plaintext highlighter-rouge">EN 16931</code>.
+Both contain the same invoice data, only the XML structure is different.
 In most cases, your customer decides which format they can receive.</p>
 
 <table class="table">
@@ -820,7 +837,7 @@ In most cases, your customer decides which format they can receive.</p>
 
 <h3 id="hybrid-pdf-zugferd--factur-x">Hybrid PDF (ZUGFeRD / Factur-X)</h3>
 
-<p>A hybrid invoice is a PDF that people can read, with the e-invoice XML embedded as a file attachment, so that software can process it. 
+<p>A hybrid invoice is a PDF that people can read, with the e-invoice XML embedded as a file attachment, so that software can process it.
 <code class="language-plaintext highlighter-rouge">ZUGFeRD</code> (Germany) and <code class="language-plaintext highlighter-rouge">Factur-X</code> (France) are the same standard with different names: <code class="language-plaintext highlighter-rouge">ZUGFeRD 2.x</code> is identical to <code class="language-plaintext highlighter-rouge">Factur-X 1.0</code>.</p>
 
 <p>Kimai creates a hybrid invoice when:</p>
@@ -865,15 +882,15 @@ In most cases, your customer decides which format they can receive.</p>
   </tbody>
 </table>
 
-<p>For <code class="language-plaintext highlighter-rouge">CII</code> profiles, Kimai writes the ZUGFeRD / Factur-X metadata (XMP) into the PDF. 
+<p>For <code class="language-plaintext highlighter-rouge">CII</code> profiles, Kimai writes the ZUGFeRD / Factur-X metadata (XMP) into the PDF.
 This metadata tells the receiving software that the PDF contains an e-invoice, and which profile it uses, so the invoice can be imported automatically.</p>
 
-<p>The <code class="language-plaintext highlighter-rouge">ZUGFeRD</code> and <code class="language-plaintext highlighter-rouge">Factur-X</code> standards only allow <code class="language-plaintext highlighter-rouge">CII</code>. 
-That’s why Kimai doesn’t add this metadata for <code class="language-plaintext highlighter-rouge">UBL</code> profiles, and the receiving software will usually not find the XML automatically. 
+<p>The <code class="language-plaintext highlighter-rouge">ZUGFeRD</code> and <code class="language-plaintext highlighter-rouge">Factur-X</code> standards only allow <code class="language-plaintext highlighter-rouge">CII</code>.
+That’s why Kimai doesn’t add this metadata for <code class="language-plaintext highlighter-rouge">UBL</code> profiles, and the receiving software will usually not find the XML automatically.
 If you want to send a hybrid PDF, use a <code class="language-plaintext highlighter-rouge">CII</code> profile.
 If your customer needs <code class="language-plaintext highlighter-rouge">UBL</code>, send the XML file instead, either alone or together with the PDF.</p>
 
-<p>The receiving software reads the data from the XML, not from the PDF. 
+<p>The receiving software reads the data from the XML, not from the PDF.
 Make sure that your PDF template shows the same data as the XML (e.g. amounts, tax rates, dates and invoice number).</p>
 
 <h3 id="payment-type">Payment type</h3>
@@ -896,7 +913,7 @@ Make sure that your PDF template shows the same data as the XML (e.g. amounts, t
 
 <h2 id="automatic-timesheet-pdf">Automatic timesheet PDF</h2>
 
-<p>When creating a new invoice, another PDF will be created, which contains a summary grouped-by-project (on the first page) 
+<p>When creating a new invoice, another PDF will be created, which contains a summary grouped-by-project (on the first page)
 and the list of all contained timesheets (on the following pages).</p>
 
 <p>The file can be downloaded on the invoice archive listing page, from the <code class="language-plaintext highlighter-rouge">Timesheet</code> action in the dropdown.</p>
@@ -948,7 +965,7 @@ You can deactivate it by using the empty dropdown field.</p>
             
                 <aside class="side-nav side-nav-end d-none d-xxl-block docs-toc pe-0">
                     <h3 class="fs-lg mt-2">Jump to</h3>
-                    <ul class="nav" id="jumpToNav"><li class="nav-item"><a href="#e-invoices" class="nav-link">E-Invoices</a></li><li class="nav-item"><a href="#customer" class="nav-link">Customer</a></li><li class="nav-item"><a href="#invoice-template" class="nav-link">Invoice template</a><ul><li class="nav-item"><a href="#profiles" class="nav-link">Profiles</a></li><li class="nav-item"><a href="#cii-or-ubl" class="nav-link">CII or UBL?</a></li><li class="nav-item"><a href="#hybrid-pdf-zugferd--factur-x" class="nav-link">Hybrid PDF (ZUGFeRD / Factur-X)</a></li><li class="nav-item"><a href="#payment-type" class="nav-link">Payment type</a></li><li class="nav-item"><a href="#peppol" class="nav-link">Peppol</a></li></ul></li><li class="nav-item"><a href="#automatic-timesheet-pdf" class="nav-link">Automatic timesheet PDF</a></li><li class="nav-item"><a href="#data-format-language" class="nav-link">Data format language</a></li><li class="nav-item"><a href="#additional-formats" class="nav-link">Additional formats</a></li></ul>
+                    <ul class="nav" id="jumpToNav"><li class="nav-item"><a href="#summary" class="nav-link">Summary</a></li><li class="nav-item"><a href="#customer" class="nav-link">Customer</a><ul><li class="nav-item"><a href="#invoice-issuer" class="nav-link">Invoice Issuer</a></li><li class="nav-item"><a href="#recipient" class="nav-link">Recipient</a></li></ul></li><li class="nav-item"><a href="#invoice-template" class="nav-link">Invoice template</a><ul><li class="nav-item"><a href="#profiles" class="nav-link">Profiles</a></li><li class="nav-item"><a href="#cii-or-ubl" class="nav-link">CII or UBL?</a></li><li class="nav-item"><a href="#hybrid-pdf-zugferd--factur-x" class="nav-link">Hybrid PDF (ZUGFeRD / Factur-X)</a></li><li class="nav-item"><a href="#payment-type" class="nav-link">Payment type</a></li><li class="nav-item"><a href="#peppol" class="nav-link">Peppol</a></li></ul></li><li class="nav-item"><a href="#automatic-timesheet-pdf" class="nav-link">Automatic timesheet PDF</a></li><li class="nav-item"><a href="#data-format-language" class="nav-link">Data format language</a></li><li class="nav-item"><a href="#additional-formats" class="nav-link">Additional formats</a></li></ul>
                     
                 </aside>
             
