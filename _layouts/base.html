@@ -36,10 +36,6 @@
 {%- elsif page.intro != nil -%}
     {% assign page_description = page.intro %}
 {%- endif %}
-{%- if page_description != nil and page_description != '' %}
-{%- assign page_description = page_description | strip_html | strip_newlines | strip | replace: "    ", " " | replace: "  ", " " | strip | truncate: 156 %}
-<meta name="description" content="{{ page_description }}">
-{%- endif %}
 {% unless site.custom_domain[page.lang] -%}
 <link type="application/atom+xml" rel="alternate" href="{% link _pages/{{ page.lang }}/feed.xml %}" title="Kimai Time-Tracking" />
 {%- endunless %}
@@ -47,7 +43,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ page_title }}">
 <meta property="og:image" content="{{ DOMAIN }}{% if page.image != nil %}{{ page.image }}{% else %}/images/social-preview.webp{% endif %}">
+{%- if page_description != nil and page_description != '' %}
+{%- assign page_description = page_description | strip_html | strip_newlines | strip | replace: "    ", " " | replace: "  ", " " | strip | truncate: 156 %}
 <meta property="og:description" content="{{ page_description }}">
+<meta name="description" content="{{ page_description }}">
+{%- endif %}
 {%- if page.canonical != nil %}
 <link rel="canonical" href="{{ DOMAIN }}{{ page.canonical }}" />
 {%- endif %}
