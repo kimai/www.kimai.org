@@ -23,7 +23,7 @@ Electronic invoicing is limited to commonly used EU formats.
 - Fixed price line items will use the reported amount, which varies between grouping and item type
 
 {% include youtube-video.html id="electronic_invoice" %}
-
+ 
 ## Customer
 
 You need at least two Customer entries in Kimai:
