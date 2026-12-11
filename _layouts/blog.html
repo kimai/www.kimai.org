@@ -47,7 +47,9 @@ layout: page
                         <img src="{{ image }}" alt="Blog article logo" class="w-100 h-100" style="object-fit: cover">
                     </div>
                     <div class="card-body pb-1 px-0">
-                        {% comment %}<a href="#" class="badge fs-sm text-white bg-info shadow-info text-decoration-none mb-3">Digital</a>{% endcomment %}
+                        {% if page.slug == 'stories' %}
+                            {% include story-tags.html story=post class="mb-3" %}
+                        {% endif %}
                         <h3 class="h4">
                             <a href="{{ post.url }}">{{ post.title }}</a>
                         </h3>
