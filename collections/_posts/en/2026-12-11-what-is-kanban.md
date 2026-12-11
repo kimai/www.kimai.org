@@ -59,6 +59,8 @@ The last few points matter most when time is money. If your board lives in one a
 
 Kimai is an open-source time tracker built for teams. With the new Tasks & Boards release, Kimai adds Kanban boards right on top of its tasks, so you can plan work and track time on the same screen. Start a timer straight from a card, and the hours land in your timesheet automatically.
 
+{% include image.html src="/images/blog/what-is-kanban-board-timer.gif" title="Move a card to Doing and start the timer right on the card" %}
+
 Task management, including Kanban boards, comes with the Kimai Cloud Pro subscription and is also available as a plugin for self-hosted Kimai.
 
 **What you get:**

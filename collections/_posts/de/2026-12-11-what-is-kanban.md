@@ -59,6 +59,8 @@ Gerade die letzten Punkte sind entscheidend, wenn Zeit Geld ist. Liegt das Board
 
 Kimai ist eine Open-Source-Zeiterfassung für Teams. Mit dem neuen Release „Aufgaben & Boards“ bekommen die Aufgaben in Kimai Kanban-Boards dazu. So planen Sie Ihre Arbeit und erfassen Ihre Zeit auf demselben Bildschirm. Starten Sie den Timer direkt an der Karte, und die Stunden landen automatisch in Ihrer Zeiterfassung.
 
+{% include image.html src="/images/blog/what-is-kanban-board-timer.gif" title="Karte nach „Doing“ ziehen und den Timer direkt auf der Karte starten" %}
+
 Aufgabenverwaltung und Kanban-Boards sind im Kimai Cloud Pro-Abo enthalten und für selbst gehostete Installationen als Plugin erhältlich.
 
 **Das ist alles dabei:**
