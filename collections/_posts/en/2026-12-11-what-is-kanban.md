@@ -77,11 +77,3 @@ What about a quick tour? This YouTube tutorial walks you through task management
 {% include youtube-video.html id="task_management" %}
 
 Every card on your board carries real hours, and they flow straight into Kimai’s reports, invoices and exports. In other words, every card you move already knows how long it took. Try it in the demo and see what you learn when your time data and your projects finally live in one place.
-
-## Take the next step
-
-- [Tasks and boards in Kimai (video on YouTube)](https://www.youtube.com/watch?v=uLAGAH1s2UU)
-- [Kimai Demo]({% link _pages/{{page.lang}}/demo.md %})
-- [Free self-hosted version]({% link _pages/{{page.lang}}/download.md %})
-- [Kimai apps and integrations]({% link _pages/{{page.lang}}/integrations.html %})
-- [Kimai Cloud Pricing]({% link _pages/{{page.lang}}/pricing.md %})
