@@ -4,7 +4,7 @@ date: "2026-12-11 12:00:00 +0100"
 image: /images/blog/de/what-is-kanban.webp
 author: valentina
 tags: [general]
-excerpt: "Mit Kanban wird Arbeit zu Karten, die Sie sehen, verschieben und abhaken. So funktioniert die Methode, und diese Tools helfen."
+excerpt: "Mit Kanban wird Ihre Arbeit in Karten umgewandelt, die Sie verschieben und abhaken können. So funktioniert die Methode – und diese Tools helfen Ihnen dabei."
 cta: cloud
 ---
 
