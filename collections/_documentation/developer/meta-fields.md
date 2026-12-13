@@ -180,8 +180,7 @@ class MetaFieldDisplaySubscriber implements EventSubscriberInterface
 
 ## Visibility
 
-Each meta field has its own visibility, which determines whether the field will be exposed
-in the following places:
+Each meta field has its own visibility, which determines whether the field will be exposed in the following places:
 
 - Export
 - API
@@ -192,3 +191,8 @@ then you have to set `visibility` to `true` (see EventSubscriber example above).
 
 Be aware: the visibility is stored with the meta field, so changing its value via the EventSubscriber 
 does NOT change the visibility of already saved meta fields, just for new ones. 
+
+Visibility is NOT a security boundary: invisible fields are meant to be used by plugins for their own purpose.
+
+If you want to protect your field (e.g. from external changes via API) use a `__` prefix for the name to mark it internal. 
+ 
