@@ -639,8 +639,7 @@ register the desired fields.</p>
 
 <h2 id="visibility">Visibility</h2>
 
-<p>Each meta field has its own visibility, which determines whether the field will be exposed
-in the following places:</p>
+<p>Each meta field has its own visibility, which determines whether the field will be exposed in the following places:</p>
 
 <ul>
   <li>Export</li>
@@ -653,6 +652,11 @@ then you have to set <code class="language-plaintext highlighter-rouge">visibili
 
 <p>Be aware: the visibility is stored with the meta field, so changing its value via the EventSubscriber 
 does NOT change the visibility of already saved meta fields, just for new ones.</p>
+
+<p>Visibility is NOT a security boundary: invisible fields are meant to be used by plugins for their own purpose.</p>
+
+<p>If you want to protect your field (e.g. from external changes via API) use a <code class="language-plaintext highlighter-rouge">__</code> prefix for the name to mark it internal.</p>
+
 
                         </div>
                         
