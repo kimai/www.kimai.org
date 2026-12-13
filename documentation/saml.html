@@ -793,11 +793,49 @@ Using multi and single line has proven to work, but using a multi-line certifica
 
 <h3 id="migrate-internal-accounts-to-saml">Migrate internal accounts to SAML</h3>
 
-<p>A manually registered user can log in via SAML, but his account is then migrated to <strong>SAML only</strong>,
-so he can’t log in via password any longer.
+<p>A manually registered user can log in via SAML, but their account is then migrated to <strong>SAML only</strong>,
+so they can’t log in via password any longer.
 Additionally, all configured SAML attributes will be applied.</p>
 
 <p>This is an intended feature and not a security issue, <a href="/documentation/bughunter.html#saml-linking-of-existing-local-accounts">read why</a>.</p>
+
+<h3 id="linking-existing-accounts-by-username-or-email">Linking existing accounts by username or email</h3>
+
+<p>During the first SAML login of a person, Kimai searches for an existing account whose <strong>username or email address</strong> 
+matches the SAML identifier (the <code class="language-plaintext highlighter-rouge">NameID</code> or the configured <code class="language-plaintext highlighter-rouge">usernameAttribute</code>).
+If Kimai finds such an account, it links this account to the SAML user:</p>
+
+<ul>
+  <li>the username is changed to the SAML identifier</li>
+  <li>the authentication is switched to SAML, the local password can’t be used anymore</li>
+  <li>the configured SAML attributes and the role mapping are applied</li>
+  <li>all data of the account (timesheets, expenses, invoices and so on) is kept</li>
+  <li>existing <a href="/documentation/user-api.html">API tokens</a> of the account stay valid</li>
+</ul>
+
+<p>The match by email address is intended. 
+Many identity providers use the email address as identifier, while existing local accounts often have a different username.
+Without this match, these users would get a new and empty account on their first SAML login.</p>
+
+<p>The email address of an account is managed inside Kimai: users with the permission <code class="language-plaintext highlighter-rouge">edit_own_profile</code> 
+(granted to every user by default, see <a href="/documentation/permissions.html">Roles and permissions</a>) can change their own email address.
+Since Kimai 2.75, users are informed by email when the email address of their account changes,
+so an email address can’t be added to another account without anyone noticing.</p>
+
+<p>Moving users to SAML is an organizational process, which you as administrator are responsible for. 
+We recommend the following steps:</p>
+
+<ul>
+  <li>Before you activate SAML, check the user list and make sure that every email address belongs to the correct person</li>
+  <li>Do the same check, before a new SAML user logs in to Kimai for the first time (for example when a new employee joins)</li>
+  <li>Remove API tokens of local accounts that you don’t trust, before these accounts are linked to SAML</li>
+  <li>After the first SAML login, check the username, roles and API tokens of linked accounts</li>
+  <li>If your users don’t need to edit their profile, remove the permission <code class="language-plaintext highlighter-rouge">edit_own_profile</code> from the role <code class="language-plaintext highlighter-rouge">User</code></li>
+</ul>
+
+<div class="alert alert-warning d-flex" role="alert"><i class="bx bx-alarm-exclamation lead me-3"></i><p>A SAML user is linked to the account that owns the matching email address. 
+If this email address was stored in the wrong account, the SAML user receives that account, including its data and API tokens.</p>
+</div>
 
 <h3 id="migrate-saml-accounts-to-internal">Migrate SAML accounts to internal</h3>
 
@@ -892,7 +930,7 @@ Your user account might be migrated to a new username, which is used during the 
             
                 <aside class="side-nav side-nav-end d-none d-xxl-block docs-toc pe-0">
                     <h3 class="fs-lg mt-2">Jump to</h3>
-                    <ul class="nav" id="jumpToNav"><li class="nav-item"><a href="#installation" class="nav-link">Installation</a></li><li class="nav-item"><a href="#configuration-details" class="nav-link">Configuration details</a><ul><li class="nav-item"><a href="#multiline-certificate---x509cert" class="nav-link">Multiline Certificate - x509cert</a></li></ul></li><li class="nav-item"><a href="#identity-provider" class="nav-link">Identity provider</a><ul><li class="nav-item"><a href="#google-workspace" class="nav-link">Google Workspace</a></li><li class="nav-item"><a href="#azure" class="nav-link">Azure</a></li><li class="nav-item"><a href="#keycloak" class="nav-link">Keycloak</a></li><li class="nav-item"><a href="#authentik" class="nav-link">Authentik</a></li><li class="nav-item"><a href="#zitadel" class="nav-link">Zitadel</a></li></ul></li><li class="nav-item"><a href="#change-existing-accounts" class="nav-link">Change existing accounts</a><ul><li class="nav-item"><a href="#migrate-internal-accounts-to-saml" class="nav-link">Migrate internal accounts to SAML</a></li><li class="nav-item"><a href="#migrate-saml-accounts-to-internal" class="nav-link">Migrate SAML accounts to internal</a></li></ul></li><li class="nav-item"><a href="#using-saml-only" class="nav-link">Using SAML only</a></li><li class="nav-item"><a href="#troubleshooting" class="nav-link">Troubleshooting</a><ul><li class="nav-item"><a href="#api-access-does-not-work-after-changing-to-saml" class="nav-link">API access does not work after changing to SAML</a></li><li class="nav-item"><a href="#proxy-and-url-mismatch" class="nav-link">Proxy and URL mismatch</a></li></ul></li></ul>
+                    <ul class="nav" id="jumpToNav"><li class="nav-item"><a href="#installation" class="nav-link">Installation</a></li><li class="nav-item"><a href="#configuration-details" class="nav-link">Configuration details</a><ul><li class="nav-item"><a href="#multiline-certificate---x509cert" class="nav-link">Multiline Certificate - x509cert</a></li></ul></li><li class="nav-item"><a href="#identity-provider" class="nav-link">Identity provider</a><ul><li class="nav-item"><a href="#google-workspace" class="nav-link">Google Workspace</a></li><li class="nav-item"><a href="#azure" class="nav-link">Azure</a></li><li class="nav-item"><a href="#keycloak" class="nav-link">Keycloak</a></li><li class="nav-item"><a href="#authentik" class="nav-link">Authentik</a></li><li class="nav-item"><a href="#zitadel" class="nav-link">Zitadel</a></li></ul></li><li class="nav-item"><a href="#change-existing-accounts" class="nav-link">Change existing accounts</a><ul><li class="nav-item"><a href="#migrate-internal-accounts-to-saml" class="nav-link">Migrate internal accounts to SAML</a></li><li class="nav-item"><a href="#linking-existing-accounts-by-username-or-email" class="nav-link">Linking existing accounts by username or email</a></li><li class="nav-item"><a href="#migrate-saml-accounts-to-internal" class="nav-link">Migrate SAML accounts to internal</a></li></ul></li><li class="nav-item"><a href="#using-saml-only" class="nav-link">Using SAML only</a></li><li class="nav-item"><a href="#troubleshooting" class="nav-link">Troubleshooting</a><ul><li class="nav-item"><a href="#api-access-does-not-work-after-changing-to-saml" class="nav-link">API access does not work after changing to SAML</a></li><li class="nav-item"><a href="#proxy-and-url-mismatch" class="nav-link">Proxy and URL mismatch</a></li></ul></li></ul>
                     
                     <ul class="nav">
                         <li>
