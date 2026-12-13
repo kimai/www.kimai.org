@@ -124,7 +124,7 @@ A missing or incorrect server configuration is the responsibility of the adminis
 ### SAML: Linking of existing local accounts
 
 If SAML is activated and a user logs in with an identifier (the `NameID` or the configured username attribute) 
-that matches the username of an existing local account, Kimai links that account on the first SAML login and migrates it to SAML authentication.
+that matches the username or the email address of an existing local account, Kimai links that account on the first SAML login and migrates it to SAML authentication.
 No password of the local account is required, its roles and data are kept.
 
 This is an intended feature. It allows existing installations to move their users to single sign-on,
@@ -135,6 +135,17 @@ The identity provider has to deliver an immutable identifier as `NameID` (or use
 which cannot be changed by end users (e.g. a persistent ID or object GUID instead of a self-editable email or username).
 If end users can choose that value themselves, they can impersonate any other account - SAML or local.
 This would be a misconfiguration of the identity provider and the responsibility of the administrator, not a defect in Kimai.
+
+The match by email address is intended as well, because many identity providers use the email address as identifier.
+Users can change the email address of their own Kimai account (permission `edit_own_profile`). 
+Reports that a user stores the email address of another person in their own account, 
+so that this account is linked on the first SAML login of that person, are not accepted as vulnerabilities:
+
+- Users are informed by email when the email address of their account changes (since 2.75), so an email address can't be added to another account without anyone noticing
+- Making sure that every email address in Kimai belongs to the correct person, before users log in with SAML, is part of the migration process and the responsibility of the administrator
+- Administrators can remove the permission `edit_own_profile`, if users shouldn't change their own email address
+
+The [SAML documentation]({% link _documentation/saml.md %}#linking-existing-accounts-by-username-or-email) describes this behavior and the recommended steps for administrators.
 
 ### CSV Formula injection
 

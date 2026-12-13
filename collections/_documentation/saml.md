@@ -182,11 +182,44 @@ We don't have documentation about it yet, but [Vasili wrote a blog article about
 
 ### Migrate internal accounts to SAML
 
-A manually registered user can log in via SAML, but his account is then migrated to **SAML only**,
-so he can't log in via password any longer.
+A manually registered user can log in via SAML, but their account is then migrated to **SAML only**,
+so they can't log in via password any longer.
 Additionally, all configured SAML attributes will be applied.
 
 This is an intended feature and not a security issue, [read why]({% link _documentation/developer/bughunter.md %}#saml-linking-of-existing-local-accounts).
+
+### Linking existing accounts by username or email
+
+During the first SAML login of a person, Kimai searches for an existing account whose **username or email address** 
+matches the SAML identifier (the `NameID` or the configured `usernameAttribute`).
+If Kimai finds such an account, it links this account to the SAML user:
+
+- the username is changed to the SAML identifier
+- the authentication is switched to SAML, the local password can't be used anymore
+- the configured SAML attributes and the role mapping are applied
+- all data of the account (timesheets, expenses, invoices and so on) is kept
+- existing [API tokens]({% link _documentation/user-api.md %}) of the account stay valid
+
+The match by email address is intended. 
+Many identity providers use the email address as identifier, while existing local accounts often have a different username.
+Without this match, these users would get a new and empty account on their first SAML login.
+
+The email address of an account is managed inside Kimai: users with the permission `edit_own_profile` 
+(granted to every user by default, see [Roles and permissions]({% link _documentation/permissions.md %})) can change their own email address.
+Since Kimai 2.75, users are informed by email when the email address of their account changes,
+so an email address can't be added to another account without anyone noticing.
+
+Moving users to SAML is an organizational process, which you as administrator are responsible for. 
+We recommend the following steps:
+
+- Before you activate SAML, check the user list and make sure that every email address belongs to the correct person 
+- Do the same check, before a new SAML user logs in to Kimai for the first time (for example when a new employee joins)
+- Remove API tokens of local accounts that you don't trust, before these accounts are linked to SAML
+- After the first SAML login, check the username, roles and API tokens of linked accounts
+- If your users don't need to edit their profile, remove the permission `edit_own_profile` from the role `User`
+
+{% alert warning %}A SAML user is linked to the account that owns the matching email address. 
+If this email address was stored in the wrong account, the SAML user receives that account, including its data and API tokens.{% endalert %}
 
 ### Migrate SAML accounts to internal
 

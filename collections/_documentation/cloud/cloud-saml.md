@@ -21,7 +21,7 @@ See below for integration details.
 
 **Important to know**
 
-- Existing cloud users are upgraded to SAML logins after their first SAML login, provided the identifier matches
+- Existing cloud users are upgraded to SAML logins after their first SAML login, provided the identifier matches their username or email address ([read more about account linking]({% link _documentation/saml.md %}#linking-existing-accounts-by-username-or-email))
 - SAML users cannot log in with a password
 - Without role mapping configured, every SAML user will only have the `User` role — even administrators will be downgraded on every login
 
