@@ -26,6 +26,12 @@ By default, every timesheet record is billable, but users can set the billable f
 
 [Expense items]({% link _store/{{ page.lang }}/expenses-bundle.md %}) have a configurable billable flag per item and only the ones marked as billable (refundable) will be included.
 
+## E-Invoices
+
+Electronic Invoices (like `Zugferd`, `XRechnung`, `EN16931`) are becoming [mandatory in Europe]({% link _posts/en/2026-01-14-e-invoicing-2026.md %}). 
+
+Read more about the [E-Invoice+ features, which allow you to create valid e-invoices in XML and Hybrid PDF formats]({% link _documentation/plugin-invoice.md %}).  
+
 ## Invoice templates
 
 You need an invoice template to create an invoice. 
