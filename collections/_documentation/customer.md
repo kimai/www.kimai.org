@@ -63,7 +63,7 @@ Each address consists of the following fields, which will be used in invoices:
 
 - Each customer has a default `invoice template`, which will be pre-selected in the invoice screen for the customer
 - If no `invoice template` is selected, the first used template will be assigned as default template for the customer
-- The field `Buyer reference` is used in electronic-invoicing and identifies the customer (either as sender or receiver)
+- The field `Buyer reference` is used in electronic invoicing: it is the reference that the recipient of the invoice gave you (e.g. the German `Leitweg-ID`). Only the value of the invoice recipient is used, not the one of the invoice issuer
 - The `Billing information` is a free text field, whose content can be displayed on the invoice
 
 ### Budgets
