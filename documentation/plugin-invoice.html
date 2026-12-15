@@ -703,12 +703,15 @@
 
 <p><strong>Important to know</strong>:</p>
 <ul>
-  <li>The document type is <code class="language-plaintext highlighter-rouge">Commercial invoice (380)</code> and can currently not be changed</li>
-  <li>Every item that is a timesheet will be added with the unit code <code class="language-plaintext highlighter-rouge">HUR</code> for “hour”</li>
-  <li>Every item that is a NOT timesheet will be added with the unit code <code class="language-plaintext highlighter-rouge">H87</code> for “piece”</li>
-  <li>The line amount is the decimal duration for everything that is not fixed priced</li>
-  <li>Fixed price line items will use the reported amount, which varies between grouping and item type</li>
+  <li>The document type is always <code class="language-plaintext highlighter-rouge">Commercial invoice (380)</code> and can’t be changed. Credit notes and corrections are not supported</li>
+  <li>Every invoice has exactly one tax rate, which is used for all line items</li>
+  <li>Discounts, surcharges and prepayments are not supported: the amount due is always the invoice total</li>
+  <li>The e-invoice is only created if the invoice template has an <code class="language-plaintext highlighter-rouge">E-Invoice</code> profile and an <code class="language-plaintext highlighter-rouge">Invoice issuer</code></li>
 </ul>
+
+<p>The following chapters explain which Kimai fields are written to the e-invoice.
+The codes like <code class="language-plaintext highlighter-rouge">BT-27</code> are the official field numbers (business terms) of the European standard <code class="language-plaintext highlighter-rouge">EN 16931</code>. 
+You will find them in error messages of e-invoice validators.</p>
 
 <div class="youtube-wrapper" style="max-width: 560px;">
     <a class="youtube-consent" href="https://www.youtube.com/watch?v=A204-AzbQCE" target="_blank" rel="noopener" data-youtube-id="A204-AzbQCE" data-youtube-title="Create E-Invoices with Kimai" aria-label="Play video: Create E-Invoices with Kimai">
@@ -732,30 +735,231 @@
 That means you need to <a href="/documentation/customer.html">create a customer</a> for your own company and add all the
 required attributes like <code class="language-plaintext highlighter-rouge">Company name</code>, <code class="language-plaintext highlighter-rouge">Vat ID</code> and the <code class="language-plaintext highlighter-rouge">address fields</code>.</p>
 
+<p>See <a href="#address-and-contact-fields">Address and contact fields</a> for the full list of used fields.</p>
+
 <h3 id="recipient">Recipient</h3>
 
-<p>Your actual customer (who you worked for and who will receive the invoice) also has these fields, which influence the invoice:</p>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">Buyer reference</code> - free text info that identifies the customer as sender or receiver</li>
-  <li><code class="language-plaintext highlighter-rouge">Invoice template</code> - which template will be used when creating an invoice for the customer</li>
-  <li><code class="language-plaintext highlighter-rouge">Tax status</code> - possible values: <code class="language-plaintext highlighter-rouge">Taxable</code>, <code class="language-plaintext highlighter-rouge">Reverse charge</code>, <code class="language-plaintext highlighter-rouge">Exempt</code></li>
-  <li><code class="language-plaintext highlighter-rouge">Tax exemption reason</code> - required free text field in case <code class="language-plaintext highlighter-rouge">Tax status</code> is <code class="language-plaintext highlighter-rouge">Exempt</code></li>
-</ul>
+<p>Your actual customer (who you worked for and who will receive the invoice) uses the same <a href="#address-and-contact-fields">address and contact fields</a>.</p>
+
+<p>These additional fields are only used from the recipient, they have no effect in the <code class="language-plaintext highlighter-rouge">Invoice issuer</code>:</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Kimai field</th>
+      <th>E-invoice field</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Buyer reference</code></td>
+      <td>Buyer reference (BT-10)</td>
+      <td>A reference that you receive from your customer. German public authorities call it <code class="language-plaintext highlighter-rouge">Leitweg-ID</code>. If empty, Kimai uses <code class="language-plaintext highlighter-rouge">customer-</code> plus the internal customer ID, e.g. <code class="language-plaintext highlighter-rouge">customer-27</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Currency</code></td>
+      <td>Invoice currency (BT-5)</td>
+      <td>Used for all amounts</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Tax status</code></td>
+      <td>VAT category (BT-118)</td>
+      <td>Possible values: <code class="language-plaintext highlighter-rouge">Taxable</code>, <code class="language-plaintext highlighter-rouge">Reverse charge</code>, <code class="language-plaintext highlighter-rouge">Exempt</code>, see <a href="#taxes">Taxes</a></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Tax exemption reason</code></td>
+      <td>Exemption reason (BT-120)</td>
+      <td>Free text, required if <code class="language-plaintext highlighter-rouge">Tax status</code> is <code class="language-plaintext highlighter-rouge">Exempt</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The field <code class="language-plaintext highlighter-rouge">Invoice template</code> is not part of the e-invoice. It defines which template is pre-selected when you create an invoice for this customer.</p>
 
 <figure class="d-block figure mb-3" style="max-width: 100%">
     <img src="/images/blog/e-invoicing-eu-customer.webp" class="figure-img img-fluid rounded border border-primary border-3 p-2" />
     <figcaption class="figure-caption">Customer invoice settings</figcaption>
 </figure>
 
+<h3 id="address-and-contact-fields">Address and contact fields</h3>
+
+<p>These fields are used from both customers, the <code class="language-plaintext highlighter-rouge">Invoice issuer</code> (seller) and the recipient (buyer):</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Kimai field</th>
+      <th>Seller</th>
+      <th>Buyer</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Company name</code></td>
+      <td>BT-27</td>
+      <td>BT-44</td>
+      <td>If empty, the customer <code class="language-plaintext highlighter-rouge">Name</code> is used</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Account</code></td>
+      <td>BT-29</td>
+      <td>BT-46</td>
+      <td>The customer number</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">VAT-ID</code></td>
+      <td>BT-31</td>
+      <td>BT-48</td>
+      <td>Also used as electronic address for <a href="#peppol">Peppol</a></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Address</code> line 1</td>
+      <td>BT-35</td>
+      <td>BT-50</td>
+      <td>Usually street and house number</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Address</code> line 2</td>
+      <td>BT-36</td>
+      <td>BT-51</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Address</code> line 3</td>
+      <td>BT-162</td>
+      <td>BT-163</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ZIP / Postcode</code></td>
+      <td>BT-38</td>
+      <td>BT-53</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">City</code></td>
+      <td>BT-37</td>
+      <td>BT-52</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Country</code></td>
+      <td>BT-40</td>
+      <td>BT-55</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Contact</code></td>
+      <td>BT-41</td>
+      <td>BT-56</td>
+      <td>Name of the contact person</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Phone</code></td>
+      <td>BT-42</td>
+      <td>BT-57</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Fax</code></td>
+      <td>Yes</td>
+      <td>Yes</td>
+      <td>Only included in the profile <code class="language-plaintext highlighter-rouge">Extended</code> (CII)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Billing email</code></td>
+      <td>BT-43</td>
+      <td>BT-58</td>
+      <td>If empty, the field <code class="language-plaintext highlighter-rouge">E-mail</code> is used</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Billing email</code></td>
+      <td>BT-34</td>
+      <td>BT-49</td>
+      <td>The electronic address. If empty, the field <code class="language-plaintext highlighter-rouge">E-mail</code> is used. <a href="#peppol">Peppol</a> uses the <code class="language-plaintext highlighter-rouge">VAT-ID</code> instead</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Empty fields are not written to the e-invoice.</p>
+
+<p>The <code class="language-plaintext highlighter-rouge">VAT-ID</code> of the <code class="language-plaintext highlighter-rouge">Invoice issuer</code> is required for valid e-invoices. If the <code class="language-plaintext highlighter-rouge">Tax status</code> of the recipient is <code class="language-plaintext highlighter-rouge">Reverse charge</code>, the <code class="language-plaintext highlighter-rouge">VAT-ID</code> of the recipient is required as well.</p>
+
+<div class="alert alert-info d-flex" role="alert"><i class="bx bx-message-rounded-detail lead me-3"></i>
+<p><code class="language-plaintext highlighter-rouge">XRechnung</code> has more required fields than the other profiles: <code class="language-plaintext highlighter-rouge">Contact</code>, <code class="language-plaintext highlighter-rouge">Phone</code>, <code class="language-plaintext highlighter-rouge">Billing email</code> (or <code class="language-plaintext highlighter-rouge">E-mail</code>), <code class="language-plaintext highlighter-rouge">ZIP / Postcode</code> and <code class="language-plaintext highlighter-rouge">City</code> of the <code class="language-plaintext highlighter-rouge">Invoice issuer</code>, and <code class="language-plaintext highlighter-rouge">ZIP / Postcode</code> and <code class="language-plaintext highlighter-rouge">City</code> of the recipient.</p>
+</div>
+
+<p>Kimai doesn’t check if these fields are filled. Before you send your first invoice, test the XML file with an e-invoice validator.</p>
+
 <h2 id="invoice-template">Invoice template</h2>
 
-<p>You can configure the following fields for every invoice template:</p>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">E-Invoice</code> profile type (see below)</li>
-  <li><code class="language-plaintext highlighter-rouge">Payment type</code> (see below)</li>
-  <li><code class="language-plaintext highlighter-rouge">Account or card-holder</code></li>
-  <li><code class="language-plaintext highlighter-rouge">IBAN or card number</code></li>
-</ul>
+<p>The following fields of the invoice template are used for the e-invoice:</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Kimai field</th>
+      <th>E-invoice field</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">E-Invoice</code></td>
+      <td>Specification identifier (BT-24)</td>
+      <td>The profile, see <a href="#profiles">Profiles</a>. No e-invoice is created if this is empty</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Invoice issuer</code></td>
+      <td>Seller</td>
+      <td>See <a href="#invoice-issuer">Invoice Issuer</a></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Payment type</code></td>
+      <td>Payment means type code (BT-81)</td>
+      <td>See <a href="#payment-type">Payment type</a></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Account or card holder</code></td>
+      <td>Depends on the <a href="#payment-type">payment type</a></td>
+      <td>Account name or creditor ID</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">IBAN or card number</code></td>
+      <td>Depends on the <a href="#payment-type">payment type</a></td>
+      <td>IBAN</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Terms of payment</code></td>
+      <td>Payment terms (BT-20)</td>
+      <td>Free text</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Payment term in days</code></td>
+      <td>Payment due date (BT-9)</td>
+      <td>The invoice date plus the number of days</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Tax rate</code></td>
+      <td>VAT rate (BT-119, BT-152)</td>
+      <td>Only used if the <code class="language-plaintext highlighter-rouge">Tax status</code> of the recipient is <code class="language-plaintext highlighter-rouge">Taxable</code>, see <a href="#taxes">Taxes</a></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Invoicenumber-Generator</code></td>
+      <td>Invoice number (BT-1)</td>
+      <td>Creates the invoice number</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Grouping of invoice lines</code></td>
+      <td>Invoice lines</td>
+      <td>Defines how many line items the e-invoice has and what they contain, see <a href="#line-items">Line items</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>If you select an <code class="language-plaintext highlighter-rouge">E-Invoice</code> profile, the fields <code class="language-plaintext highlighter-rouge">Payment type</code>, <code class="language-plaintext highlighter-rouge">Account or card holder</code> and <code class="language-plaintext highlighter-rouge">IBAN or card number</code> are required.</p>
 
 <figure class="d-block figure mb-3" style="max-width: 100%">
     <img src="/images/blog/e-invoicing-eu-setting.webp" class="figure-img img-fluid rounded border border-primary border-3 p-2" />
@@ -898,18 +1102,221 @@ Make sure that your PDF template shows the same data as the XML (e.g. amounts, t
 <p>Kimai supports the following payment types (numbers are the official IDs):</p>
 
 <ul>
-  <li><code class="language-plaintext highlighter-rouge">SEPA Credit Transfer</code> (58)</li>
-  <li><code class="language-plaintext highlighter-rouge">SEPA Direct Debit</code> (59)</li>
+  <li><code class="language-plaintext highlighter-rouge">SEPA Credit Transfer</code> (58) - your customer transfers the money to your bank account</li>
+  <li><code class="language-plaintext highlighter-rouge">SEPA Direct Debit</code> (59) - you collect the money from the bank account of your customer</li>
 </ul>
+
+<p>The payment type changes the meaning of the two account fields:</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Kimai field</th>
+      <th><code class="language-plaintext highlighter-rouge">SEPA Credit Transfer</code></th>
+      <th><code class="language-plaintext highlighter-rouge">SEPA Direct Debit</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Account or card holder</code></td>
+      <td>The name of your bank account (BT-85)</td>
+      <td>Your creditor ID (BT-90)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">IBAN or card number</code></td>
+      <td>The IBAN of your bank account (BT-84)</td>
+      <td>The IBAN of your <strong>customer</strong>, which will be debited (BT-91)</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="alert alert-warning d-flex" role="alert"><i class="bx bx-alarm-exclamation lead me-3"></i>
+<p>Limitations of <code class="language-plaintext highlighter-rouge">SEPA Direct Debit</code>:</p>
+<ul>
+  <li>The IBAN of your customer is stored in the invoice template, so you need one invoice template per customer</li>
+  <li>The mandate reference (BT-89) is not supported</li>
+  <li><code class="language-plaintext highlighter-rouge">UBL</code> profiles don’t include the IBAN of your customer</li>
+</ul>
+</div>
 
 <h3 id="peppol">Peppol</h3>
 
 <p>Peppol is in <strong>BETA</strong> status: this needs testing and feedback!</p>
 
+<p>Peppol identifies the seller and the buyer by their electronic address (<code class="language-plaintext highlighter-rouge">cbc:EndpointID</code>).
+Kimai uses the <code class="language-plaintext highlighter-rouge">VAT-ID</code> as electronic address, other identifiers (e.g. GLN or the Belgian enterprise number) are not supported.</p>
+
+<p>The identifier type depends on the <code class="language-plaintext highlighter-rouge">Country</code> of the customer:
+Albania (9923), Andorra (9922), Austria (9914), Belgium (9925), Bosnia and Herzegovina (9924), Bulgaria (9926), Croatia (9934), 
+Cyprus (9928), Czechia (9929), Denmark (9904), Estonia (9931), Finland (0213), France (9957), Germany (9930), Greece (9933), 
+Hungary (9910), Iceland (9917), Ireland (9935), Italy (9906), Latvia (9939), Liechtenstein (9936), Lithuania (9937), 
+Luxembourg (9938), Malta (9943), Monaco (9940), Montenegro (9941), Netherlands (9944), North Macedonia (9942), Poland (9945), 
+Portugal (9946), Romania (9947), San Marino (9951), Serbia (9948), Slovakia (9950), Slovenia (9949), Spain (9920), Sweden (9955), 
+Switzerland (9927), Turkey (9952), United Kingdom (9932), Vatican City (9953)</p>
+
+<p>For all other countries, or if the <code class="language-plaintext highlighter-rouge">VAT-ID</code> is empty, the email address is used as electronic address.</p>
+
+<h2 id="invoice-data">Invoice data</h2>
+
+<p>These fields are filled when you create the invoice:</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>E-invoice field</th>
+      <th>Source in Kimai</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Invoice number (BT-1)</td>
+      <td>The generated invoice number</td>
+    </tr>
+    <tr>
+      <td>Invoice date (BT-2)</td>
+      <td>The invoice date that you select when creating the invoice</td>
+    </tr>
+    <tr>
+      <td>Invoice type (BT-3)</td>
+      <td>Always <code class="language-plaintext highlighter-rouge">380</code> (commercial invoice)</td>
+    </tr>
+    <tr>
+      <td>Purchase order reference (BT-13)</td>
+      <td>The <code class="language-plaintext highlighter-rouge">Order number</code> of the project, see below</td>
+    </tr>
+    <tr>
+      <td>Billing period (BT-73, BT-74)</td>
+      <td>Begin of the first and end of the last item in the invoice</td>
+    </tr>
+    <tr>
+      <td>Delivery date (BT-72)</td>
+      <td>The end of the billing period</td>
+    </tr>
+    <tr>
+      <td>Net total (BT-106, BT-109)</td>
+      <td>The sum of all line items</td>
+    </tr>
+    <tr>
+      <td>Tax total (BT-110)</td>
+      <td>The calculated tax</td>
+    </tr>
+    <tr>
+      <td>Invoice total, amount due (BT-112, BT-115)</td>
+      <td>Net total plus tax</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The <code class="language-plaintext highlighter-rouge">Order number</code> is only included if all line items belong to the same project. The <code class="language-plaintext highlighter-rouge">Order date</code> of the project is not included.</p>
+
+<p>If your <code class="language-plaintext highlighter-rouge">Grouping of invoice lines</code> merges items of several projects into one line, Kimai only knows the first project of this line.
+In this case, the e-invoice can contain the order number of the first project. To avoid this, create one invoice per project.</p>
+
+<h3 id="line-items">Line items</h3>
+
+<p>Every line of your invoice is one line item in the e-invoice. The lines depend on the <code class="language-plaintext highlighter-rouge">Grouping of invoice lines</code> in your invoice template.</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>E-invoice field</th>
+      <th>Source in Kimai</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Line number (BT-126)</td>
+      <td>Counter, starting at 1</td>
+    </tr>
+    <tr>
+      <td>Item name (BT-153)</td>
+      <td>The <code class="language-plaintext highlighter-rouge">Description</code>. If empty, the name of the activity is used, then the name of the project</td>
+    </tr>
+    <tr>
+      <td>Line note (BT-127)</td>
+      <td>The <code class="language-plaintext highlighter-rouge">Description</code>, not included if empty</td>
+    </tr>
+    <tr>
+      <td>Quantity (BT-129)</td>
+      <td>Hourly rate: the duration as decimal number, e.g. <code class="language-plaintext highlighter-rouge">1.50</code><br />Fixed rate: the amount, see below</td>
+    </tr>
+    <tr>
+      <td>Unit (BT-130)</td>
+      <td><code class="language-plaintext highlighter-rouge">HUR</code> (hour) for timesheets<br /><code class="language-plaintext highlighter-rouge">H87</code> (piece) for everything else, e.g. expenses or lines that mix both types</td>
+    </tr>
+    <tr>
+      <td>Net price (BT-146)</td>
+      <td>The fixed rate or the hourly rate</td>
+    </tr>
+    <tr>
+      <td>Line total (BT-131)</td>
+      <td>The total price of the line without tax</td>
+    </tr>
+    <tr>
+      <td>VAT category, rate (BT-151, BT-152)</td>
+      <td>The same for all lines, see <a href="#taxes">Taxes</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The amount of a timesheet with a fixed rate is always <code class="language-plaintext highlighter-rouge">1</code>, and its unit is still <code class="language-plaintext highlighter-rouge">HUR</code>. Expenses use their own <code class="language-plaintext highlighter-rouge">Quantity</code>.
+If lines are grouped, the amounts are added up.
+If items with different prices are merged into one line, the quantity is <code class="language-plaintext highlighter-rouge">1</code> and the net price is the total of the line.</p>
+
+<p>Quantities and prices are written with two decimals. 
+Use the <a href="/documentation/rounding.html">decimal rounding</a> to make sure that quantity × price matches the line total, otherwise validators can report errors.</p>
+
+<h3 id="taxes">Taxes</h3>
+
+<p>The <code class="language-plaintext highlighter-rouge">Tax status</code> of the recipient defines the tax data of the invoice:</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th><code class="language-plaintext highlighter-rouge">Tax status</code></th>
+      <th>VAT category</th>
+      <th>VAT rate</th>
+      <th>Exemption reason</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Taxable</code></td>
+      <td><code class="language-plaintext highlighter-rouge">S</code> (standard rate)</td>
+      <td>The <code class="language-plaintext highlighter-rouge">Tax rate</code> of the invoice template</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Reverse charge</code></td>
+      <td><code class="language-plaintext highlighter-rouge">AE</code> (reverse charge)</td>
+      <td>0%</td>
+      <td><code class="language-plaintext highlighter-rouge">Reverse charge</code> with the code <code class="language-plaintext highlighter-rouge">VATEX-EU-AE</code> (BT-121)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Exempt</code></td>
+      <td><code class="language-plaintext highlighter-rouge">E</code> (exempt from tax)</td>
+      <td>0%</td>
+      <td>The <code class="language-plaintext highlighter-rouge">Tax exemption reason</code> of the recipient</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>If the recipient has no <code class="language-plaintext highlighter-rouge">Tax status</code>, <code class="language-plaintext highlighter-rouge">Taxable</code> is used.</p>
+
+<p>If you don’t charge VAT, set the <code class="language-plaintext highlighter-rouge">Tax status</code> to <code class="language-plaintext highlighter-rouge">Exempt</code> or <code class="language-plaintext highlighter-rouge">Reverse charge</code>. 
+Don’t use <code class="language-plaintext highlighter-rouge">Taxable</code> with a tax rate of <code class="language-plaintext highlighter-rouge">0</code>, because the category <code class="language-plaintext highlighter-rouge">S</code> needs a tax rate above zero and the e-invoice would be invalid.</p>
+
+<h3 id="fields-that-are-not-used">Fields that are not used</h3>
+
+<p>The following fields can be shown on your PDF, but they are <strong>not</strong> part of the e-invoice:</p>
+
 <ul>
-  <li>Currently only supports Vat-IDs in <code class="language-plaintext highlighter-rouge">cbc:EndpointID</code></li>
-  <li>Limited to these countries: Austria, Belgium, Bulgaria, Cyprus, Czech, Germany, Estonia, France, Greece, Croatia, Hungary, Ireland, Lithuania, Luxembourg, Latvia, Malta, Netherlands, Poland, Portugal, Romania, Sweden, Slovenia, Slovakia, Turkey, United Kingdom</li>
+  <li><strong>Customer</strong>: <code class="language-plaintext highlighter-rouge">Billing information</code>, <code class="language-plaintext highlighter-rouge">Mobile</code>, <code class="language-plaintext highlighter-rouge">Homepage</code>, <code class="language-plaintext highlighter-rouge">Description</code>, custom fields and the old multi-line <code class="language-plaintext highlighter-rouge">Address</code> field (use the separate address lines instead)</li>
+  <li><strong>Invoice template</strong>: <code class="language-plaintext highlighter-rouge">Title</code>, <code class="language-plaintext highlighter-rouge">Contact</code>, <code class="language-plaintext highlighter-rouge">Bank account</code> and <code class="language-plaintext highlighter-rouge">Language</code></li>
+  <li><strong>Project</strong>: <code class="language-plaintext highlighter-rouge">Order date</code>, project number and custom fields</li>
 </ul>
+
+<p>Kimai has no field for the tax number (BT-32, in Germany <code class="language-plaintext highlighter-rouge">Steuernummer</code>) and the BIC (BT-86), so they are not included either.</p>
 
 <h2 id="automatic-timesheet-pdf">Automatic timesheet PDF</h2>
 
@@ -958,6 +1365,23 @@ You can deactivate it by using the empty dropdown field.</p>
                         
 
                         
+                        <div data-pagefind-ignore="all">
+                            <h2 id="related-articles" class="fs-4 mt-5">Related articles</h2>
+                            <ul>
+                                
+                                
+                                <li>
+                                    <a href="/documentation/invoices.html">Invoices</a> &ndash; Create invoices within Kimai in several file formats
+                                </li>
+                                
+                                
+                                <li>
+                                    <a href="/documentation/invoice-templates.html">Invoice templates</a> &ndash; Creating custom invoice templates for
+                                </li>
+                                
+                            </ul>
+                        </div>
+                        
                     </div>
                 </div>
             </div>
@@ -965,7 +1389,13 @@ You can deactivate it by using the empty dropdown field.</p>
             
                 <aside class="side-nav side-nav-end d-none d-xxl-block docs-toc pe-0">
                     <h3 class="fs-lg mt-2">Jump to</h3>
-                    <ul class="nav" id="jumpToNav"><li class="nav-item"><a href="#summary" class="nav-link">Summary</a></li><li class="nav-item"><a href="#customer" class="nav-link">Customer</a><ul><li class="nav-item"><a href="#invoice-issuer" class="nav-link">Invoice Issuer</a></li><li class="nav-item"><a href="#recipient" class="nav-link">Recipient</a></li></ul></li><li class="nav-item"><a href="#invoice-template" class="nav-link">Invoice template</a><ul><li class="nav-item"><a href="#profiles" class="nav-link">Profiles</a></li><li class="nav-item"><a href="#cii-or-ubl" class="nav-link">CII or UBL?</a></li><li class="nav-item"><a href="#hybrid-pdf-zugferd--factur-x" class="nav-link">Hybrid PDF (ZUGFeRD / Factur-X)</a></li><li class="nav-item"><a href="#payment-type" class="nav-link">Payment type</a></li><li class="nav-item"><a href="#peppol" class="nav-link">Peppol</a></li></ul></li><li class="nav-item"><a href="#automatic-timesheet-pdf" class="nav-link">Automatic timesheet PDF</a></li><li class="nav-item"><a href="#data-format-language" class="nav-link">Data format language</a></li><li class="nav-item"><a href="#additional-formats" class="nav-link">Additional formats</a></li></ul>
+                    <ul class="nav" id="jumpToNav"><li class="nav-item"><a href="#summary" class="nav-link">Summary</a></li><li class="nav-item"><a href="#customer" class="nav-link">Customer</a><ul><li class="nav-item"><a href="#invoice-issuer" class="nav-link">Invoice Issuer</a></li><li class="nav-item"><a href="#recipient" class="nav-link">Recipient</a></li><li class="nav-item"><a href="#address-and-contact-fields" class="nav-link">Address and contact fields</a></li></ul></li><li class="nav-item"><a href="#invoice-template" class="nav-link">Invoice template</a><ul><li class="nav-item"><a href="#profiles" class="nav-link">Profiles</a></li><li class="nav-item"><a href="#cii-or-ubl" class="nav-link">CII or UBL?</a></li><li class="nav-item"><a href="#hybrid-pdf-zugferd--factur-x" class="nav-link">Hybrid PDF (ZUGFeRD / Factur-X)</a></li><li class="nav-item"><a href="#payment-type" class="nav-link">Payment type</a></li><li class="nav-item"><a href="#peppol" class="nav-link">Peppol</a></li></ul></li><li class="nav-item"><a href="#invoice-data" class="nav-link">Invoice data</a><ul><li class="nav-item"><a href="#line-items" class="nav-link">Line items</a></li><li class="nav-item"><a href="#taxes" class="nav-link">Taxes</a></li><li class="nav-item"><a href="#fields-that-are-not-used" class="nav-link">Fields that are not used</a></li></ul></li><li class="nav-item"><a href="#automatic-timesheet-pdf" class="nav-link">Automatic timesheet PDF</a></li><li class="nav-item"><a href="#data-format-language" class="nav-link">Data format language</a></li><li class="nav-item"><a href="#additional-formats" class="nav-link">Additional formats</a></li></ul>
+                    
+                    <ul class="nav">
+                        <li>
+                            <a href="#related-articles" class="nav-link">Related articles</a>
+                        </li>
+                    </ul>
                     
                 </aside>
             
