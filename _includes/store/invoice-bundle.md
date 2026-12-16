@@ -66,3 +66,7 @@ Choose one language for formatting amounts, dates and times on all invoices, for
 Additional renderers for JSON, XML and plain-text templates pass your invoice data on to other systems. Ready-made templates are available on GitHub.
 
 {% endif %}
+
+## Roadmap
+
+{% include roadmap-items.html roadmap_category="invoice" %}

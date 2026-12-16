@@ -4,4 +4,3 @@ type: plugin
 ---
 
 {% include store/invoice-bundle.md %}
- 

@@ -12,3 +12,7 @@ Custom fields can be of the following type:
 `string`, `integer`, `number`, `duration`, `money`, `language`, `currency`, `country`, `color`, `date`, `datetime`, `email`, `textarea`, `invoice template`, `checkbox`, `choice-list`
 
 More about those [in the documentation]({% link _documentation/plugin-custom-fields.md %}).
+
+## Roadmap
+
+{% include roadmap-items.html roadmap_category="custom-fields" %}
