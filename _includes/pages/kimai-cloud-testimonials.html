@@ -1,0 +1,124 @@
+{% comment %}
+    5 · All testimonials with the tag "Cloud" and an avatar (_data/testimonials.yml).
+    The first 6 are visible, "Show more" reveals 6 at a time (data-kimai-cloud-step).
+    Long quotes are cut after 6 lines and open with "Read more" (only when JavaScript runs).
+    The texts for the script are in the data attributes of the section, %count% is replaced in the script.
+{% endcomment %}
+{% assign step = 6 %}
+{% assign cloud_reviews = site.data.testimonials | where_exp: "item", "item.tags contains 'Cloud'" | where_exp: "item", "item.avatar != nil and item.avatar != ''" %}
+{% assign review_count = cloud_reviews.size %}
+{% assign show_more = t.testimonials.show-more | default: en.testimonials.show-more %}
+{% assign read_more = tr.read-more | default: tr_en.read-more %}
+<section class="kimai-cloud-section kimai-cloud-section--gray" id="kimai-cloud-reviews"
+         data-kimai-cloud-step="{{ step }}"
+         data-show-more="{{ show_more | escape }}"
+         data-read-more="{{ read_more | escape }}">
+    <div class="container">
+        <h2 class="kimai-cloud-section-title mb-5">{{ tr.testimonials.title | default: tr_en.testimonials.title }}</h2>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for testimonial in cloud_reviews %}
+            {% assign review_text = testimonial.translations[page.lang] | default: testimonial.translations[english_german] | default: testimonial.translations.en %}
+            {% comment %} one <p> per paragraph would break the line clamp, so the paragraphs are joined with line breaks {% endcomment %}
+            {% assign review_text = review_text | markdownify | strip | remove: '<p>' | append: '#end' | replace: '</p>#end', '' | replace: '</p>', '<br><br>' %}
+            {% assign rating = testimonial.rating | default: 5 %}
+            {% assign who = '' %}
+            {% if testimonial.position != '' and testimonial.position != nil %}{% assign who = testimonial.position %}{% endif %}
+            {% if testimonial.company != '' and testimonial.company != nil %}
+                {% if who != '' %}{% assign who = who | append: ', ' %}{% endif %}
+                {% assign who = who | append: testimonial.company %}
+            {% endif %}
+            <div class="col{% if forloop.index > step %} d-none{% endif %}" data-kimai-cloud-review>
+                <figure class="kimai-cloud-review h-100 d-flex flex-column gap-3 m-0 p-4 bg-white border rounded-4">
+                    <div class="kimai-cloud-stars d-flex gap-1" aria-hidden="true">{% for i in (1..rating) %}<i class="bx bxs-star"></i>{% endfor %}</div>
+                    <blockquote class="m-0">
+                        <p class="kimai-cloud-review-text mb-0" id="kimai-cloud-review-{{ forloop.index }}">{{ review_text }}</p>
+                    </blockquote>
+                    <button type="button" class="kimai-cloud-review-more btn btn-link p-0 align-self-start fw-bold text-decoration-none d-inline-flex align-items-center gap-1" aria-expanded="false" aria-controls="kimai-cloud-review-{{ forloop.index }}" hidden><span>{{ read_more }}</span><i class="bx bx-chevron-down fs-5" aria-hidden="true"></i></button>
+                    <figcaption class="kimai-cloud-review-who d-flex align-items-center gap-3 mt-auto pt-3">
+                        <img src="/images/testimonials/{{ testimonial.avatar }}" alt="" class="kimai-cloud-review-face rounded-circle flex-shrink-0" width="48" height="48" loading="lazy">
+                        <span class="lh-sm">
+                            <span class="d-block kimai-cloud-heading fw-bolder">
+                                {%- if testimonial.url != '' and testimonial.url != nil -%}
+                                <a href="{{ testimonial.url }}" target="_blank" rel="noopener" class="text-reset text-decoration-none">{{ testimonial.name | strip }}</a>
+                                {%- else -%}
+                                {{ testimonial.name | strip }}
+                                {%- endif -%}
+                            </span>
+                            {% if who != '' %}<span class="d-block small kimai-cloud-muted">{{ who }}</span>{% endif %}
+                        </span>
+                    </figcaption>
+                </figure>
+            </div>
+            {% endfor %}
+        </div>
+        {% if review_count > step %}
+        <div class="d-flex justify-content-center mt-5">
+            <button type="button" class="btn btn-light btn-outline-primary btn-lg d-inline-flex align-items-center gap-2" data-kimai-cloud-more-reviews aria-live="polite"><span>{{ show_more | replace: '%count%', step }}</span><i class="bx bx-chevron-down fs-4" aria-hidden="true"></i></button>
+        </div>
+        {% endif %}
+    </div>
+    <script>
+    (function () {
+        var section = document.getElementById('kimai-cloud-reviews');
+        if (!section) return;
+        var step = parseInt(section.getAttribute('data-kimai-cloud-step'), 10) || 6;
+        var items = Array.prototype.slice.call(section.querySelectorAll('[data-kimai-cloud-review]'));
+        var more = section.querySelector('[data-kimai-cloud-more-reviews]');
+        var text = function (name, count) {
+            return (section.getAttribute('data-' + name) || '').replace('%count%', count);
+        };
+        var shown = Math.min(step, items.length);
+
+        section.classList.add('kimai-cloud-js');
+
+        function setupReadMore(item) {
+            var quote = item.querySelector('.kimai-cloud-review-text');
+            var button = item.querySelector('.kimai-cloud-review-more');
+            if (!quote || !button || button.dataset.ready) return;
+            var cut = quote.getBoundingClientRect().height;
+            quote.classList.add('is-open');
+            var full = quote.getBoundingClientRect().height;
+            quote.classList.remove('is-open');
+            if (full - cut < 4) {
+                button.classList.add('d-none');
+                return;
+            }
+            button.dataset.ready = '1';
+            button.hidden = false;
+            button.addEventListener('click', function () {
+                var open = quote.classList.toggle('is-open');
+                button.setAttribute('aria-expanded', open ? 'true' : 'false');
+                if (open) {
+                    button.classList.add('d-none');
+                }
+            });
+        }
+
+        function render() {
+            items.forEach(function (item, i) {
+                item.classList.toggle('d-none', i >= shown);
+                if (i < shown) setupReadMore(item);
+            });
+            if (!more) return;
+            if (shown >= items.length) {
+                more.classList.add('d-none');
+            }
+        }
+
+        if (more) {
+            more.addEventListener('click', function () {
+                if (shown >= items.length) {
+                    shown = Math.min(step, items.length);
+                    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    shown = Math.min(shown + step, items.length);
+                }
+                render();
+            });
+        }
+
+        render();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+    })();
+    </script>
+</section>

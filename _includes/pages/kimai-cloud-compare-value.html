@@ -1,0 +1,20 @@
+{%- comment -%}
+    One cell of the plan table: include.plan (from _data/plans/), include.key (feature key),
+    include.included (true for rows that are part of every plan, see "landingpage.included" in _data/cloud-features.yml)
+{%- endcomment -%}
+{%- assign _value = include.plan.features[include.key] -%}
+{%- if include.included -%}
+<i class="bx bx-check fs-4 text-success" aria-hidden="true"></i><span class="visually-hidden">{{ cell_included }}</span>
+{%- elsif _value == 'unlimited' -%}
+<span class="fw-bold fs-4" aria-hidden="true">∞</span><span class="visually-hidden">{{ cell_unlimited }}</span>
+{%- elsif _value == true -%}
+<i class="bx bx-check fs-4 text-success" aria-hidden="true"></i><span class="visually-hidden">{{ cell_included }}</span>
+{%- elsif _value == false or _value == nil -%}
+<i class="bx bx-x fs-4 text-danger" aria-hidden="true"></i><span class="visually-hidden">{{ cell_not_included }}</span>
+{%- elsif _value == 'daily' -%}
+<span class="fw-bold">{{ site.data[page.lang].translation.plans.backup_daily | default: site.data.en.translation.plans.backup_daily }}</span>
+{%- elsif _value == 'weekly' -%}
+<span class="fw-bold">{{ site.data[page.lang].translation.plans.backup_weekly | default: site.data.en.translation.plans.backup_weekly }}</span>
+{%- else -%}
+<span class="fw-bold">{{ _value }}</span>
+{%- endif -%}

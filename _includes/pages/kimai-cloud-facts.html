@@ -1,0 +1,28 @@
+{% comment %}
+    2 · What is Kimai Cloud: EU product, open source, fair prices, no maintenance
+    "<translation key>:<icon class>", the lowest price comes from _data/plans/starter.yml (billed annually)
+{% endcomment %}
+{% assign facts = "eu:bx bx-world,open-source:bx bx-code-alt,pricing:bx bx-money,maintenance:bx bx-cloud" | split: "," %}
+{% capture lowest_price %}{% include pages/kimai-cloud-price.html amount=site.data.plans.starter.price %}{% endcapture %}
+<section class="kimai-cloud-section">
+    <div class="container">
+        <div class="d-flex flex-wrap align-items-end justify-content-between row-gap-3 column-gap-5 mb-5">
+            <h2 class="kimai-cloud-section-title mb-0">{{ t.facts.title | default: en.facts.title }}</h2>
+            <p class="kimai-cloud-lead fs-5 mb-0">{{ t.facts.lead | default: en.facts.lead }}</p>
+        </div>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
+            {% for fact in facts %}
+            {% assign parts = fact | split: ":" %}
+            {% assign key = parts[0] %}
+            {% assign fact_content = t.facts[key].content | default: en.facts[key].content %}
+            <div class="col">
+                <div class="kimai-cloud-card h-100 p-4 bg-white border rounded-4">
+                    <span class="kimai-cloud-icon-chip mb-4" aria-hidden="true"><i class="{{ parts[1] }}"></i></span>
+                    <h3 class="kimai-cloud-card-title">{{ t.facts[key].title | default: en.facts[key].title }}</h3>
+                    <p class="mb-0">{{ fact_content | replace: '%price%', lowest_price }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

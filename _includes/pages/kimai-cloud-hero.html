@@ -1,0 +1,50 @@
+{% comment %}
+    1 · Hero: what Kimai Cloud is, start button (registration), anchor to the plan table, app screenshot
+{% endcomment %}
+{% assign customers = site.kimai_customers | number_format %}
+{% assign hero_intro = t.hero.intro | default: en.hero.intro %}
+{% assign hero_checks = "trust_trial,trust_no_fee" | split: "," %}
+<section class="kimai-cloud-section kimai-cloud-hero">
+    <div class="container">
+        <div class="row align-items-center gy-5 gx-lg-5">
+            <div class="col-lg-5">
+                <p class="eyebrow text-muted mb-1 opacity-70">{{ site.slogan }}</p>
+                <h1 class="kimai-cloud-hero-title mb-4">{{ t.hero.headline | default: en.hero.headline }}</h1>
+                <div class="kimai-cloud-hero-intro fs-5 mb-4">
+                    {{ hero_intro | replace: '%customers%', customers | markdownify }}
+                </div>
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    {% include link-cloud-start.html classes="btn btn-primary btn-lg" %}
+                    <a href="#kimai-cloud-pricing" class="btn btn-outline-primary btn-lg">{{ tr.pricing.name | default: tr_en.pricing.name }}</a>
+                </div>
+                <ul class="kimai-cloud-checks list-unstyled d-flex flex-wrap row-gap-2 column-gap-4 mb-0 small fw-semibold">
+                    {% for check in hero_checks %}
+                    <li class="d-inline-flex align-items-center gap-2"><i class="bx bx-check fs-5" aria-hidden="true"></i>{{ tr.pricing[check] | default: tr_en.pricing[check] }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="col-lg-7">
+                <div class="kimai-cloud-hero-visual position-relative">
+                    <div class="kimai-cloud-browser bg-white rounded-4 overflow-hidden">
+                        <div class="kimai-cloud-browser-bar d-flex align-items-center gap-2 px-3 py-2">
+                            <span class="kimai-cloud-browser-dot" aria-hidden="true"></span>
+                            <span class="kimai-cloud-browser-dot" aria-hidden="true"></span>
+                            <span class="kimai-cloud-browser-dot" aria-hidden="true"></span>
+                            <span class="kimai-cloud-browser-url d-inline-flex align-items-center gap-1 mx-auto px-3 py-1 rounded-pill bg-white small fw-semibold">
+                                <i class="bx bx-check-shield" aria-hidden="true"></i>{{ t.hero.browser-url | default: en.hero.browser-url }}
+                            </span>
+                        </div>
+                        <img src="/images/screenshots/screenshot-dashboard.webp" alt="{{ t.hero.screenshot-alt | default: en.hero.screenshot-alt }}" class="kimai-cloud-browser-shot d-block w-100" width="2000" height="1330" fetchpriority="high">
+                    </div>
+                    <div class="kimai-cloud-hero-badge d-flex align-items-center gap-3 bg-white rounded-3 py-3 ps-3 pe-4">
+                        <span class="kimai-cloud-icon-chip" aria-hidden="true"><i class="bx bx-server"></i></span>
+                        <span class="d-flex flex-column lh-sm">
+                            <strong class="kimai-cloud-heading">{{ tr.about.austria.servers | default: tr_en.about.austria.servers }}</strong>
+                            <span class="small kimai-cloud-muted">{{ tr.highlight.reasons.gdpr | default: tr_en.highlight.reasons.gdpr }}</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

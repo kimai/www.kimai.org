@@ -30,3 +30,15 @@ later:
     - priority_features
     - kiosk
     - export_templates
+
+# Plan table on the Kimai Cloud landing page (_includes/pages/kimai-cloud-compare.html):
+# "groups": group translation key => feature keys of _data/plans/*.yml (labels in "kimai-cloud.compare" of translation.yml)
+# "included": rows that are part of every plan, but are not listed in the plan data
+landingpage:
+    groups:
+        account: [max_customers, max_projects, max_activities]
+        tracking: [timetracking, billable_hours, invoices, invoice_documents, export, work_contract, expense, task_management, custom_fields, customer_portal, kiosk]
+        customization: [rest_api, custom_css, translation, custom_domain]
+        security: [hosted_germany, tls_included, audit_logs, saml, ip_restriction, backup_frequency]
+        service: [automatic_upgrades, server_maintenance, email_support, priority_features]
+    included: [timetracking, billable_hours, hosted_germany]

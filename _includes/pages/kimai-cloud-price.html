@@ -1,0 +1,10 @@
+{%- comment -%}
+    Formats a plan price in cent (include.amount) as "€2.99" in English and "2,99 €" in all other languages
+{%- endcomment -%}
+{%- assign _euro = include.amount | divided_by: 100 -%}
+{%- assign _cent = include.amount | modulo: 100 | prepend: '0' | slice: -2, 2 -%}
+{%- if page.lang == 'en' -%}
+€{{ _euro }}.{{ _cent }}
+{%- else -%}
+{{ _euro }},{{ _cent }}&nbsp;€
+{%- endif -%}

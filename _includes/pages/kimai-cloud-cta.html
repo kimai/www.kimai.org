@@ -1,0 +1,18 @@
+{% comment %}
+    7 · Closing call to action
+{% endcomment %}
+{% assign cta_badges = "trust_trial,trust_hosting,trust_no_fee" | split: "," %}
+<section class="kimai-cloud-section kimai-cloud-section--last">
+    <div class="container">
+        <div class="kimai-cloud-cta rounded-4 text-center px-4 py-5">
+            <h2 class="kimai-cloud-section-title kimai-cloud-cta-title mx-auto mb-4">{{ tr.cta.get-started.answer | default: tr_en.cta.get-started.answer }}</h2>
+            <ul class="list-unstyled d-flex flex-wrap justify-content-center gap-2 gap-md-3 mb-5">
+                {% for badge in cta_badges %}
+                <li class="kimai-cloud-cta-badge d-inline-flex align-items-center gap-2 rounded-pill fw-semibold"><i class="bx bxs-check-circle fs-5" aria-hidden="true"></i>{{ tr.pricing[badge] | default: tr_en.pricing[badge] }}</li>
+                {% endfor %}
+            </ul>
+            {% capture start_title %}{{ tr.cloud-call-to-action | default: tr_en.cloud-call-to-action }}<i class="bx bx-right-arrow-alt fs-4" aria-hidden="true"></i>{% endcapture %}
+            {% include link-cloud-start.html classes="btn btn-light btn-lg d-inline-flex align-items-center gap-2" title=start_title %}
+        </div>
+    </div>
+</section>

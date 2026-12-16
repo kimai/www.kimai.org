@@ -1,0 +1,114 @@
+{% comment %}
+    6 · Plan table: one column for the feature, one column per plan and billing period.
+    Plans from _data/plans/ ("starter" and "pro" are billed annually, "*_month" monthly, "highlight" marks the popular plan).
+    Rows and groups from "landingpage" in _data/cloud-features.yml.
+    Row labels: "comparison" > "plans" in translation.yml ("hosted_germany" uses "about.austria.servers"),
+    hints from "kimai-cloud.compare.hints".
+    Desktop: all four plan columns with a sticky header. Phones: a Monthly / Annually toggle shows only two plans.
+{% endcomment %}
+{% assign plan_ids = "starter_month,starter,pro_month,pro" | split: "," %}
+{% assign table = site.data.cloud-features.landingpage %}
+{% assign cell_included = t.compare.included | default: en.compare.included %}
+{% assign cell_not_included = tr.pricing.not_available | default: tr_en.pricing.not_available %}
+{% assign cell_unlimited = t.compare.unlimited | default: en.compare.unlimited %}
+
+{% comment %} highest saving in percent when paying annually instead of monthly {% endcomment %}
+{% assign save_standard = site.data.plans.starter_month.price | minus: site.data.plans.starter.price | times: 100.0 | divided_by: site.data.plans.starter_month.price | round %}
+{% assign save_pro = site.data.plans.pro_month.price | minus: site.data.plans.pro.price | times: 100.0 | divided_by: site.data.plans.pro_month.price | round %}
+{% assign save_max = save_standard %}
+{% if save_pro > save_standard %}{% assign save_max = save_pro %}{% endif %}
+{% assign save_text = save_max | append: '%' %}
+{% assign label_monthly = tr.pricing.monthly | default: tr_en.pricing.monthly %}
+{% assign label_annual = tr.pricing.annual | default: tr_en.pricing.annual %}
+{% assign label_unit = tr.pricing.short_monthly | default: tr_en.pricing.short_monthly %}
+<section class="kimai-cloud-section" id="kimai-cloud-pricing">
+    <div class="container">
+        <div class="d-flex flex-wrap align-items-end justify-content-between row-gap-3 column-gap-5 mb-5">
+            <h2 class="kimai-cloud-section-title mb-0">{{ tr.pricing.included | default: tr_en.pricing.included }}</h2>
+            <p class="kimai-cloud-lead fs-5 mb-0">{{ tr.pricing.subtitle | default: tr_en.pricing.subtitle }}</p>
+        </div>
+
+        <div class="kimai-cloud-billing d-md-none d-inline-flex gap-1 p-1 mb-3 rounded-pill" role="group" aria-label="{{ tr.pricing.name | default: tr_en.pricing.name }}">
+            <button type="button" class="kimai-cloud-billing-option btn rounded-pill fw-bold" data-kimai-cloud-billing="monthly" aria-pressed="false">{{ label_monthly }}</button>
+            <button type="button" class="kimai-cloud-billing-option btn rounded-pill fw-bold d-inline-flex align-items-center gap-2" data-kimai-cloud-billing="annual" aria-pressed="true">{{ label_annual }}<span class="kimai-cloud-billing-save badge rounded-pill">−{{ save_text }}</span></button>
+        </div>
+
+        <div class="kimai-cloud-plans-wrap" data-billing="annual">
+            <table class="kimai-cloud-plans table mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col" class="kimai-cloud-plans-corner">
+                            <span class="d-block kimai-cloud-heading fs-5 fw-bolder">{{ tr.pricing.title | default: tr_en.pricing.title }}</span>
+                            <span class="kimai-cloud-plans-note small fw-normal kimai-cloud-muted mt-1">{{ tr.pricing.tax_exclusive | default: tr_en.pricing.tax_exclusive }}</span>
+                        </th>
+                        {% for plan_id in plan_ids %}
+                        {% assign plan = site.data.plans[plan_id] %}
+                        {% capture column_class %}{% if plan.annual %}kimai-cloud-col-annual{% else %}kimai-cloud-col-monthly{% endif %}{% if plan.highlight %} kimai-cloud-col-popular{% endif %}{% endcapture %}
+                        <th scope="col" class="{{ column_class }}">
+                            <div class="kimai-cloud-plans-head d-flex flex-column align-items-center">
+                                {% if plan.highlight %}
+                                <span class="kimai-cloud-plans-badge badge rounded-pill">{{ tr.pricing.favorite | default: tr_en.pricing.favorite }}</span>
+                                {% else %}
+                                <span class="kimai-cloud-plans-badge kimai-cloud-plans-badge--spacer badge rounded-pill" aria-hidden="true">&nbsp;</span>
+                                {% endif %}
+                                <span class="kimai-cloud-plans-plan">{{ plan.name }}</span>
+                                <span class="kimai-cloud-plans-billing">{% if plan.annual %}{{ label_annual }}{% else %}{{ label_monthly }}{% endif %}</span>
+                                <span class="kimai-cloud-plans-price">{% include pages/kimai-cloud-price.html amount=plan.price %}</span>
+                                <span class="kimai-cloud-plans-unit">{{ label_unit }}</span>
+                                {% if plan.highlight %}
+                                {% include link-cloud-start.html classes="btn btn-primary btn-sm" %}
+                                {% else %}
+                                {% include link-cloud-start.html classes="btn btn-outline-primary btn-sm" %}
+                                {% endif %}
+                            </div>
+                        </th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for group in table.groups %}
+                    {% assign group_key = group[0] %}
+                    <tr class="kimai-cloud-plans-group">
+                        <th scope="row">{{ t.compare.groups[group_key] | default: en.compare.groups[group_key] }}</th>
+                        {% for plan_id in plan_ids %}
+                        {% assign plan = site.data.plans[plan_id] %}
+                        <td class="{% if plan.annual %}kimai-cloud-col-annual{% else %}kimai-cloud-col-monthly{% endif %}{% if plan.highlight %} kimai-cloud-col-popular{% endif %}"></td>
+                        {% endfor %}
+                    </tr>
+                    {% for key in group[1] %}
+                    {% assign label = tr.comparison[key] | default: tr.plans[key] | default: tr_en.comparison[key] | default: tr_en.plans[key] | default: key %}
+                    {% if key == 'hosted_germany' %}{% assign label = tr.about.austria.servers | default: tr_en.about.austria.servers %}{% endif %}
+                    {% assign hint = t.compare.hints[key] | default: en.compare.hints[key] %}
+                    {% assign included = false %}
+                    {% if table.included contains key %}{% assign included = true %}{% endif %}
+                    <tr>
+                        <th scope="row">{{ label }}{% if hint %}<span class="d-block small fw-normal kimai-cloud-muted">{{ hint }}</span>{% endif %}</th>
+                        {% for plan_id in plan_ids %}
+                        {% assign plan = site.data.plans[plan_id] %}
+                        <td class="{% if plan.annual %}kimai-cloud-col-annual{% else %}kimai-cloud-col-monthly{% endif %}{% if plan.highlight %} kimai-cloud-col-popular{% endif %}">{% include pages/kimai-cloud-compare-value.html plan=plan key=key included=included %}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="small kimai-cloud-muted mt-3 mb-0">{{ tr.pricing.cancellation | default: tr_en.pricing.cancellation }}</p>
+    </div>
+    <script>
+    (function () {
+        var section = document.getElementById('kimai-cloud-pricing');
+        if (!section) return;
+        var wrap = section.querySelector('.kimai-cloud-plans-wrap');
+        var options = section.querySelectorAll('[data-kimai-cloud-billing]');
+        Array.prototype.forEach.call(options, function (option) {
+            option.addEventListener('click', function () {
+                wrap.setAttribute('data-billing', option.getAttribute('data-kimai-cloud-billing'));
+                Array.prototype.forEach.call(options, function (other) {
+                    other.setAttribute('aria-pressed', other === option ? 'true' : 'false');
+                });
+            });
+        });
+    })();
+    </script>
+</section>

@@ -1,0 +1,57 @@
+{% comment %}
+    4 · All store items with the tag "cloud" (_data/store/*.yml).
+    Title and intro from _data/<lang>/store.yml (English if the item is not translated).
+    "icons": Boxicons per store slug, items without an entry get the fallback icon.
+    "plan_features": "<store slug>:<plan feature key>", the plugin gets the "Professional" badge
+    if that feature is not "true" in the Standard plan (_data/plans/starter.yml), the badge shows the name of _data/plans/pro.yml.
+{% endcomment %}
+{% assign icons = "audit-trail-bundle:bx-history,controlling:bx-stopwatch,custom-content-bundle:bx-code-curly,custom-fields-bundle:bx-list-ul,customer-portal:bx-share-alt,expenses-bundle:bx-receipt,invoice-bundle:bx-file,keleo-importer-bundle:bx-import,kiosk-barcode-bundle:bx-barcode-reader,task-management-bundle:bx-select-multiple,translation-bundle:bx-globe" | split: "," %}
+{% assign plan_features = "controlling:work_contract,expenses-bundle:expense,custom-fields-bundle:custom_fields,task-management-bundle:task_management,customer-portal:customer_portal,kiosk-barcode-bundle:kiosk" | split: "," %}
+{% assign standard = site.data.plans.starter %}
+{% assign pro_name = site.data.plans.pro.name %}
+{% assign plugins_intro = t.plugins.intro | default: en.plugins.intro | replace: '%plan%', pro_name %}
+<section class="kimai-cloud-section">
+    <div class="container">
+        <div class="d-flex flex-wrap align-items-end justify-content-between row-gap-3 column-gap-5 mb-5">
+            <h2 class="kimai-cloud-section-title kimai-cloud-section-title--narrow mb-0">{{ t.plugins.title | default: en.plugins.title }}</h2>
+            <p class="kimai-cloud-lead fs-5 mb-0">{{ plugins_intro }}</p>
+        </div>
+        <ul class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 list-unstyled mb-0">
+            {% for item in site.data.store %}
+            {% assign slug = item[0] %}
+            {% assign settings = item[1] %}
+            {% if settings.tags contains 'cloud' and settings.disabled == nil %}
+            {% assign product = site.store | filter_slug_lang: slug %}
+            {% assign store_text = site.data[page.lang].store.items[slug] | default: site.data.en.store.items[slug] %}
+            {% assign title = store_text.title | default: product.title | default: slug %}
+            {% assign intro = store_text.intro %}
+            {% assign icon = 'bx-extension' %}
+            {% for entry in icons %}
+                {% assign entry_parts = entry | split: ":" %}
+                {% if entry_parts[0] == slug %}{% assign icon = entry_parts[1] %}{% endif %}
+            {% endfor %}
+            {% assign pro_only = false %}
+            {% for mapping in plan_features %}
+                {% assign mapping_parts = mapping | split: ":" %}
+                {% if mapping_parts[0] == slug %}
+                    {% assign feature_key = mapping_parts[1] %}
+                    {% if standard.features[feature_key] != true %}{% assign pro_only = true %}{% endif %}
+                {% endif %}
+            {% endfor %}
+            <li class="col">
+                <div class="kimai-cloud-plugin h-100 p-4 bg-white border rounded-4 position-relative">
+                    <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
+                        <span class="kimai-cloud-icon-chip" aria-hidden="true"><i class="bx {{ icon }}"></i></span>
+                        {% if pro_only %}<span class="kimai-cloud-badge-pro badge rounded-pill">{{ pro_name }}</span>{% endif %}
+                    </div>
+                    <h3 class="kimai-cloud-plugin-title">
+                        <a href="{% link _documentation/{{ settings.documentation }}.md %}" class="stretched-link text-reset text-decoration-none">{{ title }}</a>
+                    </h3>
+                    <p class="small mb-0">{{ intro }}</p>
+                </div>
+            </li>
+            {% endif %}
+            {% endfor %}
+        </ul>
+    </div>
+</section>

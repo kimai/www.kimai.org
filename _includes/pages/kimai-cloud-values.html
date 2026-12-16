@@ -1,0 +1,39 @@
+{% comment %}
+    3 · Our values: the texts are shared with the About page ("about.values" in translation.yml),
+    plus a box for the non-profit rate (price from _data/plans/nonprofit.yml)
+{% endcomment %}
+{% assign about = site.data[page.lang].translation.about %}
+{% assign about_en = site.data.en.translation.about %}
+{% assign values = "pricing:bx bx-purchase-tag-alt,ideas:bx bx-git-merge,privacy:bx bx-check-shield,giving-back:bx bx-heart" | split: "," %}
+{% capture nonprofit_price %}{% include pages/kimai-cloud-price.html amount=site.data.plans.nonprofit.price %}{% endcapture %}
+{% assign nonprofit_offer = t.values.nonprofit-offer | default: en.values.nonprofit-offer | replace: '%price%', nonprofit_price %}
+{% capture nonprofit_offer %}<strong class="kimai-cloud-accent">{{ nonprofit_offer }}</strong>{% endcapture %}
+{% assign nonprofit_text = t.values.nonprofit-text | default: en.values.nonprofit-text %}
+{% assign nonprofit_link = site.data[page.lang].translation.non-profit.eligible | default: site.data.en.translation.non-profit.eligible %}
+<section class="kimai-cloud-section kimai-cloud-section--tint">
+    <div class="container">
+        <h2 class="kimai-cloud-section-title mb-5">{{ about.values.title | default: about_en.values.title }}</h2>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
+            {% for value in values %}
+            {% assign parts = value | split: ":" %}
+            {% assign key = parts[0] %}
+            <div class="col">
+                <div class="kimai-cloud-value h-100 p-4 bg-white rounded-4">
+                    <span class="kimai-cloud-icon-chip kimai-cloud-icon-chip--solid mb-5" aria-hidden="true"><i class="{{ parts[1] }}"></i></span>
+                    <h3 class="kimai-cloud-card-title kimai-cloud-card-title--accent">{{ about.values[key].title | default: about_en.values[key].title }}</h3>
+                    <p class="mb-0">{{ about.values[key].content | default: about_en.values[key].content }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="kimai-cloud-nonprofit d-flex flex-wrap align-items-center row-gap-4 column-gap-4 mt-4 p-4 px-md-5 bg-white rounded-4">
+            <span class="kimai-cloud-icon-chip kimai-cloud-icon-chip--dark flex-shrink-0" aria-hidden="true"><i class="bx bx-donate-heart"></i></span>
+            <div class="flex-grow-1">
+                <p class="kimai-cloud-heading fs-4 fw-bolder lh-sm mb-1">{{ t.values.nonprofit-title | default: en.values.nonprofit-title }}</p>
+                <p class="fs-5 mb-0">{{ nonprofit_text | replace: '%offer%', nonprofit_offer }}</p>
+            </div>
+            {% include link-translated-menu.html type="industries" item="non-profit" title=nonprofit_link class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2" icon_after="bx bx-right-arrow-alt fs-4" %}
+        </div>
+    </div>
+</section>

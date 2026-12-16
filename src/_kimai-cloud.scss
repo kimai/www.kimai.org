@@ -1,0 +1,517 @@
+// Kimai Cloud landing page (/en/kimai-cloud/)
+// --------------------------------------------------
+// Markup in _includes/pages/kimai-cloud*.html, all custom classes are prefixed "kimai-cloud-".
+// Every colour is derived from $primary, $gray-700 and $gray-900 (plus $white, and $warning for the review stars).
+
+// ---- Derived colours -------------------------------------------------------
+$kimai-cloud-primary-dark:  shade-color($primary, 34%);   // text, buttons, accents on white (AA)
+$kimai-cloud-primary-deep:  shade-color($primary, 60%);
+$kimai-cloud-check:         shade-color($primary, 17%);
+$kimai-cloud-tint:          tint-color($primary, 91%);    // light green surfaces
+$kimai-cloud-tint-strong:   tint-color($primary, 78%);    // icon chips, light green borders
+$kimai-cloud-tint-soft:     tint-color($primary, 95%);    // highlighted plan column
+$kimai-cloud-tint-hover:    tint-color($primary, 97%);    // table row hover
+$kimai-cloud-border:        mix($gray-700, $white, 18%);
+$kimai-cloud-border-soft:   mix($gray-700, $white, 9%);
+$kimai-cloud-surface-gray:  mix($gray-700, $white, 5%);
+$kimai-cloud-text-strong:   mix($gray-700, $gray-900, 50%);
+$kimai-cloud-muted:         tint-color($gray-700, 15%);
+$kimai-cloud-icon-off:      tint-color($gray-700, 35%);
+$kimai-cloud-shadow:        0 4px 24px -1px rgba($gray-900, .18);
+$kimai-cloud-shadow-sm:     0 4.8px 24.4px -6px rgba($gray-900, .16);
+
+$kimai-cloud-section-space: 6rem;
+$kimai-cloud-section-space-sm: 4rem;
+
+// ---- Page ------------------------------------------------------------------
+.kimai-cloud-page {
+  // the site header (.navbar-sticky) is fixed while scrolling, the plan table header sticks below it
+  --kimai-cloud-sticky-top: 4.3125rem;
+}
+
+// ---- Sections & type -------------------------------------------------------
+.kimai-cloud-section {
+  padding-block: $kimai-cloud-section-space;
+  color: $gray-700;
+
+  @include media-breakpoint-down(md) {
+    padding-block: $kimai-cloud-section-space-sm;
+  }
+}
+
+.kimai-cloud-section--tint {
+  background-color: $kimai-cloud-tint;
+  border-block: 1px solid $kimai-cloud-tint-strong;
+}
+
+.kimai-cloud-section--gray {
+  background-color: $kimai-cloud-surface-gray;
+  border-block: 1px solid $kimai-cloud-border;
+}
+
+.kimai-cloud-section--last {
+  padding-top: 0;
+}
+
+.kimai-cloud-section-title {
+  font-size: clamp(2.25rem, 1.6rem + 2vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: $gray-900;
+}
+
+.kimai-cloud-section-title--narrow {
+  max-width: 40rem;
+}
+
+.kimai-cloud-lead {
+  max-width: 32.5rem;
+}
+
+.kimai-cloud-heading { color: $gray-900; }
+.kimai-cloud-muted   { color: $kimai-cloud-muted; }
+.kimai-cloud-accent  { color: $kimai-cloud-primary-dark; }
+
+// ---- Icon chips ------------------------------------------------------------
+.kimai-cloud-icon-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.5rem;
+  color: $kimai-cloud-primary-dark;
+  background-color: $kimai-cloud-tint;
+  border-radius: .5rem;
+}
+
+.kimai-cloud-icon-chip--solid {
+  font-size: 1.625rem;
+  background-color: $kimai-cloud-tint-strong;
+}
+
+.kimai-cloud-icon-chip--dark {
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.875rem;
+  color: $white;
+  background-color: $kimai-cloud-primary-dark;
+  border-radius: .75rem;
+}
+
+// ---- Cards -----------------------------------------------------------------
+.kimai-cloud-card,
+.kimai-cloud-plugin,
+.kimai-cloud-review {
+  --bs-border-color: #{$kimai-cloud-border};
+}
+
+.kimai-cloud-card,
+.kimai-cloud-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.kimai-cloud-value {
+  border: 1px solid $kimai-cloud-tint-strong;
+}
+
+.kimai-cloud-card-title {
+  margin-bottom: .75rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: $gray-900;
+}
+
+.kimai-cloud-card-title--accent {
+  color: $kimai-cloud-primary-dark;
+}
+
+// ---- 1 · Hero --------------------------------------------------------------
+.kimai-cloud-hero {
+  padding-block: 4.5rem $kimai-cloud-section-space;
+  background-color: $kimai-cloud-tint;
+  border-bottom: 1px solid $kimai-cloud-tint-strong;
+
+  @include media-breakpoint-down(md) {
+    padding-block: 3rem $kimai-cloud-section-space-sm;
+  }
+}
+
+.kimai-cloud-hero-title {
+  font-size: clamp(2.375rem, 1.4rem + 2.6vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -.03em;
+  color: $gray-900;
+}
+
+.kimai-cloud-checks {
+  color: $gray-900;
+
+  .bx { color: $kimai-cloud-primary-dark; }
+}
+
+.kimai-cloud-hero-visual {
+  padding-bottom: 2.25rem;
+}
+
+.kimai-cloud-browser {
+  border: 1px solid $kimai-cloud-tint-strong;
+  box-shadow: $kimai-cloud-shadow;
+}
+
+.kimai-cloud-browser-bar {
+  background-color: $kimai-cloud-surface-gray;
+  border-bottom: 1px solid $kimai-cloud-border;
+}
+
+.kimai-cloud-browser-dot {
+  flex: none;
+  width: .625rem;
+  height: .625rem;
+  background-color: $kimai-cloud-border;
+  border-radius: 50%;
+}
+
+.kimai-cloud-browser-url {
+  color: $gray-900;
+  border: 1px solid $kimai-cloud-border;
+
+  .bx { color: $kimai-cloud-primary-dark; }
+}
+
+.kimai-cloud-browser-shot {
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.kimai-cloud-hero-intro p:last-child {
+  margin-bottom: 0;
+}
+
+.kimai-cloud-hero-badge {
+  position: absolute;
+  bottom: 0;
+  left: -1.75rem;
+  border: 1px solid $kimai-cloud-border;
+  box-shadow: $kimai-cloud-shadow-sm;
+
+  @include media-breakpoint-down(lg) {
+    left: .75rem;
+  }
+}
+
+// ---- 3 · Values: non-profit note ------------------------------------------
+.kimai-cloud-nonprofit {
+  border: 2px solid $primary;
+  box-shadow: 0 8px 18px -12px rgba($primary, .6);
+
+  > .flex-grow-1 { flex-basis: 20rem; }
+}
+
+// ---- 4 · Plugins -----------------------------------------------------------
+.kimai-cloud-plugin-title {
+  margin-bottom: .5rem;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: $gray-900;
+}
+
+.kimai-cloud-badge-pro {
+  font-weight: 600;
+  color: $kimai-cloud-primary-dark;
+  background-color: $kimai-cloud-tint;
+}
+
+// ---- 5 · Testimonials ------------------------------------------------------
+// reset the site-wide blockquote style (italic, gray bar and background)
+.kimai-cloud-review blockquote {
+  padding: 0;
+  font-style: normal;
+  background: none;
+  border: 0;
+
+  p { font-style: normal; }
+}
+
+.kimai-cloud-stars {
+  font-size: 1rem;
+  color: $warning;
+}
+
+.kimai-cloud-review-text {
+  line-height: 1.65;
+  color: $kimai-cloud-text-strong;
+
+  mark {
+    padding: 0;
+    color: inherit;
+    background-color: $kimai-cloud-tint;
+  }
+}
+
+// The quote is cut only when the script runs (it then adds "Read more").
+.kimai-cloud-js .kimai-cloud-review-text:not(.is-open) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+}
+
+.kimai-cloud-review-more {
+  --bs-btn-color: #{$kimai-cloud-primary-dark};
+  --bs-btn-hover-color: #{$kimai-cloud-primary-deep};
+  --bs-btn-active-color: #{$kimai-cloud-primary-deep};
+  min-height: 2rem;
+  margin-top: -.5rem;
+}
+
+.kimai-cloud-review-who {
+  border-top: 1px solid $kimai-cloud-border-soft;
+}
+
+.kimai-cloud-review-face {
+  width: 3rem;
+  height: 3rem;
+  object-fit: cover;
+}
+
+.kimai-cloud-review-initials {
+  font-size: .875rem;
+  color: $kimai-cloud-primary-deep;
+  background-color: $kimai-cloud-tint-strong;
+}
+
+.kimai-cloud-face-stack {
+  padding-left: .75rem;
+}
+
+.kimai-cloud-face-stack-item {
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: -.75rem;
+  object-fit: cover;
+  border: 3px solid $kimai-cloud-surface-gray;
+}
+
+// ---- 6 · What's included? (plan table) -------------------------------------
+// The header row sticks while scrolling. If the site header is fixed, set
+// --kimai-cloud-sticky-top (e.g. 72px) on .kimai-cloud-plans-wrap or :root.
+// Never wrap the table in .table-responsive: a scroll container stops sticky.
+.kimai-cloud-plans {
+  --bs-table-bg: #{$white};
+  --bs-table-color: #{$gray-700};
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: clip;
+  border: 1px solid $kimai-cloud-border;
+  border-radius: 1rem;
+
+  > :not(caption) > * > * {
+    padding: .875rem .75rem;
+    text-align: center;
+    vertical-align: middle;
+    border-bottom: 1px solid $kimai-cloud-border-soft;
+  }
+
+  > thead > tr > th {
+    position: sticky;
+    top: var(--kimai-cloud-sticky-top, 0);
+    z-index: 2;
+    width: 17%;
+    padding: 1.25rem .75rem 1.125rem;
+    vertical-align: bottom;
+    background-color: $white;
+    border-bottom-color: $kimai-cloud-border;
+  }
+
+  > thead > tr > .kimai-cloud-plans-corner {
+    width: 32%;
+    padding-inline: 1.25rem;
+    text-align: left;
+  }
+
+  > tbody > tr > th {
+    padding-inline: 1.25rem;
+    font-weight: 600;
+    text-align: left;
+    color: $gray-900;
+  }
+
+  > tbody > tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  > tbody > tr:not(.kimai-cloud-plans-group):hover > * {
+    background-color: $kimai-cloud-tint-hover;
+  }
+
+  // Highlighted plan: Professional, billed annually
+  .kimai-cloud-col-popular {
+    background-color: $kimai-cloud-tint-soft;
+    border-inline: 1px solid $kimai-cloud-tint-strong;
+  }
+
+  > thead > tr > .kimai-cloud-col-popular {
+    background-color: $kimai-cloud-tint;
+    border-top: 4px solid $primary;
+  }
+}
+
+.kimai-cloud-plans-group > * {
+  background-color: $kimai-cloud-surface-gray;
+}
+
+.kimai-cloud-plans > tbody > .kimai-cloud-plans-group > th {
+  padding: 1.75rem 1.25rem .625rem;
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: $kimai-cloud-primary-dark;
+}
+
+.kimai-cloud-plans > tbody > .kimai-cloud-plans-group > * {
+  border-bottom-color: $kimai-cloud-border;
+}
+
+.kimai-cloud-plans-head {
+  gap: .125rem;
+}
+
+.kimai-cloud-plans-badge {
+  margin-bottom: .5rem;
+  color: $white;
+  background-color: $kimai-cloud-primary-dark;
+}
+
+.kimai-cloud-plans-badge--spacer {
+  visibility: hidden;
+}
+
+.kimai-cloud-plans-plan {
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: $gray-900;
+}
+
+.kimai-cloud-plans-billing {
+  font-size: .8125rem;
+  font-weight: 500;
+  color: $kimai-cloud-muted;
+}
+
+.kimai-cloud-plans-price {
+  margin-top: .5rem;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  color: $gray-900;
+}
+
+.kimai-cloud-plans-unit {
+  margin-bottom: .75rem;
+  font-size: .75rem;
+  font-weight: 500;
+  color: $kimai-cloud-muted;
+}
+
+.kimai-cloud-plans-note {
+  display: block;
+  max-width: 17.5rem;
+}
+
+// Billing toggle (phones only)
+.kimai-cloud-billing {
+  background-color: $kimai-cloud-border-soft;
+}
+
+.kimai-cloud-billing-option {
+  --bs-btn-color: #{$gray-700};
+  --bs-btn-hover-color: #{$gray-900};
+  --bs-btn-active-color: #{$gray-900};
+  --bs-btn-border-width: 0;
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+
+  &[aria-pressed="true"] {
+    color: $gray-900;
+    background-color: $white;
+    box-shadow: 0 1px 3px rgba($gray-900, .12);
+  }
+}
+
+.kimai-cloud-billing-save {
+  color: $kimai-cloud-primary-dark;
+  background-color: $kimai-cloud-tint-strong;
+}
+
+// Phones: show only the plans of the chosen billing period (3 columns)
+@include media-breakpoint-down(md) {
+  .kimai-cloud-plans-wrap[data-billing="annual"] .kimai-cloud-col-monthly,
+  .kimai-cloud-plans-wrap[data-billing="monthly"] .kimai-cloud-col-annual {
+    display: none;
+  }
+
+  .kimai-cloud-plans {
+    > :not(caption) > * > * { padding: .75rem .25rem; }
+
+    > thead > tr > th { padding: .875rem .375rem .75rem; }
+
+    > thead > tr > .kimai-cloud-plans-corner { padding-inline: .75rem; }
+
+    > tbody > tr > th {
+      padding-inline: .75rem;
+      font-size: .875rem;
+    }
+
+    > tbody > .kimai-cloud-plans-group > th {
+      padding: 1.25rem .75rem .5rem;
+      font-size: .75rem;
+    }
+
+    .kimai-cloud-plans-head .btn {
+      padding: .375rem .625rem;
+      line-height: 1.25;
+      white-space: normal;
+    }
+  }
+
+  .kimai-cloud-plans-note,
+  .kimai-cloud-plans-badge,
+  .kimai-cloud-plans-billing {
+    display: none;
+  }
+
+  .kimai-cloud-plans-plan  { font-size: .875rem; }
+  .kimai-cloud-plans-price { font-size: 1.5rem; }
+}
+
+// ---- 7 · Closing call to action -------------------------------------------
+.kimai-cloud-cta {
+  background-color: $kimai-cloud-primary-dark;
+
+  @include media-breakpoint-up(md) {
+    padding-block: 4.5rem !important;
+  }
+}
+
+.kimai-cloud-cta-title {
+  max-width: 51rem;
+  color: $white;
+}
+
+.kimai-cloud-cta-badge {
+  padding: .5rem 1.125rem .5rem .875rem;
+  color: $white;
+  border: 1.5px solid rgba($white, .5);
+}
