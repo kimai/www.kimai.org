@@ -1,7 +1,6 @@
 ---
 title: Working contract
 description: Better contract management and working times
-toc: false
 plugin: controlling
 cloud: pro
 ---
@@ -12,15 +11,33 @@ The "Working hours, vacation, sickness (controlling)" plugin bundles the followi
 - [Absence management]({% link _documentation/absence.md %})
 - [Public holidays]({% link _documentation/public-holiday.md %})
 
-## Video introduction
+## Working times
 
-See these videos:
+See [Working times]({% link _documentation/contract.md %}) documentation. 
 
-- {% include youtube-video-link.md id="workcontract" %}
-- {% include youtube-video-link.md id="public_holiday" %}
-- {% include youtube-video-link.md id="absence_approval_workflow" %}
+{% include youtube-video.html id="workcontract" %}
 
-## Import from MR Plugins
+## Absences (vacation, sickness)
+
+See [Absence management]({% link _documentation/absence.md %}) documentation. 
+
+{% include youtube-video.html id="absence_approval_workflow" %}
+
+## Public holidays
+
+See [Public holidays]({% link _documentation/public-holiday.md %}) documentation. 
+
+{% include youtube-video.html id="public_holiday" %}
+
+## Import data
+
+{% note "Import from MR Plugins" collapsed %}
+
+{% alert info %}
+Before 2023 there was a set of plugins from a third-party developer, covering the above features. 
+That company shut down, and we created our `Working Contract` feature set to replace these old plugins.
+Our plugin ships with an import to migrate data from this old plugin.
+{% endalert %}
 
 The importer supports the following plugins:
 
@@ -55,4 +72,6 @@ Now how do you import the data?
 - Follow the questions, you can skip cancel the process with `c` in the beginning, afterward each step can be skipped with `s`
     - YOU NEED TO CREATE A BACKUP FIRST
     - Recommended approach is to step through the entire process with `Enter` several times and let the importer migrate what is possible and let it delete the rest
-    - You have your original data still in your backup!
+      - You have your original data still in your backup!
+      
+{% endnote %}
