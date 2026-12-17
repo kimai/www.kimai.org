@@ -486,9 +486,21 @@ You can add these fields programmatically at any time:</p>
 <span class="nv">$timesheet</span><span class="o">-&gt;</span><span class="nf">setMetaField</span><span class="p">(</span><span class="nv">$externalId</span><span class="p">);</span>
 </code></pre></div></div>
 
-<p>But what if you want the field to be editable by users?</p>
+<p>A leading <code class="language-plaintext highlighter-rouge">_</code> will flag the field as <code class="language-plaintext highlighter-rouge">internal</code>, see explanation in <code class="language-plaintext highlighter-rouge">Security</code> below.</p>
 
-<p>Well, this is possible through the registration via an EventSubscriber, where you add your custom fields.</p>
+<p>Making the field editable by users can be achieved with an <code class="language-plaintext highlighter-rouge">EventSubscriber</code>, see example below.</p>
+
+<h2 id="user-preferences">User preferences</h2>
+
+<p>The names of user preferences are always normalized:</p>
+
+<ul>
+  <li>the character <code class="language-plaintext highlighter-rouge">-</code> is replaced by ‘_’</li>
+  <li>the character <code class="language-plaintext highlighter-rouge">.</code> is replaced by ‘_’</li>
+  <li>the name is converted to lowercase</li>
+</ul>
+
+<p>A leading <code class="language-plaintext highlighter-rouge">_</code> (and therefor also <code class="language-plaintext highlighter-rouge">.</code> and <code class="language-plaintext highlighter-rouge">-</code>) will flag the field as <code class="language-plaintext highlighter-rouge">internal</code>, see explanation in <code class="language-plaintext highlighter-rouge">Security</code> below.</p>
 
 <h2 id="add-editable-custom-fields">Add editable custom fields</h2>
 
@@ -644,19 +656,38 @@ register the desired fields.</p>
 <ul>
   <li>Export</li>
   <li>API</li>
-  <li>Datatables</li>
+  <li>Datatables / Listings</li>
+  <li>Detail pages</li>
 </ul>
 
-<p>The default visibility is <code class="language-plaintext highlighter-rouge">false</code> (hidden). If you want to show the meta fields in the datatables (e.g. timesheets), 
+<p>The default visibility is <code class="language-plaintext highlighter-rouge">false</code> (hidden). If you want to show the meta fields in e.g. the datatable-listings, 
 then you have to set <code class="language-plaintext highlighter-rouge">visibility</code> to <code class="language-plaintext highlighter-rouge">true</code> (see EventSubscriber example above).</p>
 
-<p>Be aware: the visibility is stored with the meta field, so changing its value via the EventSubscriber 
+<p>Be aware: the visibility is stored with the meta field, so changing the value via the EventSubscriber 
 does NOT change the visibility of already saved meta fields, just for new ones.</p>
+
+<h2 id="security">Security</h2>
 
 <p>Visibility is NOT a security boundary: invisible fields are meant to be used by plugins for their own purpose.</p>
 
-<p>If you want to protect your field (e.g. from external changes via API) use a <code class="language-plaintext highlighter-rouge">__</code> prefix for the name to mark it internal.</p>
+<p><strong>Internal fields</strong></p>
 
+<p>You can protect your field from external changes via API (also from the search) by using an underscore <code class="language-plaintext highlighter-rouge">_</code> prefix for the name, e.g. <code class="language-plaintext highlighter-rouge">_external_id</code>:</p>
+
+<ul>
+  <li>The API rejects updates with a <code class="language-plaintext highlighter-rouge">403 Forbidden</code> response</li>
+  <li>The field cannot be used in the search, filters like <code class="language-plaintext highlighter-rouge">_external_id:1</code> are ignored</li>
+</ul>
+
+<p>This applies to the custom fields of all object types and to user preferences.
+For user preferences, names starting with a dot <code class="language-plaintext highlighter-rouge">.</code> or dash <code class="language-plaintext highlighter-rouge">-</code> are internal as well, because these characters are converted to an underscore.</p>
+
+<p>The prefix does NOT hide the field:</p>
+
+<ul>
+  <li>Custom fields with the visibility <code class="language-plaintext highlighter-rouge">true</code> are still exposed in the places listed above, only internal user preferences are always removed from API responses</li>
+  <li>Fields that are registered with a form type via the EventSubscriber can still be edited in the Kimai UI</li>
+</ul>
 
                         </div>
                         
@@ -669,7 +700,7 @@ does NOT change the visibility of already saved meta fields, just for new ones.<
             
                 <aside class="side-nav side-nav-end d-none d-xxl-block docs-toc pe-0">
                     <h3 class="fs-lg mt-2">Jump to</h3>
-                    <ul class="nav" id="jumpToNav"><li class="nav-item"><a href="#custom-fields" class="nav-link">Custom fields</a></li><li class="nav-item"><a href="#add-editable-custom-fields" class="nav-link">Add editable custom fields</a><ul><li class="nav-item"><a href="#display-and-export-custom-fields" class="nav-link">Display and export custom fields</a></li></ul></li><li class="nav-item"><a href="#visibility" class="nav-link">Visibility</a></li></ul>
+                    <ul class="nav" id="jumpToNav"><li class="nav-item"><a href="#custom-fields" class="nav-link">Custom fields</a></li><li class="nav-item"><a href="#user-preferences" class="nav-link">User preferences</a></li><li class="nav-item"><a href="#add-editable-custom-fields" class="nav-link">Add editable custom fields</a><ul><li class="nav-item"><a href="#display-and-export-custom-fields" class="nav-link">Display and export custom fields</a></li></ul></li><li class="nav-item"><a href="#visibility" class="nav-link">Visibility</a></li><li class="nav-item"><a href="#security" class="nav-link">Security</a></li></ul>
                     
                 </aside>
             
