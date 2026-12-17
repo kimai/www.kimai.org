@@ -27,9 +27,20 @@ $timesheet = new Timesheet();
 $timesheet->setMetaField($externalId);
 ``` 
 
-But what if you want the field to be editable by users?
+A leading `_` will flag the field as `internal`, see explanation in `Security` below.
 
-Well, this is possible through the registration via an EventSubscriber, where you add your custom fields.
+Making the field editable by users can be achieved with an `EventSubscriber`, see example below.
+
+
+## User preferences
+
+The names of user preferences are always normalized:
+
+- the character `-` is replaced by '_' 
+- the character `.` is replaced by '_' 
+- the name is converted to lowercase
+
+A leading `_` (and therefor also `.` and `-`) will flag the field as `internal`, see explanation in `Security` below. 
 
 ## Add editable custom fields
 
@@ -184,15 +195,30 @@ Each meta field has its own visibility, which determines whether the field will 
 
 - Export
 - API
-- Datatables
+- Datatables / Listings
+- Detail pages
 
-The default visibility is `false` (hidden). If you want to show the meta fields in the datatables (e.g. timesheets), 
+The default visibility is `false` (hidden). If you want to show the meta fields in e.g. the datatable-listings, 
 then you have to set `visibility` to `true` (see EventSubscriber example above).
 
-Be aware: the visibility is stored with the meta field, so changing its value via the EventSubscriber 
+Be aware: the visibility is stored with the meta field, so changing the value via the EventSubscriber 
 does NOT change the visibility of already saved meta fields, just for new ones. 
+
+## Security
 
 Visibility is NOT a security boundary: invisible fields are meant to be used by plugins for their own purpose.
 
-If you want to protect your field (e.g. from external changes via API) use a `__` prefix for the name to mark it internal. 
- 
+**Internal fields**
+
+You can protect your field from external changes via API (also from the search) by using an underscore `_` prefix for the name, e.g. `_external_id`:
+
+- The API rejects updates with a `403 Forbidden` response
+- The field cannot be used in the search, filters like `_external_id:1` are ignored
+
+This applies to the custom fields of all object types and to user preferences.
+For user preferences, names starting with a dot `.` or dash `-` are internal as well, because these characters are converted to an underscore.
+
+The prefix does NOT hide the field: 
+
+- Custom fields with the visibility `true` are still exposed in the places listed above, only internal user preferences are always removed from API responses
+- Fields that are registered with a form type via the EventSubscriber can still be edited in the Kimai UI
