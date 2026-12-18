@@ -47,7 +47,6 @@ SSO gilt oft als Funktion für Großunternehmen. Die Vorteile beginnen aber, sob
 Am deutlichsten zeigt sich der Unterschied beim Offboarding. Ohne SSO kann ein Admin 2 Stunden damit verbringen, eine ausscheidende Person von Hand aus 30 Tools zu entfernen:
 
 30 Tools x 4 Minuten pro Tool = 120 Minuten Offboarding
-{: .bg-body-tertiary .rounded .p-3 }
 
 ## Warum SSO oft als Enterprise-Funktion gilt
 
