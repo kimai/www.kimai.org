@@ -85,6 +85,6 @@ Jeder Identity Provider, der SAML unterstützt, funktioniert mit der Kimai Cloud
 
 Die Einrichtung von SSO in der Kimai Cloud dauert nur wenige Minuten, wenn Ihr Team bereits Google Workspace, Microsoft 365 oder einen anderen Identity Provider nutzt.
 
-Wenn Sie die Kimai Cloud bereits verwenden, öffnen Sie [My Kimai Cloud](https://www.kimai.cloud/my-cloud/) > SSO Authentication und verbinden Sie Ihren Identity Provider.
+Wenn Sie die Kimai Cloud bereits verwenden, öffnen Sie [My Kimai Cloud](https://www.kimai.cloud/de/my-cloud/) > SSO Authentifizierung und verbinden Sie Ihren Identity Provider.
 
 Wenn Sie Kimai noch nicht kennen, starten Sie Ihre kostenlose 30-tägige Testphase. SSO ist vom ersten Tag an dabei, auch während der Testphase.
