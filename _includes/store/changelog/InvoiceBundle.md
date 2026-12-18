@@ -1,3 +1,12 @@
+**Version 2.14.0**
+
+Compatibility: requires minimum Kimai 2.63.0
+
+- Store the invoice model as JSON for further usage in the future
+- E-Invoice: Required data is validated before an invoice is created. Invalid settings will be rejected with an explanation (e.g. data missing, the tax status `Taxable` without rate)
+- E-Invoice: The account holder is optional for credit transfer, the name of the invoice issuer is used as fallback
+- E-Invoice: Spaces in the IBAN are removed
+
 **Version 2.13.0**
 
 Compatibility: requires minimum Kimai 2.63.0
