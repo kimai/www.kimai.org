@@ -74,7 +74,7 @@ Deshalb ist SAML Single Sign-On jetzt in beiden Tarifen der Kimai Cloud enthalte
 
 ### So richten Sie SSO in der Kimai Cloud ein
 
-Jeder Identity Provider, der SAML unterstützt, funktioniert mit der Kimai Cloud. Unsere [SAML-Dokumentation (Englisch)]({% link _documentation/cloud/cloud-saml.md %}) enthält Schritt-für-Schritt-Anleitungen für Google Workspace, Microsoft Entra ID, Keycloak, Auth0 und Authentik. Auch Okta funktioniert.
+Unsere [SAML-Dokumentation (Englisch)]({% link _documentation/cloud/cloud-saml.md %}) enthält Schritt-für-Schritt-Anleitungen für Google Workspace, Microsoft Entra ID, Keycloak, Auth0 und Authentik.
 
 1. **SSO-Einstellungen öffnen:** Melden Sie sich in der Kimai Cloud an und öffnen Sie My Kimai Cloud > SSO Authentication.
 2. **SAML-App in Ihrem Identity Provider anlegen:** Übertragen Sie die ACS-URL (Reply-URL) und die Entity ID aus Kimai in Ihren Identity Provider. Kopieren Sie dann die Single-Sign-On-URL, die Entity ID und das X.509-Zertifikat des Identity Providers zurück in Kimai. Die Feldnamen unterscheiden sich je nach Anbieter leicht.
