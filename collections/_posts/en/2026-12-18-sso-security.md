@@ -14,7 +14,7 @@ Many software vendors treat SSO as an additional premium feature and reserve it 
 
 We see it differently. The time-tracking data of any team is sensitive. Protecting access to this data is a matter of security and privacy, regardless of team size or budget.
 
-This post covers what SSO is, why it matters for security and privacy in any team, why it is so often locked behind enterprise plans, and how to set it up in Kimai Cloud on any subscription.
+
 
 ## What single sign-on is
 
