@@ -14,7 +14,7 @@ Viele Softwareanbieter behandeln SSO als zusätzliche Premium-Funktion und biete
 
 Wir sehen das anders. Die Zeiterfassungsdaten jedes Teams sind sensibel. Den Zugriff auf diese Daten zu schützen, ist eine Frage der Sicherheit und des Datenschutzes, unabhängig von Teamgröße und Budget.
 
-In diesem Beitrag erfahren Sie, was SSO ist, warum es für die Sicherheit und den Datenschutz in jedem Team wichtig ist, warum es so oft Enterprise-Tarifen vorbehalten ist und wie Sie es in der Kimai Cloud mit jedem Abo einrichten.
+
 
 ## Was Single Sign-On ist
 
