@@ -700,7 +700,18 @@ And you probably need to prefix them with <code class="language-plaintext highli
                 <div class="tab-pane fade" id="store-changelog" role="tabpanel">
                     <h2 id="compatibility">Histórico de alterações</h2>
                     
-                    <p><strong>Version 2.13.0</strong></p>
+                    <p><strong>Version 2.14.0</strong></p>
+
+<p>Compatibility: requires minimum Kimai 2.63.0</p>
+
+<ul>
+  <li>Store the invoice model as JSON for further usage in the future</li>
+  <li>E-Invoice: Required data is validated before an invoice is created. Invalid settings will be rejected with an explanation (e.g. data missing, the tax status <code class="language-plaintext highlighter-rouge">Taxable</code> without rate)</li>
+  <li>E-Invoice: The account holder is optional for credit transfer, the name of the invoice issuer is used as fallback</li>
+  <li>E-Invoice: Spaces in the IBAN are removed</li>
+</ul>
+
+<p><strong>Version 2.13.0</strong></p>
 
 <p>Compatibility: requires minimum Kimai 2.63.0</p>
 
