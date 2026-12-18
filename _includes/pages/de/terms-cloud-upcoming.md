@@ -100,7 +100,7 @@ Die Beendigung eines oder auch aller laufender Abonnements berührt das Bestehen
 (3) Der Kunde kann den Vertrag ohne Angabe von Gründen jederzeit zum Ende der vereinbarten Laufzeit in seinem Konto kündigen.
 Sofern der Kunde diese Möglichkeit nicht nutzen kann, kann die Kündigung auch in Schriftform oder in Textform gegenüber dem Anbieter erklärt werden.
 
-(4) Der Anbieter kann den Vertrag ohne Angabe von Gründen mit einer Frist von 1 (einem) Monat zum Ende der vereinbarten Laufzeit kündigen.
+(4) Der Anbieter kann den Vertrag ohne Angabe von Gründen mit einer Frist von 4 Wochen zum Ende der vereinbarten Laufzeit kündigen.
 Es steht dem Anbieter frei, die Kündigung ausschließlich elektronisch per E-Mail an die im Konto hinterlegte E-Mail Adresse zu senden.
 
 (5) Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt unberührt.
