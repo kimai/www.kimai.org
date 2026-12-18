@@ -75,7 +75,7 @@ That’s why SAML single sign-on is now included in both Kimai Cloud plans, Stan
 
 ### How to set up SSO in Kimai Cloud
 
-Any identity provider that supports SAML works with Kimai Cloud. Our [SAML documentation]({% link _documentation/cloud/cloud-saml.md %}) has step-by-step guides for Google Workspace, Microsoft Entra ID, Keycloak, Auth0 and Authentik; Okta is known to work as well.
+Our [SAML documentation]({% link _documentation/cloud/cloud-saml.md %}) has step-by-step guides for Google Workspace, Microsoft Entra ID, Keycloak, Auth0 and Authentik.
 
 1. **Open the SSO settings:** Log in to Kimai Cloud and go to My Kimai Cloud > SSO Authentication.
 2. **Create a SAML app in your identity provider:** Copy the ACS (reply) URL and Entity ID from Kimai into your identity provider. Then copy the identity provider’s Single Sign-On URL, Entity ID and X.509 certificate back into Kimai. Field names differ a little between providers.
