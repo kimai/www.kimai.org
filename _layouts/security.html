@@ -28,15 +28,15 @@ layout: page
 <li>Kimai versions <strong>{{ page.affected_version }}</strong> are affected by this security issue</li>
 <li>The issue has been fixed in Kimai <strong>{{ page.patched_version }}</strong></li>
 <li>Severity: <strong>{{ page.severity | capitalize }}</strong></li>
+{% if page.cve_id != nil %}
 <li>
 {% if page.cve_id == "pending" %}
-    <i>A CVE ID is requested, pending assignment</i>
-{% elsif page.cve_id != nil %}
-    The Common Vulnerabilities and Exposures (CVE) project has assigned the name <strong>{{ page.cve_id }}</strong> to this issue
+    CVE ID: <i>Requested, pending assignment</i>
 {% else %}
-    We have not requested an official CVE ID for this security advisory
+    CVE ID: <strong>{{ page.cve_id }}</strong>
 {% endif %}
 </li>
+{% endif %}
 </ul>
 
 <h2>Description</h2>
@@ -57,7 +57,7 @@ layout: page
     <li>Patched by: {{ page.developer }}</li>
 </ul>
 
-{% if page.cve_id != "pending" %}
+{% if page.ghsa_id != nil and page.cve_id != "pending" %}
 <p>
     First reported in GitHub advisory: <a href="https://github.com/kimai/kimai/security/advisories/{{ page.ghsa_id }}" target="_blank">{{ page.ghsa_id }}</a>
 </p>
