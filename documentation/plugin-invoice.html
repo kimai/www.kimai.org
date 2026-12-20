@@ -706,7 +706,8 @@
   <li>The document type is always <code class="language-plaintext highlighter-rouge">Commercial invoice (380)</code> and can’t be changed. Credit notes and corrections are not supported</li>
   <li>Every invoice has exactly one tax rate, which is used for all line items</li>
   <li>Discounts, surcharges and prepayments are not supported: the amount due is always the invoice total</li>
-  <li>The e-invoice is only created if the invoice template has an <code class="language-plaintext highlighter-rouge">E-Invoice</code> profile and an <code class="language-plaintext highlighter-rouge">Invoice issuer</code></li>
+  <li>The e-invoice is only created if the invoice template has an <code class="language-plaintext highlighter-rouge">E-Invoice</code> profile</li>
+  <li>Kimai <a href="#required-fields">checks the required fields</a> and doesn’t create the invoice if something is missing</li>
 </ul>
 
 <p>The following chapters explain which Kimai fields are written to the e-invoice.
@@ -885,13 +886,100 @@ required attributes like <code class="language-plaintext highlighter-rouge">Comp
 
 <p>Empty fields are not written to the e-invoice.</p>
 
-<p>The <code class="language-plaintext highlighter-rouge">VAT-ID</code> of the <code class="language-plaintext highlighter-rouge">Invoice issuer</code> is required for valid e-invoices. If the <code class="language-plaintext highlighter-rouge">Tax status</code> of the recipient is <code class="language-plaintext highlighter-rouge">Reverse charge</code>, the <code class="language-plaintext highlighter-rouge">VAT-ID</code> of the recipient is required as well.</p>
+<p>See <a href="#required-fields">Required fields</a> to learn which of them you have to fill.</p>
 
-<div class="alert alert-info d-flex" role="alert"><i class="bx bx-message-rounded-detail lead me-3"></i>
-<p><code class="language-plaintext highlighter-rouge">XRechnung</code> has more required fields than the other profiles: <code class="language-plaintext highlighter-rouge">Contact</code>, <code class="language-plaintext highlighter-rouge">Phone</code>, <code class="language-plaintext highlighter-rouge">Billing email</code> (or <code class="language-plaintext highlighter-rouge">E-mail</code>), <code class="language-plaintext highlighter-rouge">ZIP / Postcode</code> and <code class="language-plaintext highlighter-rouge">City</code> of the <code class="language-plaintext highlighter-rouge">Invoice issuer</code>, and <code class="language-plaintext highlighter-rouge">ZIP / Postcode</code> and <code class="language-plaintext highlighter-rouge">City</code> of the recipient.</p>
+<h3 id="bank-account">Bank account</h3>
+
+<p>The bank account is configured at the customer. Which customer needs it depends on the <a href="#payment-type">payment type</a>:</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Kimai field</th>
+      <th>Invoice issuer</th>
+      <th>Recipient</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">IBAN</code></td>
+      <td>Your bank account for <code class="language-plaintext highlighter-rouge">SEPA Credit Transfer</code> (BT-84)</td>
+      <td>The bank account that is debited with <code class="language-plaintext highlighter-rouge">SEPA Direct Debit</code> (BT-91)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Account holder</code></td>
+      <td>The name of your bank account for <code class="language-plaintext highlighter-rouge">SEPA Credit Transfer</code> (BT-85). If empty, the <code class="language-plaintext highlighter-rouge">Company name</code> or the customer <code class="language-plaintext highlighter-rouge">Name</code> is used</td>
+      <td>Not used</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">SEPA mandate reference</code></td>
+      <td>Not used</td>
+      <td>The mandate that your customer gave you for <code class="language-plaintext highlighter-rouge">SEPA Direct Debit</code> (BT-89)</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="alert alert-warning d-flex" role="alert"><i class="bx bx-alarm-exclamation lead me-3"></i>
+<p>Before version 2.14.0 the IBAN was part of the invoice template. 
+After the update you have to enter it at the customer, Kimai rejects new e-invoices until then.</p>
 </div>
 
-<p>Kimai doesn’t check if these fields are filled. Before you send your first invoice, test the XML file with an e-invoice validator.</p>
+<h3 id="required-fields">Required fields</h3>
+
+<p>Kimai checks the following fields before an e-invoice is created. 
+If something is missing, the invoice is not created and Kimai shows you a message with all missing fields.
+The preview is always possible. Invoice templates without <code class="language-plaintext highlighter-rouge">E-Invoice</code> profile are not checked.</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Required for</th>
+      <th>Invoice issuer</th>
+      <th>Recipient</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>All profiles</td>
+      <td><code class="language-plaintext highlighter-rouge">VAT-ID</code>, <code class="language-plaintext highlighter-rouge">Country</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Country</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">XRechnung</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Contact</code>, <code class="language-plaintext highlighter-rouge">Phone</code>, <code class="language-plaintext highlighter-rouge">ZIP / Postcode</code>, <code class="language-plaintext highlighter-rouge">City</code>, <code class="language-plaintext highlighter-rouge">Billing email</code> (or <code class="language-plaintext highlighter-rouge">E-mail</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">ZIP / Postcode</code>, <code class="language-plaintext highlighter-rouge">City</code>, <code class="language-plaintext highlighter-rouge">Billing email</code> (or <code class="language-plaintext highlighter-rouge">E-mail</code>)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Peppol</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Billing email</code> (or <code class="language-plaintext highlighter-rouge">E-mail</code>), if the <code class="language-plaintext highlighter-rouge">VAT-ID</code> can’t be used as electronic address, see <a href="#peppol">Peppol</a></td>
+      <td><code class="language-plaintext highlighter-rouge">Billing email</code> (or <code class="language-plaintext highlighter-rouge">E-mail</code>), if the <code class="language-plaintext highlighter-rouge">VAT-ID</code> is empty or can’t be used</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">SEPA Credit Transfer</code></td>
+      <td><code class="language-plaintext highlighter-rouge">IBAN</code></td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">SEPA Direct Debit</code></td>
+      <td>-</td>
+      <td><code class="language-plaintext highlighter-rouge">IBAN</code>, <code class="language-plaintext highlighter-rouge">SEPA mandate reference</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Reverse charge</code></td>
+      <td>-</td>
+      <td><code class="language-plaintext highlighter-rouge">VAT-ID</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Exempt</code></td>
+      <td>-</td>
+      <td><code class="language-plaintext highlighter-rouge">Tax exemption reason</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The invoice template needs an <code class="language-plaintext highlighter-rouge">Invoice issuer</code>, a <code class="language-plaintext highlighter-rouge">Payment type</code>, a <code class="language-plaintext highlighter-rouge">Creditor ID</code> for <code class="language-plaintext highlighter-rouge">SEPA Direct Debit</code> and a <code class="language-plaintext highlighter-rouge">Tax rate</code> above zero if the recipient is <code class="language-plaintext highlighter-rouge">Taxable</code>.</p>
+
+<p>This check covers the most common problems, but it doesn’t replace a full validation. Before you send your first invoice, test the XML file with an e-invoice validator.</p>
 
 <h2 id="invoice-template">Invoice template</h2>
 
@@ -922,14 +1010,9 @@ required attributes like <code class="language-plaintext highlighter-rouge">Comp
       <td>See <a href="#payment-type">Payment type</a></td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">Account or card holder</code></td>
-      <td>Depends on the <a href="#payment-type">payment type</a></td>
-      <td>Account name or creditor ID</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">IBAN or card number</code></td>
-      <td>Depends on the <a href="#payment-type">payment type</a></td>
-      <td>IBAN</td>
+      <td><code class="language-plaintext highlighter-rouge">Creditor ID</code></td>
+      <td>Creditor ID (BT-90)</td>
+      <td>Only used for <code class="language-plaintext highlighter-rouge">SEPA Direct Debit</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">Terms of payment</code></td>
@@ -959,7 +1042,7 @@ required attributes like <code class="language-plaintext highlighter-rouge">Comp
   </tbody>
 </table>
 
-<p>If you select an <code class="language-plaintext highlighter-rouge">E-Invoice</code> profile, the fields <code class="language-plaintext highlighter-rouge">Payment type</code>, <code class="language-plaintext highlighter-rouge">Account or card holder</code> and <code class="language-plaintext highlighter-rouge">IBAN or card number</code> are required.</p>
+<p>If you select an <code class="language-plaintext highlighter-rouge">E-Invoice</code> profile, the field <code class="language-plaintext highlighter-rouge">Payment type</code> is required. The <code class="language-plaintext highlighter-rouge">Creditor ID</code> is required for <code class="language-plaintext highlighter-rouge">SEPA Direct Debit</code>.</p>
 
 <figure class="d-block figure mb-3" style="max-width: 100%">
     <img src="/images/blog/e-invoicing-eu-setting.webp" class="figure-img img-fluid rounded border border-primary border-3 p-2" />
@@ -1106,38 +1189,41 @@ Make sure that your PDF template shows the same data as the XML (e.g. amounts, t
   <li><code class="language-plaintext highlighter-rouge">SEPA Direct Debit</code> (59) - you collect the money from the bank account of your customer</li>
 </ul>
 
-<p>The payment type changes the meaning of the two account fields:</p>
+<p>The payment type defines where the bank details are taken from:</p>
 
 <table class="table">
   <thead>
     <tr>
-      <th>Kimai field</th>
+      <th>E-invoice field</th>
       <th><code class="language-plaintext highlighter-rouge">SEPA Credit Transfer</code></th>
       <th><code class="language-plaintext highlighter-rouge">SEPA Direct Debit</code></th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">Account or card holder</code></td>
-      <td>The name of your bank account (BT-85)</td>
-      <td>Your creditor ID (BT-90)</td>
+      <td>IBAN (BT-84 or BT-91)</td>
+      <td><code class="language-plaintext highlighter-rouge">IBAN</code> of the <code class="language-plaintext highlighter-rouge">Invoice issuer</code></td>
+      <td><code class="language-plaintext highlighter-rouge">IBAN</code> of the recipient</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">IBAN or card number</code></td>
-      <td>The IBAN of your bank account (BT-84)</td>
-      <td>The IBAN of your <strong>customer</strong>, which will be debited (BT-91)</td>
+      <td>Account name (BT-85)</td>
+      <td><code class="language-plaintext highlighter-rouge">Account holder</code> of the <code class="language-plaintext highlighter-rouge">Invoice issuer</code></td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>Mandate reference (BT-89)</td>
+      <td>-</td>
+      <td><code class="language-plaintext highlighter-rouge">SEPA mandate reference</code> of the recipient</td>
+    </tr>
+    <tr>
+      <td>Creditor ID (BT-90)</td>
+      <td>-</td>
+      <td><code class="language-plaintext highlighter-rouge">Creditor ID</code> of the invoice template</td>
     </tr>
   </tbody>
 </table>
 
-<div class="alert alert-warning d-flex" role="alert"><i class="bx bx-alarm-exclamation lead me-3"></i>
-<p>Limitations of <code class="language-plaintext highlighter-rouge">SEPA Direct Debit</code>:</p>
-<ul>
-  <li>The IBAN of your customer is stored in the invoice template, so you need one invoice template per customer</li>
-  <li>The mandate reference (BT-89) is not supported</li>
-  <li><code class="language-plaintext highlighter-rouge">UBL</code> profiles don’t include the IBAN of your customer</li>
-</ul>
-</div>
+<p>See <a href="#bank-account">Bank account</a> for more information about the customer fields.</p>
 
 <h3 id="peppol">Peppol</h3>
 
@@ -1304,7 +1390,7 @@ Use the <a href="/documentation/rounding.html">decimal rounding</a> to make sure
 <p>If the recipient has no <code class="language-plaintext highlighter-rouge">Tax status</code>, <code class="language-plaintext highlighter-rouge">Taxable</code> is used.</p>
 
 <p>If you don’t charge VAT, set the <code class="language-plaintext highlighter-rouge">Tax status</code> to <code class="language-plaintext highlighter-rouge">Exempt</code> or <code class="language-plaintext highlighter-rouge">Reverse charge</code>. 
-Don’t use <code class="language-plaintext highlighter-rouge">Taxable</code> with a tax rate of <code class="language-plaintext highlighter-rouge">0</code>, because the category <code class="language-plaintext highlighter-rouge">S</code> needs a tax rate above zero and the e-invoice would be invalid.</p>
+You can’t create an e-invoice with <code class="language-plaintext highlighter-rouge">Taxable</code> and a tax rate of <code class="language-plaintext highlighter-rouge">0</code>, because the category <code class="language-plaintext highlighter-rouge">S</code> needs a tax rate above zero.</p>
 
 <h3 id="fields-that-are-not-used">Fields that are not used</h3>
 
@@ -1389,7 +1475,7 @@ You can deactivate it by using the empty dropdown field.</p>
             
                 <aside class="side-nav side-nav-end d-none d-xxl-block docs-toc pe-0">
                     <h3 class="fs-lg mt-2">Jump to</h3>
-                    <ul class="nav" id="jumpToNav"><li class="nav-item"><a href="#summary" class="nav-link">Summary</a></li><li class="nav-item"><a href="#customer" class="nav-link">Customer</a><ul><li class="nav-item"><a href="#invoice-issuer" class="nav-link">Invoice Issuer</a></li><li class="nav-item"><a href="#recipient" class="nav-link">Recipient</a></li><li class="nav-item"><a href="#address-and-contact-fields" class="nav-link">Address and contact fields</a></li></ul></li><li class="nav-item"><a href="#invoice-template" class="nav-link">Invoice template</a><ul><li class="nav-item"><a href="#profiles" class="nav-link">Profiles</a></li><li class="nav-item"><a href="#cii-or-ubl" class="nav-link">CII or UBL?</a></li><li class="nav-item"><a href="#hybrid-pdf-zugferd--factur-x" class="nav-link">Hybrid PDF (ZUGFeRD / Factur-X)</a></li><li class="nav-item"><a href="#payment-type" class="nav-link">Payment type</a></li><li class="nav-item"><a href="#peppol" class="nav-link">Peppol</a></li></ul></li><li class="nav-item"><a href="#invoice-data" class="nav-link">Invoice data</a><ul><li class="nav-item"><a href="#line-items" class="nav-link">Line items</a></li><li class="nav-item"><a href="#taxes" class="nav-link">Taxes</a></li><li class="nav-item"><a href="#fields-that-are-not-used" class="nav-link">Fields that are not used</a></li></ul></li><li class="nav-item"><a href="#automatic-timesheet-pdf" class="nav-link">Automatic timesheet PDF</a></li><li class="nav-item"><a href="#data-format-language" class="nav-link">Data format language</a></li><li class="nav-item"><a href="#additional-formats" class="nav-link">Additional formats</a></li></ul>
+                    <ul class="nav" id="jumpToNav"><li class="nav-item"><a href="#summary" class="nav-link">Summary</a></li><li class="nav-item"><a href="#customer" class="nav-link">Customer</a><ul><li class="nav-item"><a href="#invoice-issuer" class="nav-link">Invoice Issuer</a></li><li class="nav-item"><a href="#recipient" class="nav-link">Recipient</a></li><li class="nav-item"><a href="#address-and-contact-fields" class="nav-link">Address and contact fields</a></li><li class="nav-item"><a href="#bank-account" class="nav-link">Bank account</a></li><li class="nav-item"><a href="#required-fields" class="nav-link">Required fields</a></li></ul></li><li class="nav-item"><a href="#invoice-template" class="nav-link">Invoice template</a><ul><li class="nav-item"><a href="#profiles" class="nav-link">Profiles</a></li><li class="nav-item"><a href="#cii-or-ubl" class="nav-link">CII or UBL?</a></li><li class="nav-item"><a href="#hybrid-pdf-zugferd--factur-x" class="nav-link">Hybrid PDF (ZUGFeRD / Factur-X)</a></li><li class="nav-item"><a href="#payment-type" class="nav-link">Payment type</a></li><li class="nav-item"><a href="#peppol" class="nav-link">Peppol</a></li></ul></li><li class="nav-item"><a href="#invoice-data" class="nav-link">Invoice data</a><ul><li class="nav-item"><a href="#line-items" class="nav-link">Line items</a></li><li class="nav-item"><a href="#taxes" class="nav-link">Taxes</a></li><li class="nav-item"><a href="#fields-that-are-not-used" class="nav-link">Fields that are not used</a></li></ul></li><li class="nav-item"><a href="#automatic-timesheet-pdf" class="nav-link">Automatic timesheet PDF</a></li><li class="nav-item"><a href="#data-format-language" class="nav-link">Data format language</a></li><li class="nav-item"><a href="#additional-formats" class="nav-link">Additional formats</a></li></ul>
                     
                     <ul class="nav">
                         <li>

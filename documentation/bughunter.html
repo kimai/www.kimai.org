@@ -613,6 +613,8 @@ which cannot be changed by end users (e.g. a persistent ID or object GUID instea
 If end users can choose that value themselves, they can impersonate any other account - SAML or local.
 This would be a misconfiguration of the identity provider and the responsibility of the administrator, not a defect in Kimai.</p>
 
+<p>The same applies to identity providers that let end users register lookalike identifiers (e.g. <code class="language-plaintext highlighter-rouge">admín@example.com</code> next to <code class="language-plaintext highlighter-rouge">admin@example.com</code>).</p>
+
 <p>The match by email address is intended as well, because many identity providers use the email address as identifier.
 Users can change the email address of their own Kimai account (permission <code class="language-plaintext highlighter-rouge">edit_own_profile</code>). 
 Reports that a user stores the email address of another person in their own account, 
