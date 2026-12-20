@@ -12,11 +12,11 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://www.kimai.org/images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://www.kimai.org/images/icon_32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="https://www.kimai.org/images/icon_16x16.png">
-<title>Team Scheduler – Kimai</title>
+<title>Calendario y planificación de turnos – Kimai</title>
 <link type="application/atom+xml" rel="alternate" href="/es/feed.xml" title="Kimai Time-Tracking" />
 <meta property="og:locale" content="es">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Team Scheduler">
+<meta property="og:title" content="Calendario y planificación de turnos">
 <meta property="og:image" content="https://www.kimai.org/images/social-preview.webp">
 <link rel="alternate" hreflang="ca" href="https://www.kimai.org/ca/store/pcsg-team-scheduler-bundle.html">
 <link rel="alternate" hreflang="cs" href="https://www.kimai.org/cs/store/pcsg-team-scheduler-bundle.html">
@@ -49,7 +49,7 @@
     {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": "Team Scheduler – Kimai",
+        "name": "Calendario y planificación de turnos – Kimai",
         "inLanguage": "es"
     }
 </script>
@@ -58,8 +58,8 @@
         "@context": "https://schema.org/",
         "@type": "Product",
         "sku": "pcsg-team-scheduler-bundle",
-        "name":"Team Scheduler",
-        "description": "Team scheduling, shift planning, staffing control and absence management directly inside Kimai.",
+        "name":"Calendario y planificación de turnos",
+        "description": "Planifique turnos y equipos en Kimai con horarios recurrentes, jornada flexible, ausencias, control de cobertura y avisos de planificación.",
         "url": "https://www.kimai.org/es/store/pcsg-team-scheduler-bundle.html",
         "image": [
             "https://www.kimai.org/images/apple-touch-icon.png"
@@ -342,8 +342,8 @@
         
         </div>
 
-        <h1>Team Scheduler</h1>
-        <p class="fs-lg text-light opacity-70">Team scheduling, shift planning, staffing control and absence management directly inside Kimai.</p>
+        <h1>Calendario y planificación de turnos</h1>
+        <p class="fs-lg text-light opacity-70">Planifique turnos y equipos en Kimai con horarios recurrentes, jornada flexible, ausencias, control de cobertura y avisos de planificación.</p>
 
         
         <div class="d-flex align-items-center">
@@ -416,86 +416,34 @@
             <div class="tab-content">
                 <div class="tab-pane fade show active" id="store-info" role="tabpanel">
 
-                    <h1 id="team-scheduler-bundle">Team Scheduler Bundle</h1>
-<p>The Team Scheduler Bundle extends Kimai with a central duty roster that makes team availability, absences, and capacity limits transparent while helping you detect conflicts early.</p>
+                    
+<p><strong>Team Scheduler añade a Kimai un calendario de turnos para planificar empleados y equipos.</strong> Cree servicios a partir de horarios de trabajo y consulte las ausencias y la cobertura del equipo.</p>
 
-<h2 id="feature-overview">Feature overview</h2>
-<ul>
-  <li><strong>Calendar-based duty roster</strong>
-    <ul>
-      <li>Weekly view showing employee, team and activity info per shift plus absence badges and visual patterns for vacation/sickness.</li>
-    </ul>
-  </li>
-  <li><strong>Automatic schedule generation</strong>
-    <ul>
-      <li>Creates shifts for all active users from their standard working times, skips overlapping entries and reports missing master data.</li>
-    </ul>
-  </li>
-  <li><strong>Manual schedule entries</strong>
-    <ul>
-      <li>Form for employee, team, activity, date/time, description and absence (half-day fields included) with save/delete actions.</li>
-    </ul>
-  </li>
-  <li><strong>Validations &amp; absence rules</strong>
-    <ul>
-      <li>Prevents double bookings, enforces proper time ranges and requires consistent half-day absences within the shift.</li>
-    </ul>
-  </li>
-  <li><strong>Notifications &amp; monitoring</strong>
-    <ul>
-      <li>Planner bar with checks for missing timesheets, outside standard hours, weekly hours over/under target, overtime limits, missing standard schedules and unmet daily/weekly staffing levels.</li>
-    </ul>
-  </li>
-  <li><strong>Translations</strong>
-    <ul>
-      <li>German and English (based on your Kimai UI language)</li>
-    </ul>
-  </li>
-</ul>
+<h2 id="planificación-en-el-calendario">Planificación en el calendario</h2>
 
-<h2 id="troubleshooting">Troubleshooting</h2>
-<ul>
-  <li><strong>Plugin does not show up</strong>
-    <ul>
-      <li>Check the folder name: must be <code class="language-plaintext highlighter-rouge">TeamSchedulerBundle</code></li>
-      <li>Is it located directly under <code class="language-plaintext highlighter-rouge">var/plugins/</code>?</li>
-      <li>Is there a <code class="language-plaintext highlighter-rouge">var/plugins/TeamSchedulerBundle/.disabled</code> file?</li>
-      <li>Did you clear the <code class="language-plaintext highlighter-rouge">prod</code> cache and reload Kimai?</li>
-    </ul>
-  </li>
-  <li><strong>Composer errors on manual install</strong>
-    <ul>
-      <li>Run <code class="language-plaintext highlighter-rouge">composer install</code> again inside the plugin directory</li>
-    </ul>
-  </li>
-</ul>
+<p>Las vistas diaria, semanal y mensual muestran personas, equipos, actividades y horas. Puede filtrar el calendario y, con los permisos adecuados, mover o ajustar los turnos individuales arrastrándolos. Las vacaciones y las bajas por enfermedad aparecen como días completos o medios días.</p>
 
-<h2 id="requirements">Requirements</h2>
+<h2 id="horarios-recurrentes">Horarios recurrentes</h2>
 
-<ul>
-  <li>Kimai 2.20 or higher</li>
-</ul>
+<p>Use semanas laborales estándar y repeticiones diarias, semanales o mensuales para generar turnos de empleados activos con un perfil configurado.</p>
 
-<h2 id="configuration">Configuration</h2>
+<h2 id="turnos-de-equipo">Turnos de equipo</h2>
 
-<ol>
-  <li>Configure roles and permissions in Kimai so the intended users can access the scheduler.</li>
-  <li>Go to <strong>System → Settings → Scheduler Configuration</strong> and configure:
-    <ul>
-      <li>Minimum staffing</li>
-      <li>Weekdays</li>
-      <li>Excluded activities</li>
-      <li>Planning period</li>
-    </ul>
-  </li>
-  <li>Ask staff to maintain their scheduler profiles. These are required for automatic schedule generation and validations.</li>
-</ol>
+<p>Prepare turnos sin asignar, defina la dotación mínima y máxima y asigne a varias personas. Los borradores son visibles para los planificadores autorizados; los turnos publicados aparecen para quienes tienen permiso de consulta. Al asignar personal se comprueban los solapamientos.</p>
 
-<h2 id="support">Support</h2>
+<h2 id="horario-flexible-y-avisos">Horario flexible y avisos</h2>
 
-<p>If you require support for the usage or setup of this plugin or find any bugs please contact <a href="mailto:support@pcsg.de">support@pcsg.de</a>!</p>
+<p>Configure franjas flexibles de entrada y salida y un horario básico. Los avisos señalan registros de tiempo ausentes, desviaciones de las horas semanales, límites de horas extras y problemas de cobertura. No bloquean el registro de tiempo.</p>
 
-<hr />
+<h2 id="ausencias-y-resumen-personal">Ausencias y resumen personal</h2>
+
+<p>La integración opcional con WorkContract incorpora vacaciones y bajas aprobadas. Un widget muestra a cada empleado sus turnos de los próximos 30 días. También puede copiar como texto el calendario visible.</p>
+
+<h2 id="requisitos">Requisitos</h2>
+
+<p>La versión 2.0.2 requiere Kimai 2.74.0 o posterior y PHP 8.2 a 8.5. La interfaz del plugin está disponible en alemán e inglés; los permisos controlan la planificación y la consulta.</p>
+
+<p>Para obtener ayuda, escriba a <a href="mailto:support@pcsg.de">support@pcsg.de</a>.</p>
 
 
 

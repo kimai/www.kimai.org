@@ -12,11 +12,11 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://www.kimai.org/images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://www.kimai.org/images/icon_32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="https://www.kimai.org/images/icon_16x16.png">
-<title>Team Scheduler – Kimai</title>
+<title>排班日历与班次规划 – Kimai</title>
 <link type="application/atom+xml" rel="alternate" href="/zh_Hans/feed.xml" title="Kimai Time-Tracking" />
 <meta property="og:locale" content="zh_Hans">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Team Scheduler">
+<meta property="og:title" content="排班日历与班次规划">
 <meta property="og:image" content="https://www.kimai.org/images/social-preview.webp">
 <link rel="alternate" hreflang="ca" href="https://www.kimai.org/ca/store/pcsg-team-scheduler-bundle.html">
 <link rel="alternate" hreflang="cs" href="https://www.kimai.org/cs/store/pcsg-team-scheduler-bundle.html">
@@ -49,7 +49,7 @@
     {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": "Team Scheduler – Kimai",
+        "name": "排班日历与班次规划 – Kimai",
         "inLanguage": "zh_Hans"
     }
 </script>
@@ -58,8 +58,8 @@
         "@context": "https://schema.org/",
         "@type": "Product",
         "sku": "pcsg-team-scheduler-bundle",
-        "name":"Team Scheduler",
-        "description": "Team scheduling, shift planning, staffing control and absence management directly inside Kimai.",
+        "name":"排班日历与班次规划",
+        "description": "在 Kimai 中安排班次和团队，使用周期性排班、弹性工时、缺勤记录、人员配置概览和规划提醒。",
         "url": "https://www.kimai.org/zh_Hans/store/pcsg-team-scheduler-bundle.html",
         "image": [
             "https://www.kimai.org/images/apple-touch-icon.png"
@@ -342,8 +342,8 @@
         
         </div>
 
-        <h1>Team Scheduler</h1>
-        <p class="fs-lg text-light opacity-70">Team scheduling, shift planning, staffing control and absence management directly inside Kimai.</p>
+        <h1>排班日历与班次规划</h1>
+        <p class="fs-lg text-light opacity-70">在 Kimai 中安排班次和团队，使用周期性排班、弹性工时、缺勤记录、人员配置概览和规划提醒。</p>
 
         
         <div class="d-flex align-items-center">
@@ -416,86 +416,34 @@
             <div class="tab-content">
                 <div class="tab-pane fade show active" id="store-info" role="tabpanel">
 
-                    <h1 id="team-scheduler-bundle">Team Scheduler Bundle</h1>
-<p>The Team Scheduler Bundle extends Kimai with a central duty roster that makes team availability, absences, and capacity limits transparent while helping you detect conflicts early.</p>
+                    
+<p><strong>Team Scheduler 为 Kimai 添加排班日历，帮助您安排员工和团队。</strong> 您可以根据工作时间模板生成班次，并查看缺勤情况与团队人员配置。</p>
 
-<h2 id="feature-overview">Feature overview</h2>
-<ul>
-  <li><strong>Calendar-based duty roster</strong>
-    <ul>
-      <li>Weekly view showing employee, team and activity info per shift plus absence badges and visual patterns for vacation/sickness.</li>
-    </ul>
-  </li>
-  <li><strong>Automatic schedule generation</strong>
-    <ul>
-      <li>Creates shifts for all active users from their standard working times, skips overlapping entries and reports missing master data.</li>
-    </ul>
-  </li>
-  <li><strong>Manual schedule entries</strong>
-    <ul>
-      <li>Form for employee, team, activity, date/time, description and absence (half-day fields included) with save/delete actions.</li>
-    </ul>
-  </li>
-  <li><strong>Validations &amp; absence rules</strong>
-    <ul>
-      <li>Prevents double bookings, enforces proper time ranges and requires consistent half-day absences within the shift.</li>
-    </ul>
-  </li>
-  <li><strong>Notifications &amp; monitoring</strong>
-    <ul>
-      <li>Planner bar with checks for missing timesheets, outside standard hours, weekly hours over/under target, overtime limits, missing standard schedules and unmet daily/weekly staffing levels.</li>
-    </ul>
-  </li>
-  <li><strong>Translations</strong>
-    <ul>
-      <li>German and English (based on your Kimai UI language)</li>
-    </ul>
-  </li>
-</ul>
+<h2 id="日历排班">日历排班</h2>
 
-<h2 id="troubleshooting">Troubleshooting</h2>
-<ul>
-  <li><strong>Plugin does not show up</strong>
-    <ul>
-      <li>Check the folder name: must be <code class="language-plaintext highlighter-rouge">TeamSchedulerBundle</code></li>
-      <li>Is it located directly under <code class="language-plaintext highlighter-rouge">var/plugins/</code>?</li>
-      <li>Is there a <code class="language-plaintext highlighter-rouge">var/plugins/TeamSchedulerBundle/.disabled</code> file?</li>
-      <li>Did you clear the <code class="language-plaintext highlighter-rouge">prod</code> cache and reload Kimai?</li>
-    </ul>
-  </li>
-  <li><strong>Composer errors on manual install</strong>
-    <ul>
-      <li>Run <code class="language-plaintext highlighter-rouge">composer install</code> again inside the plugin directory</li>
-    </ul>
-  </li>
-</ul>
+<p>日、周、月视图显示员工、团队、活动和时间。您可以筛选日历；具有相应权限时，还可以拖动个人班次以调整日期或时段。休假和病假可按全天或半天显示。</p>
 
-<h2 id="requirements">Requirements</h2>
+<h2 id="周期性排班">周期性排班</h2>
 
-<ul>
-  <li>Kimai 2.20 or higher</li>
-</ul>
+<p>利用标准工作周及每日、每周或每月重复规则，为已配置档案的在职员工生成班次。</p>
 
-<h2 id="configuration">Configuration</h2>
+<h2 id="团队班次">团队班次</h2>
 
-<ol>
-  <li>Configure roles and permissions in Kimai so the intended users can access the scheduler.</li>
-  <li>Go to <strong>System → Settings → Scheduler Configuration</strong> and configure:
-    <ul>
-      <li>Minimum staffing</li>
-      <li>Weekdays</li>
-      <li>Excluded activities</li>
-      <li>Planning period</li>
-    </ul>
-  </li>
-  <li>Ask staff to maintain their scheduler profiles. These are required for automatic schedule generation and validations.</li>
-</ol>
+<p>先创建未分配人员的班次，设置最低和最高人数，再指派多名员工。草稿仅供获授权的排班人员查看；已发布的班次对有查看权限的用户可见。指派时会检查时间冲突。</p>
 
-<h2 id="support">Support</h2>
+<h2 id="弹性工作时间与提醒">弹性工作时间与提醒</h2>
 
-<p>If you require support for the usage or setup of this plugin or find any bugs please contact <a href="mailto:support@pcsg.de">support@pcsg.de</a>!</p>
+<p>设置弹性的上班、下班时间范围及核心工作时间。提醒会标出缺少的工时记录、每周工时偏差、加班上限和人员不足问题，但不会阻止工时登记。</p>
 
-<hr />
+<h2 id="缺勤与个人概览">缺勤与个人概览</h2>
+
+<p>可选的 WorkContract 集成可导入已批准的休假和病假。仪表板组件显示员工未来 30 天的个人班次。您还可以将当前日历复制为文本。</p>
+
+<h2 id="系统要求">系统要求</h2>
+
+<p>2.0.2 版要求 Kimai 2.74.0 或更高版本，以及 PHP 8.2 至 8.5。插件界面提供德语和英语；权限控制排班和查看功能。</p>
+
+<p>如需支持，请联系 <a href="mailto:support@pcsg.de">support@pcsg.de</a>。</p>
 
 
 

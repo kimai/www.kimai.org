@@ -12,11 +12,11 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://www.kimai.org/images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://www.kimai.org/images/icon_32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="https://www.kimai.org/images/icon_16x16.png">
-<title>Planer timskog rasporeda – Kimai</title>
+<title>Raspored i planiranje smjena – Kimai</title>
 <link type="application/atom+xml" rel="alternate" href="/hr/feed.xml" title="Kimai Time-Tracking" />
 <meta property="og:locale" content="hr">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Planer timskog rasporeda">
+<meta property="og:title" content="Raspored i planiranje smjena">
 <meta property="og:image" content="https://www.kimai.org/images/social-preview.webp">
 <link rel="alternate" hreflang="ca" href="https://www.kimai.org/ca/store/pcsg-team-scheduler-bundle.html">
 <link rel="alternate" hreflang="cs" href="https://www.kimai.org/cs/store/pcsg-team-scheduler-bundle.html">
@@ -49,7 +49,7 @@
     {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": "Planer timskog rasporeda – Kimai",
+        "name": "Raspored i planiranje smjena – Kimai",
         "inLanguage": "hr"
     }
 </script>
@@ -58,8 +58,8 @@
         "@context": "https://schema.org/",
         "@type": "Product",
         "sku": "pcsg-team-scheduler-bundle",
-        "name":"Planer timskog rasporeda",
-        "description": "Planiranje timskih rasporeda, planiranje smjena, upravljanje osobljem i evidencija odsutnosti izravno u Kimai sustavu.",
+        "name":"Raspored i planiranje smjena",
+        "description": "Planirajte smjene i timove u Kimaiu uz ponavljajuće rasporede, fleksibilno radno vrijeme, odsutnosti, pregled popunjenosti i upozorenja.",
         "url": "https://www.kimai.org/hr/store/pcsg-team-scheduler-bundle.html",
         "image": [
             "https://www.kimai.org/images/apple-touch-icon.png"
@@ -342,8 +342,8 @@
         
         </div>
 
-        <h1>Planer timskog rasporeda</h1>
-        <p class="fs-lg text-light opacity-70">Planiranje timskih rasporeda, planiranje smjena, upravljanje osobljem i evidencija odsutnosti izravno u Kimai sustavu.</p>
+        <h1>Raspored i planiranje smjena</h1>
+        <p class="fs-lg text-light opacity-70">Planirajte smjene i timove u Kimaiu uz ponavljajuće rasporede, fleksibilno radno vrijeme, odsutnosti, pregled popunjenosti i upozorenja.</p>
 
         
         <div class="d-flex align-items-center">
@@ -416,86 +416,34 @@
             <div class="tab-content">
                 <div class="tab-pane fade show active" id="store-info" role="tabpanel">
 
-                    <h1 id="team-scheduler-bundle">Team Scheduler Bundle</h1>
-<p>The Team Scheduler Bundle extends Kimai with a central duty roster that makes team availability, absences, and capacity limits transparent while helping you detect conflicts early.</p>
+                    
+<p><strong>Team Scheduler dodaje Kimaiu raspored smjena za planiranje zaposlenika i timova.</strong> Smjene možete stvarati u kalendaru prema radnim rasporedima te pratiti odsutnosti i popunjenost timova.</p>
 
-<h2 id="feature-overview">Feature overview</h2>
-<ul>
-  <li><strong>Calendar-based duty roster</strong>
-    <ul>
-      <li>Weekly view showing employee, team and activity info per shift plus absence badges and visual patterns for vacation/sickness.</li>
-    </ul>
-  </li>
-  <li><strong>Automatic schedule generation</strong>
-    <ul>
-      <li>Creates shifts for all active users from their standard working times, skips overlapping entries and reports missing master data.</li>
-    </ul>
-  </li>
-  <li><strong>Manual schedule entries</strong>
-    <ul>
-      <li>Form for employee, team, activity, date/time, description and absence (half-day fields included) with save/delete actions.</li>
-    </ul>
-  </li>
-  <li><strong>Validations &amp; absence rules</strong>
-    <ul>
-      <li>Prevents double bookings, enforces proper time ranges and requires consistent half-day absences within the shift.</li>
-    </ul>
-  </li>
-  <li><strong>Notifications &amp; monitoring</strong>
-    <ul>
-      <li>Planner bar with checks for missing timesheets, outside standard hours, weekly hours over/under target, overtime limits, missing standard schedules and unmet daily/weekly staffing levels.</li>
-    </ul>
-  </li>
-  <li><strong>Translations</strong>
-    <ul>
-      <li>German and English (based on your Kimai UI language)</li>
-    </ul>
-  </li>
-</ul>
+<h2 id="planiranje-u-kalendaru">Planiranje u kalendaru</h2>
 
-<h2 id="troubleshooting">Troubleshooting</h2>
-<ul>
-  <li><strong>Plugin does not show up</strong>
-    <ul>
-      <li>Check the folder name: must be <code class="language-plaintext highlighter-rouge">TeamSchedulerBundle</code></li>
-      <li>Is it located directly under <code class="language-plaintext highlighter-rouge">var/plugins/</code>?</li>
-      <li>Is there a <code class="language-plaintext highlighter-rouge">var/plugins/TeamSchedulerBundle/.disabled</code> file?</li>
-      <li>Did you clear the <code class="language-plaintext highlighter-rouge">prod</code> cache and reload Kimai?</li>
-    </ul>
-  </li>
-  <li><strong>Composer errors on manual install</strong>
-    <ul>
-      <li>Run <code class="language-plaintext highlighter-rouge">composer install</code> again inside the plugin directory</li>
-    </ul>
-  </li>
-</ul>
+<p>Dnevni, tjedni i mjesečni prikaz pokazuju zaposlenike, timove, aktivnosti i vrijeme. Kalendar se može filtrirati, a uz odgovarajuće ovlasti pojedinačne se smjene mogu premještati i prilagođavati povlačenjem. Godišnji odmor i bolovanje prikazuju se kao cijeli ili pola dana.</p>
 
-<h2 id="requirements">Requirements</h2>
+<h2 id="ponavljajući-rasporedi">Ponavljajući rasporedi</h2>
 
-<ul>
-  <li>Kimai 2.20 or higher</li>
-</ul>
+<p>Standardni radni tjedni te dnevna, tjedna ili mjesečna ponavljanja omogućuju stvaranje smjena za aktivne zaposlenike s podešenim profilom.</p>
 
-<h2 id="configuration">Configuration</h2>
+<h2 id="timske-smjene">Timske smjene</h2>
 
-<ol>
-  <li>Configure roles and permissions in Kimai so the intended users can access the scheduler.</li>
-  <li>Go to <strong>System → Settings → Scheduler Configuration</strong> and configure:
-    <ul>
-      <li>Minimum staffing</li>
-      <li>Weekdays</li>
-      <li>Excluded activities</li>
-      <li>Planning period</li>
-    </ul>
-  </li>
-  <li>Ask staff to maintain their scheduler profiles. These are required for automatic schedule generation and validations.</li>
-</ol>
+<p>Pripremite neraspoređene smjene, odredite minimalnu i maksimalnu popunjenost pa dodijelite više zaposlenika. Skice vide ovlašteni planeri; objavljene smjene vide korisnici s pravom pregleda. Pri dodjeli se provjeravaju vremenska preklapanja.</p>
 
-<h2 id="support">Support</h2>
+<h2 id="fleksibilno-radno-vrijeme-i-upozorenja">Fleksibilno radno vrijeme i upozorenja</h2>
 
-<p>If you require support for the usage or setup of this plugin or find any bugs please contact <a href="mailto:support@pcsg.de">support@pcsg.de</a>!</p>
+<p>Postavite fleksibilne raspone početka i završetka te obvezne sate. Upozorenja ukazuju na nedostajuće evidencije vremena, odstupanja od tjednog fonda, ograničenja prekovremenog rada i nedovoljnu popunjenost. Ne blokiraju evidenciju vremena.</p>
 
-<hr />
+<h2 id="odsutnosti-i-osobni-pregled">Odsutnosti i osobni pregled</h2>
+
+<p>Neobavezna integracija s dodatkom WorkContract preuzima odobrene godišnje odmore i bolovanja. Widget prikazuje svakom zaposleniku njegove smjene za sljedećih 30 dana. Vidljivi raspored može se kopirati kao tekst.</p>
+
+<h2 id="zahtjevi">Zahtjevi</h2>
+
+<p>Verzija 2.0.2 zahtijeva Kimai 2.74.0 ili noviji i PHP 8.2 do 8.5. Sučelje dodatka dostupno je na njemačkom i engleskom; ovlasti određuju pristup planiranju i pregledu.</p>
+
+<p>Za podršku pišite na <a href="mailto:support@pcsg.de">support@pcsg.de</a>.</p>
 
 
 

@@ -12,11 +12,11 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://www.kimai.org/images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://www.kimai.org/images/icon_32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="https://www.kimai.org/images/icon_16x16.png">
-<title>Team Scheduler – Kimai</title>
+<title>Arbetsschema och skiftplanering – Kimai</title>
 <link type="application/atom+xml" rel="alternate" href="/sv/feed.xml" title="Kimai Time-Tracking" />
 <meta property="og:locale" content="sv">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Team Scheduler">
+<meta property="og:title" content="Arbetsschema och skiftplanering">
 <meta property="og:image" content="https://www.kimai.org/images/social-preview.webp">
 <link rel="alternate" hreflang="ca" href="https://www.kimai.org/ca/store/pcsg-team-scheduler-bundle.html">
 <link rel="alternate" hreflang="cs" href="https://www.kimai.org/cs/store/pcsg-team-scheduler-bundle.html">
@@ -49,7 +49,7 @@
     {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": "Team Scheduler – Kimai",
+        "name": "Arbetsschema och skiftplanering – Kimai",
         "inLanguage": "sv"
     }
 </script>
@@ -58,8 +58,8 @@
         "@context": "https://schema.org/",
         "@type": "Product",
         "sku": "pcsg-team-scheduler-bundle",
-        "name":"Team Scheduler",
-        "description": "Team scheduling, shift planning, staffing control and absence management directly inside Kimai.",
+        "name":"Arbetsschema och skiftplanering",
+        "description": "Planera pass och team i Kimai med återkommande scheman, flexibel arbetstid, frånvaro, bemanningsöversikt och planeringsvarningar.",
         "url": "https://www.kimai.org/sv/store/pcsg-team-scheduler-bundle.html",
         "image": [
             "https://www.kimai.org/images/apple-touch-icon.png"
@@ -342,8 +342,8 @@
         
         </div>
 
-        <h1>Team Scheduler</h1>
-        <p class="fs-lg text-light opacity-70">Team scheduling, shift planning, staffing control and absence management directly inside Kimai.</p>
+        <h1>Arbetsschema och skiftplanering</h1>
+        <p class="fs-lg text-light opacity-70">Planera pass och team i Kimai med återkommande scheman, flexibel arbetstid, frånvaro, bemanningsöversikt och planeringsvarningar.</p>
 
         
         <div class="d-flex align-items-center">
@@ -416,86 +416,34 @@
             <div class="tab-content">
                 <div class="tab-pane fade show active" id="store-info" role="tabpanel">
 
-                    <h1 id="team-scheduler-bundle">Team Scheduler Bundle</h1>
-<p>The Team Scheduler Bundle extends Kimai with a central duty roster that makes team availability, absences, and capacity limits transparent while helping you detect conflicts early.</p>
+                    
+<p><strong>Team Scheduler ger Kimai ett arbetsschema för planering av medarbetare och team.</strong> Skapa pass i kalendern utifrån arbetstidsscheman och håll koll på frånvaro och bemanning.</p>
 
-<h2 id="feature-overview">Feature overview</h2>
-<ul>
-  <li><strong>Calendar-based duty roster</strong>
-    <ul>
-      <li>Weekly view showing employee, team and activity info per shift plus absence badges and visual patterns for vacation/sickness.</li>
-    </ul>
-  </li>
-  <li><strong>Automatic schedule generation</strong>
-    <ul>
-      <li>Creates shifts for all active users from their standard working times, skips overlapping entries and reports missing master data.</li>
-    </ul>
-  </li>
-  <li><strong>Manual schedule entries</strong>
-    <ul>
-      <li>Form for employee, team, activity, date/time, description and absence (half-day fields included) with save/delete actions.</li>
-    </ul>
-  </li>
-  <li><strong>Validations &amp; absence rules</strong>
-    <ul>
-      <li>Prevents double bookings, enforces proper time ranges and requires consistent half-day absences within the shift.</li>
-    </ul>
-  </li>
-  <li><strong>Notifications &amp; monitoring</strong>
-    <ul>
-      <li>Planner bar with checks for missing timesheets, outside standard hours, weekly hours over/under target, overtime limits, missing standard schedules and unmet daily/weekly staffing levels.</li>
-    </ul>
-  </li>
-  <li><strong>Translations</strong>
-    <ul>
-      <li>German and English (based on your Kimai UI language)</li>
-    </ul>
-  </li>
-</ul>
+<h2 id="planering-i-kalendern">Planering i kalendern</h2>
 
-<h2 id="troubleshooting">Troubleshooting</h2>
-<ul>
-  <li><strong>Plugin does not show up</strong>
-    <ul>
-      <li>Check the folder name: must be <code class="language-plaintext highlighter-rouge">TeamSchedulerBundle</code></li>
-      <li>Is it located directly under <code class="language-plaintext highlighter-rouge">var/plugins/</code>?</li>
-      <li>Is there a <code class="language-plaintext highlighter-rouge">var/plugins/TeamSchedulerBundle/.disabled</code> file?</li>
-      <li>Did you clear the <code class="language-plaintext highlighter-rouge">prod</code> cache and reload Kimai?</li>
-    </ul>
-  </li>
-  <li><strong>Composer errors on manual install</strong>
-    <ul>
-      <li>Run <code class="language-plaintext highlighter-rouge">composer install</code> again inside the plugin directory</li>
-    </ul>
-  </li>
-</ul>
+<p>Dag-, vecko- och månadsvyerna visar medarbetare, team, aktiviteter och tider. Filtrera kalendern och flytta eller justera enskilda pass genom att dra dem, om du har rätt behörighet. Semester och sjukfrånvaro visas som hela eller halva dagar.</p>
 
-<h2 id="requirements">Requirements</h2>
+<h2 id="återkommande-scheman">Återkommande scheman</h2>
 
-<ul>
-  <li>Kimai 2.20 or higher</li>
-</ul>
+<p>Använd standardarbetsveckor och dagliga, veckovisa eller månatliga upprepningar för att skapa pass för aktiva medarbetare med en konfigurerad profil.</p>
 
-<h2 id="configuration">Configuration</h2>
+<h2 id="teampass">Teampass</h2>
 
-<ol>
-  <li>Configure roles and permissions in Kimai so the intended users can access the scheduler.</li>
-  <li>Go to <strong>System → Settings → Scheduler Configuration</strong> and configure:
-    <ul>
-      <li>Minimum staffing</li>
-      <li>Weekdays</li>
-      <li>Excluded activities</li>
-      <li>Planning period</li>
-    </ul>
-  </li>
-  <li>Ask staff to maintain their scheduler profiles. These are required for automatic schedule generation and validations.</li>
-</ol>
+<p>Förbered pass utan tilldelad person, ange minsta och högsta bemanning och tilldela flera medarbetare. Utkast syns för behöriga planerare; publicerade pass syns för dem som får visa schemat. Tidsöverlapp kontrolleras vid tilldelning.</p>
 
-<h2 id="support">Support</h2>
+<h2 id="flexibel-arbetstid-och-varningar">Flexibel arbetstid och varningar</h2>
 
-<p>If you require support for the usage or setup of this plugin or find any bugs please contact <a href="mailto:support@pcsg.de">support@pcsg.de</a>!</p>
+<p>Ange flexibla start- och sluttider samt kärntid. Varningar visar saknade tidsregistreringar, avvikelser från veckomålet, övertidsgränser och bemanningsproblem. De blockerar inte tidsregistrering.</p>
 
-<hr />
+<h2 id="frånvaro-och-personlig-översikt">Frånvaro och personlig översikt</h2>
+
+<p>Den valfria kopplingen till WorkContract hämtar godkänd semester och sjukfrånvaro. En widget visar varje medarbetares egna pass för de kommande 30 dagarna. Det synliga schemat kan också kopieras som text.</p>
+
+<h2 id="krav">Krav</h2>
+
+<p>Version 2.0.2 kräver Kimai 2.74.0 eller senare och PHP 8.2 till 8.5. Tilläggets gränssnitt finns på tyska och engelska; behörigheter styr planering och visning.</p>
+
+<p>För support, kontakta <a href="mailto:support@pcsg.de">support@pcsg.de</a>.</p>
 
 
 
