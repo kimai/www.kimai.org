@@ -22,7 +22,8 @@ Electronic invoicing is limited to commonly used EU formats.
 - The document type is always `Commercial invoice (380)` and can't be changed. Credit notes and corrections are not supported
 - Every invoice has exactly one tax rate, which is used for all line items
 - Discounts, surcharges and prepayments are not supported: the amount due is always the invoice total
-- The e-invoice is only created if the invoice template has an `E-Invoice` profile and an `Invoice issuer`
+- The e-invoice is only created if the invoice template has an `E-Invoice` profile
+- Kimai [checks the required fields](#required-fields) and doesn't create the invoice if something is missing
 
 The following chapters explain which Kimai fields are written to the e-invoice.
 The codes like `BT-27` are the official field numbers (business terms) of the European standard `EN 16931`. 
@@ -86,33 +87,63 @@ These fields are used from both customers, the `Invoice issuer` (seller) and the
 
 Empty fields are not written to the e-invoice.
 
-The `VAT-ID` of the `Invoice issuer` is required for valid e-invoices. If the `Tax status` of the recipient is `Reverse charge`, the `VAT-ID` of the recipient is required as well.
+See [Required fields](#required-fields) to learn which of them you have to fill.
 
-{% alert info %}
-`XRechnung` has more required fields than the other profiles: `Contact`, `Phone`, `Billing email` (or `E-mail`), `ZIP / Postcode` and `City` of the `Invoice issuer`, and `ZIP / Postcode` and `City` of the recipient.
+### Bank account
+
+The bank account is configured at the customer. Which customer needs it depends on the [payment type](#payment-type):
+
+| Kimai field              | Invoice issuer                                                                                                                | Recipient                                                               |
+|--------------------------|-------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
+| `IBAN`                   | Your bank account for `SEPA Credit Transfer` (BT-84)                                                                          | The bank account that is debited with `SEPA Direct Debit` (BT-91)       |
+| `Account holder`         | The name of your bank account for `SEPA Credit Transfer` (BT-85). If empty, the `Company name` or the customer `Name` is used | Not used                                                                |
+| `SEPA mandate reference` | Not used                                                                                                                      | The mandate that your customer gave you for `SEPA Direct Debit` (BT-89) |
+{:.table}
+
+{% alert warning %}
+Before version 2.14.0 the IBAN was part of the invoice template. 
+After the update you have to enter it at the customer, Kimai rejects new e-invoices until then.
 {% endalert %}
 
-Kimai doesn't check if these fields are filled. Before you send your first invoice, test the XML file with an e-invoice validator.
+### Required fields
+
+Kimai checks the following fields before an e-invoice is created. 
+If something is missing, the invoice is not created and Kimai shows you a message with all missing fields.
+The preview is always possible. Invoice templates without `E-Invoice` profile are not checked.
+
+| Required for           | Invoice issuer                                                                                            | Recipient                                                                |
+|------------------------|-----------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------|
+| All profiles           | `VAT-ID`, `Country`                                                                                       | `Country`                                                                |
+| `XRechnung`            | `Contact`, `Phone`, `ZIP / Postcode`, `City`, `Billing email` (or `E-mail`)                               | `ZIP / Postcode`, `City`, `Billing email` (or `E-mail`)                  |
+| `Peppol`               | `Billing email` (or `E-mail`), if the `VAT-ID` can't be used as electronic address, see [Peppol](#peppol) | `Billing email` (or `E-mail`), if the `VAT-ID` is empty or can't be used |
+| `SEPA Credit Transfer` | `IBAN`                                                                                                    | -                                                                        |
+| `SEPA Direct Debit`    | -                                                                                                         | `IBAN`, `SEPA mandate reference`                                         |
+| `Reverse charge`       | -                                                                                                         | `VAT-ID`                                                                 |
+| `Exempt`               | -                                                                                                         | `Tax exemption reason`                                                   |
+{:.table}
+
+The invoice template needs an `Invoice issuer`, a `Payment type`, a `Creditor ID` for `SEPA Direct Debit` and a `Tax rate` above zero if the recipient is `Taxable`.
+
+This check covers the most common problems, but it doesn't replace a full validation. Before you send your first invoice, test the XML file with an e-invoice validator.
 
 ## Invoice template
 
 The following fields of the invoice template are used for the e-invoice:
 
-| Kimai field                 | E-invoice field                              | Description                                                                                        |
-|-----------------------------|----------------------------------------------|----------------------------------------------------------------------------------------------------|
-| `E-Invoice`                 | Specification identifier (BT-24)             | The profile, see [Profiles](#profiles). No e-invoice is created if this is empty                   |
-| `Invoice issuer`            | Seller                                       | See [Invoice Issuer](#invoice-issuer)                                                              |
-| `Payment type`              | Payment means type code (BT-81)              | See [Payment type](#payment-type)                                                                  |
-| `Account or card holder`    | Depends on the [payment type](#payment-type) | Account name or creditor ID                                                                        |
-| `IBAN or card number`       | Depends on the [payment type](#payment-type) | IBAN                                                                                               |
-| `Terms of payment`          | Payment terms (BT-20)                        | Free text                                                                                          |
-| `Payment term in days`      | Payment due date (BT-9)                      | The invoice date plus the number of days                                                           |
-| `Tax rate`                  | VAT rate (BT-119, BT-152)                    | Only used if the `Tax status` of the recipient is `Taxable`, see [Taxes](#taxes)                   |
-| `Invoicenumber-Generator`   | Invoice number (BT-1)                        | Creates the invoice number                                                                         |
-| `Grouping of invoice lines` | Invoice lines                                | Defines how many line items the e-invoice has and what they contain, see [Line items](#line-items) |
+| Kimai field                 | E-invoice field                  | Description                                                                                        |
+|-----------------------------|----------------------------------|----------------------------------------------------------------------------------------------------|
+| `E-Invoice`                 | Specification identifier (BT-24) | The profile, see [Profiles](#profiles). No e-invoice is created if this is empty                   |
+| `Invoice issuer`            | Seller                           | See [Invoice Issuer](#invoice-issuer)                                                              |
+| `Payment type`              | Payment means type code (BT-81)  | See [Payment type](#payment-type)                                                                  |
+| `Creditor ID`               | Creditor ID (BT-90)              | Only used for `SEPA Direct Debit`                                                                  |
+| `Terms of payment`          | Payment terms (BT-20)            | Free text                                                                                          |
+| `Payment term in days`      | Payment due date (BT-9)          | The invoice date plus the number of days                                                           |
+| `Tax rate`                  | VAT rate (BT-119, BT-152)        | Only used if the `Tax status` of the recipient is `Taxable`, see [Taxes](#taxes)                   |
+| `Invoicenumber-Generator`   | Invoice number (BT-1)            | Creates the invoice number                                                                         |
+| `Grouping of invoice lines` | Invoice lines                    | Defines how many line items the e-invoice has and what they contain, see [Line items](#line-items) |
 {:.table}
 
-If you select an `E-Invoice` profile, the fields `Payment type`, `Account or card holder` and `IBAN or card number` are required.
+If you select an `E-Invoice` profile, the field `Payment type` is required. The `Creditor ID` is required for `SEPA Direct Debit`.
 
 {% include image.html src="/images/blog/e-invoicing-eu-setting.webp" title="E-Invoice Settings" %}
 
@@ -193,20 +224,17 @@ Kimai supports the following payment types (numbers are the official IDs):
 - `SEPA Credit Transfer` (58) - your customer transfers the money to your bank account
 - `SEPA Direct Debit` (59) - you collect the money from the bank account of your customer
 
-The payment type changes the meaning of the two account fields:
+The payment type defines where the bank details are taken from:
 
-| Kimai field              | `SEPA Credit Transfer`                | `SEPA Direct Debit`                                          |
-|--------------------------|---------------------------------------|--------------------------------------------------------------|
-| `Account or card holder` | The name of your bank account (BT-85) | Your creditor ID (BT-90)                                     |
-| `IBAN or card number`    | The IBAN of your bank account (BT-84) | The IBAN of your **customer**, which will be debited (BT-91) |
+| E-invoice field           | `SEPA Credit Transfer`                   | `SEPA Direct Debit`                       |
+|---------------------------|------------------------------------------|-------------------------------------------|
+| IBAN (BT-84 or BT-91)     | `IBAN` of the `Invoice issuer`           | `IBAN` of the recipient                   |
+| Account name (BT-85)      | `Account holder` of the `Invoice issuer` | -                                         |
+| Mandate reference (BT-89) | -                                        | `SEPA mandate reference` of the recipient |
+| Creditor ID (BT-90)       | -                                        | `Creditor ID` of the invoice template     |
 {:.table}
 
-{% alert warning %}
-Limitations of `SEPA Direct Debit`:
-- The IBAN of your customer is stored in the invoice template, so you need one invoice template per customer
-- The mandate reference (BT-89) is not supported
-- `UBL` profiles don't include the IBAN of your customer
-{% endalert %}
+See [Bank account](#bank-account) for more information about the customer fields.
 
 ### Peppol
 
@@ -284,7 +312,7 @@ The `Tax status` of the recipient defines the tax data of the invoice:
 If the recipient has no `Tax status`, `Taxable` is used.
 
 If you don't charge VAT, set the `Tax status` to `Exempt` or `Reverse charge`. 
-Don't use `Taxable` with a tax rate of `0`, because the category `S` needs a tax rate above zero and the e-invoice would be invalid.
+You can't create an e-invoice with `Taxable` and a tax rate of `0`, because the category `S` needs a tax rate above zero.
 
 ### Fields that are not used
 
