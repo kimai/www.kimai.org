@@ -204,6 +204,10 @@ The match by email address is intended.
 Many identity providers use the email address as identifier, while existing local accounts often have a different username.
 Without this match, these users would get a new and empty account on their first SAML login.
 
+The SAML identifier must match the username or email address exactly, only differences in upper- and lowercase of ASCII characters are accepted.
+Lookalike identifiers are rejected and the login fails, even if the database treats them as equal (e.g. `admín@example.com` or `ａdmin@example.com` for the account `admin@example.com`).
+Your identity provider still has to make sure that the identifiers are unique and can't be chosen by end users.
+
 The email address of an account is managed inside Kimai: users with the permission `edit_own_profile` 
 (granted to every user by default, see [Roles and permissions]({% link _documentation/permissions.md %})) can change their own email address.
 Since Kimai 2.75, users are informed by email when the email address of their account changes,
