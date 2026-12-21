@@ -143,7 +143,7 @@ Users can change the email address of their own Kimai account (permission `edit_
 Reports that a user stores the email address of another person in their own account, 
 so that this account is linked on the first SAML login of that person, are not accepted as vulnerabilities:
 
-- Users are informed by email when the email address of their account changes (since 2.75), so an email address can't be added to another account without anyone noticing
+- Users are informed by email when the email address of their account changes, so an email address can't be added to another account without anyone noticing
 - Making sure that every email address in Kimai belongs to the correct person, before users log in with SAML, is part of the migration process and the responsibility of the administrator
 - Administrators can remove the permission `edit_own_profile`, if users shouldn't change their own email address
 
@@ -174,17 +174,9 @@ All in all: I do not consider this to be a security risk.
 
 ### Unverified Password Change
 
-I am not going to repeat everything that Google has to say about [Attacks working only when sharing local account with the attacker](https://bughunters.google.com/learn/invalid-reports/invalid-attack-scenarios/6576292268605440/attacks-working-only-when-sharing-local-account-with-the-attacker), 
-so please follow the link. 
-
-In my words: 
-- The account needs to be fully authenticated to work, so "Remember me" session will force a re-login before opening the "change password" page.
-- There is no win asking for the current password, as it can always be recovered by admins or by using the "forgot password" function. Worst case: the only system admin losses access and email is not configured: then it is always possible to using the console application to reset the password. 
-- If an attacker gains access to an active user session, there are much bigger risks, like tampering with recorded data.
-
-All in all: I do not consider this to be a security risk, but a UX improvement. Finally, this screenshot:
-
-{% include docs-image.html width="480px" src="/images/documentation/bughunter/google-password-change.webp" title="Google allows to change a password without the current password" %}
+- Super-Admins can change the password for a user without knowing their current password, that is intended behavior.
+- An account always needs to be fully authenticated to work, so "Remember me" sessions will force a re-login before opening the "change password" page.
+- A user always always needs the current password for a change.
 
 ### "Back" button that keeps working after logout
 
