@@ -6,6 +6,7 @@ related:
 - absence
 plugin: controlling
 cloud: pro
+max_users: 100
 ---
 
 The `Annual overview` gives team leads and supervisors a quick overview of the working time accounts of their employees.
@@ -27,9 +28,9 @@ The list contains all users you are allowed to see (see [team permissions]({% li
 Users who already left the company are marked with a lock icon behind their name.
 
 All matching users are shown in one table, without pagination.
-To keep the page fast, the report can show at most 200 users at once.
-If your filter returns more users, only the first 200 users (sorted by name) are shown and a warning is displayed above the table.
-In this case the statistics and the export only contain these 200 users, so select a team or narrow down the search to see complete numbers.
+To keep the page fast, the report can show at most {{ page.max_users }} users at once.
+If your filter returns more users, only the first {{ page.max_users }} users (sorted by name) are shown and a warning is displayed above the table.
+In this case the statistics and the export only contain these {{ page.max_users }} users, so select a team or narrow down the search to see complete numbers.
 In large organizations, smaller teams (e.g. per department) are recommended for this report.
 
 ## Statistics
@@ -37,7 +38,6 @@ In large organizations, smaller teams (e.g. per department) are recommended for 
 The boxes above the table show the totals of all users in the table:
 
 - **Users**: the number of users in the table
-- **Utilization**: the worked hours in percent of the expected hours
 - **Account working times**: the sum of all working time balances
 - **Remaining holidays**: the sum of all remaining vacation days
 - **Sickness**: the sum of all sick days
