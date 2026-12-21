@@ -8,8 +8,9 @@ plugin: controlling
 cloud: pro
 ---
 
-The `Team annual overview` gives team leads and supervisors a quick overview of the working time accounts of their employees.
-It can be found in the `Employment contract` menu and requires the `approve_times_contract` permission (see `Permissions` below).
+The `Annual overview` gives team leads and supervisors a quick overview of the working time accounts of their employees.
+
+{% include youtube-video.html id="annual_overview" %}
 
 ## Filter
 

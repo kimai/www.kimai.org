@@ -4,3 +4,4 @@ type: featured
 ---
 
 {% include store/controlling.md %}
+  

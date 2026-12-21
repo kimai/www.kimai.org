@@ -2,8 +2,10 @@
 ## Introduction
 
 Please read the documentation pages! We have created many videos about the usage of this plugin:
+
 - [Working times]({% link _documentation/contract.md %})
 - [Absence]({% link _documentation/absence.md %})
+- [Annual overview]({% link _documentation/contract-team.md %})
 - [Public holiday]({% link _documentation/public-holiday.md %})
 
 ### Working contract 
@@ -29,6 +31,23 @@ This plugin adds the [Absence]({% link _documentation/absence.md %}) management 
 - Export absences per user to Excel
 
 {% include youtube-video.html id="absence_approval_workflow" %}
+
+### Annual overview
+
+- Gives team leads and supervisors a quick overview of all working time accounts of teams
+- Full overview for one year, with these numbers:
+  - Expected hours
+  - Worked hours
+  - Balance
+  - Approved vs total months + link to approve open months
+  - Amount of sickness days
+  - Amount of other absence days
+  - Number of pending days (waiting for approval) + link to approve them
+  - Holidays total
+  - Holidays taken
+  - Holidays remaining
+
+{% include youtube-video.html id="annual_overview" %}
 
 ### Absence calendar
 
