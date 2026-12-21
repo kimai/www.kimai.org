@@ -1,3 +1,14 @@
+**Version 3.0.0**
+
+Compatibility: requires minimum Kimai 2.77.0
+
+- Added annual overview for the entire team with absence and working time stats, pending requests and monthly approvals
+- Use styled HTML emails for absence notifications
+- Show all previously open months in approval dialog
+- If `Only count entries of the selected project as working time` is active, exclude these times from user reports 
+- Fix: shown durations of already approved time could be reduced by 50% by half-day absences 
+- Fix: durations of already approved time could be reduced again by half-day public-holidays
+
 **Version 2.0.1**
 
 Compatibility: requires minimum Kimai 2.72.0

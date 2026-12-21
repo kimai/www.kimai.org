@@ -1,3 +1,9 @@
+**Version 2.14.1**
+
+Compatibility: requires minimum Kimai 2.63.0
+
+- Fix: saving large invoices resulted in an error storing the JSON model
+
 **Version 2.14.0**
 
 Compatibility: requires minimum Kimai 2.63.0
