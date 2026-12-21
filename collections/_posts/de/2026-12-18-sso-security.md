@@ -70,6 +70,6 @@ Lesen Sie die offizielle [SAML-Dokumentation]({% link _documentation/cloud/cloud
 
 Die Einrichtung von SSO in Ihrer Kimai Cloud dauert nur wenige Minuten, wenn Ihr Team bereits Google Workspace, Microsoft 365 oder einen anderen Identity Provider nutzt.
 
-Sie können jetzt [My Kimai Cloud](https://www.kimai.cloud/de/my-cloud/) öffnen und Single Sign-On aktivieren!
+Sie können jetzt [My Kimai Cloud]({{ site.cloud.my_cloud }}) öffnen und Single Sign-On aktivieren!
 
 Wenn Sie Kimai für Arbeitszeiterfassung, Projektbudgets, Ausgaben, Rechnungen und Berichte noch nicht nutzen, starten Sie Ihre kostenlose 30-tägige Testphase und schalten Sie gleich Single Sign-On ein! SSO ist vom ersten Tag an dabei, auch während der Testphase.
