@@ -280,13 +280,13 @@
 
 <p>With Single Sign-On (SSO), users log in once with their company account and can then access multiple apps without entering their credentials again.</p>
 
-<p>SSO is a mature technology. Security Assertion Markup Language (SAML) is the standard behind most enterprise SSO solutions, and it became an OASIS standard in November 2002. The current version, SAML 2.0, was approved by <a href="https://www.oasis-open.org/?p=3715">OASIS</a> in March 2005 as a secure way to exchange authentication data.</p>
+<p>SSO is a mature technology. Security Assertion Markup Language (SAML) is the standard behind most enterprise SSO solutions, and it became an OASIS standard in November 2002. The current version, SAML 2.0, was approved by <a href="https://www.oasis-open.org/?p=3715">OASIS</a> in March 2005 as a secure way to exchange authentication data.</p>
 
 <p>Every SSO setup involves two parties:</p>
 
 <ul>
-  <li><strong>Identity Provider (IdP):</strong> the system that knows your users and verifies their credentials. Examples include Google Workspace, Microsoft Entra ID, Okta, Keycloak, Auth0 and Authentik.</li>
-  <li><strong>Service Provider:</strong> the application the user wants to open, in this case Kimai. With SAML login, Kimai never sees the password. Instead, it trusts the response from your identity provider.</li>
+  <li><strong>Identity Provider (IdP):</strong> the system that knows your users and verifies their credentials. Examples include Google Workspace, Microsoft Entra ID, Okta, Keycloak, Auth0 and Authentik.</li>
+  <li><strong>Service Provider:</strong> the application the user wants to open, in this case Kimai. With SAML login, Kimai never sees the password. Instead, it trusts the response from your identity provider.</li>
 </ul>
 
 <p>A SAML login happens in five steps:</p>
@@ -304,10 +304,10 @@
 <p>SSO is often seen as something only large enterprises need. But the benefits start as soon as a team shares more than a few tools. Even small teams save time and reduce the risk of compromised passwords. Here are a few of the benefits:</p>
 
 <ul>
-  <li><strong>Offboarding:</strong> Deactivate an account in your identity provider, and that person loses access to every connected app</li>
-  <li><strong>Fewer weak passwords:</strong> With a single login, your team has fewer passwords to remember and is less likely to reuse the same one across services</li>
-  <li><strong>Centralized MFA and policies:</strong> Multi-factor authentication, password rules and re-authentication are enforced in one place instead of app by app</li>
-  <li><strong>Convenience and accountability:</strong> Fewer password reset requests and faster logins</li>
+  <li><strong>Offboarding:</strong> Deactivate an account in your identity provider, and that person loses access to every connected app</li>
+  <li><strong>Fewer weak passwords:</strong> With a single login, your team has fewer passwords to remember and is less likely to reuse the same one across services</li>
+  <li><strong>Centralized MFA and policies:</strong> Multi-factor authentication, password rules and re-authentication are enforced in one place instead of app by app</li>
+  <li><strong>Convenience and accountability:</strong> Fewer password reset requests and faster logins</li>
 </ul>
 
 <p>Offboarding is where the difference is most obvious. Picture this: you use 30 tools, and your admin has to remove a departing employee from each one by hand. Even at four minutes per tool, that’s more than two hours of work, and missing a single tool leaves a security gap. With SSO, the admin deactivates the user in one central place, and that’s it.</p>
@@ -316,7 +316,7 @@
 
 <p>It mostly comes down to price. “SSO tax” is the informal name for it: the customer has to pay significantly more to use Single Sign-On, usually because it’s only included in an enterprise plan.</p>
 
-<p>The term was popularized by <a href="https://sso.tax/">sso.tax</a>, a list also known as the “SSO Wall of Shame.” The markups charged by the companies on that list range from around a dozen percent to as much as 9,900%. And of the 150 vendors currently listed, almost a third don’t even publish their SSO pricing on their website, asking to contact them instead.</p>
+<p>The term was popularized by <a href="https://sso.tax/">sso.tax</a>, a list also known as the “SSO Wall of Shame.” The markups charged by the companies on that list range from around a dozen percent to as much as 9,900%. And of the 150 vendors currently listed, almost a third don’t even publish their SSO pricing on their website, asking to contact them instead.</p>
 
 <p>The biggest problem with the SSO tax is who ends up paying it. Large companies can absorb the extra cost. Small teams, who usually have the least IT support, either pay a hefty premium or skip SSO altogether. That often leads to security problems like reused passwords, inconsistent MFA settings and incomplete offboarding.</p>
 
@@ -328,19 +328,19 @@
 
 <h3 id="how-to-set-up-sso-in-kimai-cloud">How to set up SSO in Kimai Cloud</h3>
 
-<p>Check out Kimai’s official <a href="/documentation/cloud-saml.html">SAML documentation</a> for setup instructions for your provider. There are currently step-by-step guides for Google Workspace, Microsoft Entra ID, Keycloak, Auth0 and Authentik. Whichever provider you use, the setup always follows the same five steps:</p>
+<p>Check out Kimai’s official <a href="/documentation/cloud-saml.html">SAML documentation</a> for setup instructions for your provider. There are currently step-by-step guides for Google Workspace, Microsoft Entra ID, Keycloak, Auth0 and Authentik. Whichever provider you use, the setup always follows the same five steps:</p>
 
 <ol>
-  <li><strong>Open the SSO settings:</strong> Log in to your Kimai Cloud portal and select SSO Authentication from the menu.</li>
-  <li><strong>Create a SAML app in your identity provider:</strong> Copy the ACS URL (Reply URL) and Entity ID from Kimai into your identity provider. Then copy the identity provider’s Single Sign-On URL, Entity ID and X.509 certificate back into Kimai. Field names vary slightly between providers.</li>
-  <li><strong>Map user attributes:</strong> Email is required and is used to identify the user. FirstName, LastName, AccountNumber and Title are optional and fill in the alias, staff number and title fields. Attribute names are case-sensitive.</li>
-  <li><strong>Map roles:</strong> Assign Kimai roles (Teamlead, Administrator, System-Admin) to user accounts in your identity provider using groups. Do this before your admins log in with SSO. Without role mapping, SSO users get the default “User” role every time they log in.</li>
-  <li><strong>Enable and test SSO login:</strong> Switch on SSO login and sign in with a test account. Existing Kimai users are moved over to SSO the next time they log in, as long as their email address or username matches. From then on, they can only log in via SSO.</li>
+  <li><strong>Open the SSO settings:</strong> Log in to your Kimai Cloud portal and select SSO Authentication from the menu.</li>
+  <li><strong>Create a SAML app in your identity provider:</strong> Copy the ACS URL (Reply URL) and Entity ID from Kimai into your identity provider. Then copy the identity provider’s Single Sign-On URL, Entity ID and X.509 certificate back into Kimai. Field names vary slightly between providers.</li>
+  <li><strong>Map user attributes:</strong> Email is required and is used to identify the user. FirstName, LastName, AccountNumber and Title are optional and fill in the alias, staff number and title fields. Attribute names are case-sensitive.</li>
+  <li><strong>Map roles:</strong> Assign Kimai roles (Teamlead, Administrator, System-Admin) to user accounts in your identity provider using groups. Do this before your admins log in with SSO. Without role mapping, SSO users get the default “User” role every time they log in.</li>
+  <li><strong>Enable and test SSO login:</strong> Switch on SSO login and sign in with a test account. Existing Kimai users are moved over to SSO the next time they log in, as long as their email address or username matches. From then on, they can only log in via SSO.</li>
 </ol>
 
 <p>If your team already uses Google Workspace, Microsoft 365 or another identity provider, setting up SSO in Kimai Cloud only takes a few minutes.</p>
 
-<p>Head over to <a href="https://www.kimai.cloud/my-cloud/">My Kimai Cloud</a> and turn on Single Sign-On today!</p>
+<p>Head over to <a href="https://www.kimai.cloud/go/my-site">My Kimai Cloud</a> and turn on Single Sign-On today!</p>
 
 <p>New to Kimai? Use it to track working hours and manage project budgets, expenses, invoices and reports. Start your free 30-day trial and switch on Single Sign-On straight away. SSO is included from day one, even during the trial.</p>
 
