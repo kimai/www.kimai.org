@@ -158,7 +158,7 @@ these before you create your users, otherwise everyone has to fix their timezone
 
 ### My company
 
-`Company name`, `Logo URL` and `Financial year` - the financial year is used in reports and the dashboard.
+`Company name` and `Logo URL`.
 
 ### Authentication
 
