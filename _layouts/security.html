@@ -49,12 +49,22 @@ layout: page
 
 <ul>
     <li>
-        Reported by: {{ page.author }}
+        Reported by:
+        {% assign authors = page.author | split: ',' %}
+        {% for author in authors %}
+            {{ author }}{% unless forloop.last %}, {% endunless %}
+        {% endfor %}
         {% if page.credits != nil %}
             {{ page.credits }}
         {% endif %}
     </li>
-    <li>Patched by: {{ page.developer }}</li>
+    <li>
+        Patched by:
+        {% assign developers = page.developer | split: ',' %}
+        {% for dev in developers %}
+            {{ dev }}{% unless forloop.last %}, {% endunless %}
+        {% endfor %}
+    </li>
 </ul>
 
 {% if page.ghsa_id != nil and page.cve_id != "pending" %}
