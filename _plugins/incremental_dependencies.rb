@@ -37,6 +37,21 @@ if ENV["JEKYLL_ENV"] == "development"
       File.exist?(path) && !metadata["mtime"].eql?(File.mtime(path))
     end
 
+    forced = []
+
+    # Regenerator#force only sets the cache flag. Jekyll then skips its own mtime check and
+    # never updates the metadata, so a file that was changed (or is new) AND forced would be
+    # reported as changed on every following build. Regenerator#add forces the rebuild as well,
+    # but also stores the current mtime.
+    force_rebuild = lambda do |path|
+      if source_file_changed.call(path)
+        regenerator.add(path)
+      else
+        regenerator.force(path)
+      end
+      forced << path
+    end
+
     tracked_file_changed = lambda do |path|
       next false unless File.exist?(path)
 
@@ -86,7 +101,6 @@ if ENV["JEKYLL_ENV"] == "development"
       end
     }
 
-    forced            = []
     any_post_modified = false
 
     posts.each do |post|
@@ -96,32 +110,27 @@ if ENV["JEKYLL_ENV"] == "development"
       siblings = by_basename[File.basename(post.relative_path)] || []
       siblings.each do |sibling|
         next if sibling.equal?(post)
-        regenerator.force(sibling.path)
-        forced << sibling.path
+        force_rebuild.call(sibling.path)
       end
     end
 
     if any_post_modified
       blog_pages.each do |page|
-        regenerator.force(page.path)
-        forced << page.path
+        force_rebuild.call(page.path)
       end
     end
 
     if bughunter_page && security.any? { |doc| source_file_changed.call(doc.path) }
-      regenerator.force(bughunter_page.path)
-      forced << bughunter_page.path
+      force_rebuild.call(bughunter_page.path)
     end
 
     if cloud_changelog_path
       if source_file_changed.call(cloud_changelog_path)
         changelogs.each do |changelog|
-          regenerator.force(changelog.path)
-          forced << changelog.path
+          force_rebuild.call(changelog.path)
         end
       elsif changelogs.any? { |changelog| source_file_changed.call(changelog.path) }
-        regenerator.force(cloud_changelog_path)
-        forced << cloud_changelog_path
+        force_rebuild.call(cloud_changelog_path)
       end
     end
 
@@ -129,8 +138,7 @@ if ENV["JEKYLL_ENV"] == "development"
       next unless tracked_file_changed.call(site.in_source_dir(source_path))
 
       dependent_pages.each do |page|
-        regenerator.force(page.path)
-        forced << page.path
+        force_rebuild.call(page.path)
       end
     end
 
