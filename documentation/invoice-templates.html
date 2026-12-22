@@ -1905,25 +1905,90 @@ The workaround is to change the document with another word processor: Apple page
 <span class="nt">&lt;/head&gt;</span>
 <span class="nt">&lt;body&gt;</span>
 <span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">"wrapper"</span><span class="nt">&gt;</span>
-    <span class="nt">&lt;h3&gt;</span>The following list of variables is available for this invoice:<span class="nt">&lt;/h3&gt;</span>
-    <span class="nt">&lt;p&gt;</span>Please note, that the available variables will change depending on your search. E.g. the <span class="cp">{{</span> <span class="s1">'{{ project }}'</span> <span class="cp">}}</span> variables are only available if you selected a project in your search filter.<span class="nt">&lt;/p&gt;</span>
-    <span class="nt">&lt;table</span> <span class="na">class=</span><span class="s">"items"</span><span class="nt">&gt;</span>
-        <span class="nt">&lt;tr&gt;</span>
-            <span class="nt">&lt;th&gt;</span>Variable<span class="nt">&lt;/th&gt;</span>
-            <span class="nt">&lt;th&gt;</span>Value<span class="nt">&lt;/th&gt;</span>
-        <span class="nt">&lt;/tr&gt;</span>
-        <span class="cp">{%</span> <span class="k">for</span> <span class="nv">name</span><span class="p">,</span> <span class="nv">value</span> <span class="ow">in</span> <span class="nv">invoice</span> <span class="cp">%}</span>
-            <span class="nt">&lt;tr</span> <span class="na">class=</span><span class="s">"</span><span class="cp">{{</span> <span class="nv">cycle</span><span class="p">([</span><span class="s1">'odd'</span><span class="p">,</span> <span class="s1">'even'</span><span class="p">],</span> <span class="nv">loop.index0</span><span class="p">)</span> <span class="cp">}}</span><span class="s">"</span><span class="nt">&gt;</span>
-                <span class="nt">&lt;td&gt;</span><span class="cp">{{</span> <span class="s2">"{{ invoice['"</span> <span class="err">~</span> <span class="nv">name</span> <span class="err">~</span> <span class="s2">"'] }}"</span> <span class="cp">}}</span><span class="nt">&lt;/td&gt;</span>
-                <span class="nt">&lt;td&gt;</span><span class="cp">{{</span> <span class="nv">invoice</span><span class="p">[</span><span class="nv">name</span><span class="p">]</span> <span class="cp">}}</span><span class="nt">&lt;/td&gt;</span>
+    <span class="cp">{%</span> <span class="k">set</span> <span class="nv">sections</span> <span class="o">=</span> <span class="err">{</span>
+        <span class="s1">'invoice'</span> <span class="err">:</span> <span class="s1">'Invoice details'</span><span class="p">,</span>
+        <span class="s1">'template'</span> <span class="err">:</span> <span class="s1">'Details of the selected invoice template'</span><span class="p">,</span>
+        <span class="s1">'issuer'</span> <span class="err">:</span> <span class="s1">'Invoice isser (your own company)'</span><span class="p">,</span>
+        <span class="s1">'customer'</span> <span class="err">:</span> <span class="s1">'Invoice recipient (Customer)'</span><span class="p">,</span>
+        <span class="s1">'project'</span> <span class="err">:</span> <span class="s1">'Project'</span><span class="p">,</span>
+        <span class="s1">'activity'</span> <span class="err">:</span> <span class="s1">'Activity'</span><span class="p">,</span>
+        <span class="s1">'user'</span> <span class="err">:</span> <span class="s1">'Current user'</span><span class="p">,</span>
+        <span class="s1">'query'</span> <span class="err">:</span> <span class="s1">'Search information'</span><span class="p">,</span>
+    <span class="err">}</span> <span class="cp">%}</span>
+    <span class="nt">&lt;h1&gt;</span>List of variables for this invoice<span class="nt">&lt;/h1&gt;</span>
+
+    <span class="nt">&lt;p&gt;</span>Please note, that the available variables will change depending on your search. E.g. the <span class="nt">&lt;code&gt;</span><span class="cp">{{</span> <span class="s1">'{{ project }}'</span> <span class="cp">}}</span><span class="nt">&lt;/code&gt;</span> variables are only available if you selected a project in your search filter.<span class="nt">&lt;/p&gt;</span>
+
+    <span class="cp">{%</span> <span class="k">for</span> <span class="nv">section</span><span class="p">,</span> <span class="nv">title</span> <span class="ow">in</span> <span class="nv">sections</span> <span class="cp">%}</span>
+        <span class="nt">&lt;h2&gt;</span><span class="cp">{{</span> <span class="nv">title</span> <span class="cp">}}</span><span class="nt">&lt;/h2&gt;</span>
+
+        <span class="nt">&lt;table</span> <span class="na">class=</span><span class="s">"items"</span><span class="nt">&gt;</span>
+            <span class="nt">&lt;tr&gt;</span>
+                <span class="nt">&lt;th</span> <span class="na">style=</span><span class="s">"width: 30%"</span><span class="nt">&gt;</span>Variable<span class="nt">&lt;/th&gt;</span>
+                <span class="nt">&lt;th&gt;</span>Value<span class="nt">&lt;/th&gt;</span>
             <span class="nt">&lt;/tr&gt;</span>
-        <span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
-    <span class="nt">&lt;/table&gt;</span>
-    <span class="nt">&lt;h3&gt;</span>The following list is available for all timesheet entries, which can be rendered like this:<span class="nt">&lt;/h3&gt;</span>
+            <span class="cp">{%</span> <span class="k">for</span> <span class="nv">name</span><span class="p">,</span> <span class="nv">value</span> <span class="ow">in</span> <span class="nv">invoice</span><span class="o">|</span><span class="nf">filter</span><span class="p">((</span><span class="nv">a</span><span class="p">,</span><span class="nv">b</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="nv">b</span> <span class="k">starts</span> <span class="k">with</span> <span class="nv">section</span><span class="p">)</span> <span class="cp">%}</span>
+                <span class="cp">{%</span> <span class="k">set</span> <span class="nv">class</span> <span class="o">=</span> <span class="nv">cycle</span><span class="p">([</span><span class="s1">'odd'</span><span class="p">,</span> <span class="s1">'even'</span><span class="p">],</span> <span class="nv">loop.index0</span><span class="p">)</span> <span class="cp">%}</span>
+                <span class="nt">&lt;tr</span> <span class="na">class=</span><span class="s">"</span><span class="cp">{{</span> <span class="nv">class</span> <span class="cp">}}</span><span class="s">"</span><span class="nt">&gt;</span>
+                    <span class="nt">&lt;td&gt;&lt;code&gt;</span><span class="cp">{{</span> <span class="s2">"{{ invoice['"</span> <span class="err">~</span> <span class="nv">name</span> <span class="err">~</span> <span class="s2">"'] }}"</span> <span class="cp">}}</span><span class="nt">&lt;/code&gt;&lt;/td&gt;</span>
+                    <span class="nt">&lt;td&gt;</span>
+                        <span class="cp">{%</span> <span class="k">if</span> <span class="nv">invoice</span><span class="p">[</span><span class="nv">name</span><span class="p">]</span> <span class="ow">is</span> <span class="nb">iterable</span> <span class="cp">%}</span>
+                            <span class="nt">&lt;pre&gt;</span>
+<span class="cp">{{</span> <span class="s1">'{%'</span> <span class="cp">}}</span> for tax_row in invoice['<span class="cp">{{</span> <span class="nv">name</span> <span class="cp">}}</span>'] <span class="cp">{{</span> <span class="s1">'%}'</span> <span class="cp">}}</span>
+<span class="ni">&amp;lt;</span>ul<span class="ni">&amp;gt;</span>
+<span class="cp">{{</span> <span class="s1">'{%'</span> <span class="cp">}}</span> for name, value in tax_row <span class="cp">{{</span> <span class="s1">'%}'</span> <span class="cp">}}</span>
+<span class="ni">&amp;lt;</span>li<span class="ni">&amp;gt;</span><span class="cp">{{</span> <span class="s1">'{{ name }}'</span> <span class="cp">}}</span>: <span class="cp">{{</span> <span class="s1">'{{ value }}'</span> <span class="cp">}}</span><span class="ni">&amp;lt;</span>/li<span class="ni">&amp;gt;</span>
+<span class="cp">{{</span> <span class="s1">'{%'</span> <span class="cp">}}</span> endfor <span class="cp">{{</span> <span class="s1">'%}'</span> <span class="cp">}}</span>
+<span class="ni">&amp;lt;</span>/ul<span class="ni">&amp;gt;</span>
+<span class="cp">{{</span> <span class="s1">'{%'</span> <span class="cp">}}</span> endfor <span class="cp">{{</span> <span class="s1">'%}'</span> <span class="cp">}}</span>
+<span class="nt">&lt;/pre&gt;</span>
+                        <span class="cp">{%</span> <span class="k">else</span> <span class="cp">%}</span>
+                            <span class="cp">{%</span> <span class="k">if</span> <span class="nv">invoice</span><span class="p">[</span><span class="nv">name</span><span class="p">]</span> <span class="ow">is</span> <span class="nv">same</span> <span class="k">as</span> <span class="p">(</span><span class="kp">false</span><span class="p">)</span> <span class="cp">%}</span>
+                                <span class="nt">&lt;code&gt;</span>false<span class="nt">&lt;/code&gt;</span>
+                            <span class="cp">{%</span> <span class="k">else</span> <span class="cp">%}</span>
+                                <span class="cp">{{</span> <span class="nv">invoice</span><span class="p">[</span><span class="nv">name</span><span class="p">]</span> <span class="cp">}}</span>
+                            <span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+                        <span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+                    <span class="nt">&lt;/td&gt;</span>
+                <span class="nt">&lt;/tr&gt;</span>
+                <span class="cp">{%</span> <span class="k">if</span> <span class="nv">invoice</span><span class="p">[</span><span class="nv">name</span><span class="p">]</span> <span class="ow">is</span> <span class="nb">iterable</span> <span class="cp">%}</span>
+                    <span class="cp">{%</span> <span class="k">for</span> <span class="nv">name2</span><span class="p">,</span> <span class="nv">value2</span> <span class="ow">in</span> <span class="nv">invoice</span><span class="p">[</span><span class="nv">name</span><span class="p">]</span> <span class="cp">%}</span>
+                        <span class="nt">&lt;tr</span> <span class="na">class=</span><span class="s">"</span><span class="cp">{{</span> <span class="nv">class</span> <span class="cp">}}</span><span class="s">"</span><span class="nt">&gt;</span>
+                            <span class="nt">&lt;td&gt;</span><span class="cp">{{</span> <span class="s2">"{{ invoice['"</span> <span class="err">~</span> <span class="nv">name</span> <span class="err">~</span> <span class="s2">"']["</span> <span class="err">~</span> <span class="nv">name2</span> <span class="err">~</span> <span class="s2">"] }}"</span> <span class="cp">}}</span><span class="nt">&lt;/td&gt;</span>
+                            <span class="nt">&lt;td&gt;</span>
+                                <span class="cp">{%</span> <span class="k">if</span> <span class="nv">value2</span> <span class="ow">is</span> <span class="nb">iterable</span> <span class="cp">%}</span>
+                                    <span class="nt">&lt;ul&gt;</span>
+                                    <span class="cp">{%</span> <span class="k">for</span> <span class="nv">t_name</span><span class="p">,</span> <span class="nv">t_value</span> <span class="ow">in</span> <span class="nv">value2</span> <span class="cp">%}</span>
+                                        <span class="nt">&lt;li&gt;</span>
+                                            <span class="cp">{{</span> <span class="nv">t_name</span> <span class="cp">}}</span>:
+                                            <span class="cp">{%</span> <span class="k">if</span> <span class="nv">t_value</span> <span class="ow">is</span> <span class="nv">same</span> <span class="k">as</span> <span class="p">(</span><span class="kp">false</span><span class="p">)</span> <span class="cp">%}</span>
+                                                <span class="nt">&lt;code&gt;</span>false<span class="nt">&lt;/code&gt;</span>
+                                            <span class="cp">{%</span> <span class="k">else</span> <span class="cp">%}</span>
+                                                <span class="cp">{{</span> <span class="nv">t_value</span> <span class="cp">}}</span>
+                                            <span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+                                        <span class="nt">&lt;/li&gt;</span>
+                                    <span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
+                                    <span class="nt">&lt;/ul&gt;</span>
+                                <span class="cp">{%</span> <span class="k">else</span> <span class="cp">%}</span>
+                                    <span class="cp">{{</span> <span class="nv">value2</span> <span class="cp">}}</span>
+                                <span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+                            <span class="nt">&lt;/td&gt;</span>
+                        <span class="nt">&lt;/tr&gt;</span>
+                    <span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
+                <span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+            <span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
+        <span class="nt">&lt;/table&gt;</span>
+
+    <span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
+
+    <span class="nt">&lt;h2&gt;</span>Invoice items<span class="nt">&lt;/h2&gt;</span>
+
+    <span class="nt">&lt;p&gt;</span>The following list is available for all invoice items (timesheets). They can be rendered like this:<span class="nt">&lt;/p&gt;</span>
+
     <span class="nt">&lt;pre&gt;</span>
-    <span class="cp">{{</span> <span class="s1">'{%'</span> <span class="cp">}}</span> for entry in entries <span class="cp">{{</span> <span class="s1">'%}'</span> <span class="cp">}}</span>
+    <span class="cp">{{</span> <span class="s1">'{%'</span> <span class="cp">}}</span> for line in entries <span class="cp">{{</span> <span class="s1">'%}'</span> <span class="cp">}}</span>
     <span class="ni">&amp;lt;</span>ul<span class="ni">&amp;gt;</span>
-        <span class="cp">{{</span> <span class="s1">'{%'</span> <span class="cp">}}</span> for name, value in entry <span class="cp">{{</span> <span class="s1">'%}'</span> <span class="cp">}}</span>
+        <span class="cp">{{</span> <span class="s1">'{%'</span> <span class="cp">}}</span> for name, value in line <span class="cp">{{</span> <span class="s1">'%}'</span> <span class="cp">}}</span>
             <span class="ni">&amp;lt;</span>li<span class="ni">&amp;gt;</span><span class="cp">{{</span> <span class="s1">'{{ name }}'</span> <span class="cp">}}</span>: <span class="cp">{{</span> <span class="s1">'{{ value }}'</span> <span class="cp">}}</span><span class="ni">&amp;lt;</span>/li<span class="ni">&amp;gt;</span>
         <span class="cp">{{</span> <span class="s1">'{%'</span> <span class="cp">}}</span> endfor <span class="cp">{{</span> <span class="s1">'%}'</span> <span class="cp">}}</span>
     <span class="ni">&amp;lt;</span>/ul<span class="ni">&amp;gt;</span>
@@ -1932,14 +1997,24 @@ The workaround is to change the document with another word processor: Apple page
     <span class="nt">&lt;p&gt;</span>The table below contains only the first timesheet record:<span class="nt">&lt;/p&gt;</span>
     <span class="nt">&lt;table</span> <span class="na">class=</span><span class="s">"items"</span><span class="nt">&gt;</span>
         <span class="nt">&lt;tr&gt;</span>
-            <span class="nt">&lt;th&gt;</span>Variable<span class="nt">&lt;/th&gt;</span>
+            <span class="nt">&lt;th</span> <span class="na">style=</span><span class="s">"width: 30%"</span><span class="nt">&gt;</span>Variable<span class="nt">&lt;/th&gt;</span>
             <span class="nt">&lt;th&gt;</span>Value<span class="nt">&lt;/th&gt;</span>
         <span class="nt">&lt;/tr&gt;</span>
         <span class="cp">{%</span> <span class="k">for</span> <span class="nv">entry</span> <span class="ow">in</span> <span class="nv">entries</span><span class="o">|</span><span class="nf">slice</span><span class="p">(</span><span class="nv">1</span><span class="p">)</span> <span class="cp">%}</span>
             <span class="cp">{%</span> <span class="k">for</span> <span class="nv">name</span><span class="p">,</span> <span class="nv">value</span> <span class="ow">in</span> <span class="nv">entry</span> <span class="cp">%}</span>
                 <span class="nt">&lt;tr</span> <span class="na">class=</span><span class="s">"</span><span class="cp">{{</span> <span class="nv">cycle</span><span class="p">([</span><span class="s1">'odd'</span><span class="p">,</span> <span class="s1">'even'</span><span class="p">],</span> <span class="nv">loop.index0</span><span class="p">)</span> <span class="cp">}}</span><span class="s">"</span><span class="nt">&gt;</span>
-                    <span class="nt">&lt;td&gt;</span><span class="cp">{{</span> <span class="s2">"{{ entry['"</span> <span class="err">~</span> <span class="nv">name</span> <span class="err">~</span> <span class="s2">"'] }}"</span> <span class="cp">}}</span><span class="nt">&lt;/td&gt;</span>
-                    <span class="nt">&lt;td&gt;</span><span class="cp">{{</span> <span class="nv">value</span> <span class="cp">}}</span><span class="nt">&lt;/td&gt;</span>
+                    <span class="nt">&lt;td&gt;&lt;code&gt;</span><span class="cp">{{</span> <span class="s2">"{{ line['"</span> <span class="err">~</span> <span class="nv">name</span> <span class="err">~</span> <span class="s2">"'] }}"</span> <span class="cp">}}</span><span class="nt">&lt;/code&gt;&lt;/td&gt;</span>
+                    <span class="nt">&lt;td&gt;</span>
+                        <span class="cp">{%</span> <span class="k">if</span> <span class="nv">value</span> <span class="ow">is</span> <span class="nb">iterable</span> <span class="cp">%}</span>
+                            <span class="nt">&lt;ul&gt;</span>
+                                <span class="cp">{%</span> <span class="k">for</span> <span class="nv">x</span><span class="p">,</span> <span class="nv">y</span> <span class="ow">in</span> <span class="nv">value</span> <span class="cp">%}</span>
+                                    <span class="nt">&lt;li&gt;</span><span class="cp">{{</span> <span class="nv">x</span> <span class="cp">}}</span>: <span class="cp">{{</span> <span class="nv">y</span> <span class="nv">is</span> <span class="nv">iterable</span> <span class="err">?</span> <span class="nv">y</span><span class="o">|</span><span class="nf">json_encode</span> <span class="err">:</span> <span class="nv">y</span> <span class="cp">}}</span><span class="nt">&lt;/li&gt;</span>
+                                <span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
+                            <span class="nt">&lt;/ul&gt;</span>
+                        <span class="cp">{%</span> <span class="k">else</span> <span class="cp">%}</span>
+                            <span class="cp">{{</span> <span class="nv">value</span> <span class="cp">}}</span>
+                        <span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+                    <span class="nt">&lt;/td&gt;</span>
                 <span class="nt">&lt;/tr&gt;</span>
             <span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
         <span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
