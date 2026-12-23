@@ -1,3 +1,9 @@
+**Version 2.29.0**
+
+Compatibility: requires minimum Kimai 2.72.0
+
+- Fix PDF export of expenses with Kimai 2.77 and newer
+
 **Version 2.28.0**
 
 Compatibility: requires minimum Kimai 2.72.0
