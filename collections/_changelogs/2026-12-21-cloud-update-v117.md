@@ -33,6 +33,7 @@ Please [read the full documentation]({% link _documentation/plugin-invoice.md %}
 
 **News**
 
+- We are no longer sending backup emails to cloud owners.  
 - The article "[What is Kanban?]({% link _posts/en/2026-12-11-what-is-kanban.md %})" on our blog
 - Task management with our new [Kanban boards](https://www.youtube.com/watch?v=uLAGAH1s2UU) on YouTube
 - We are becoming [Kimai GmbH]({% link _posts/en/2026-11-17-kimai-gmbh.md %}) at 01. January
