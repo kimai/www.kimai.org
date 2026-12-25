@@ -102,6 +102,10 @@ Committed scripts in `scripts/` should be considered part of the supported workf
 - Run `./scripts/security-advisory.sh GHSA-xxxx-yyyy-zzzz`: this creates a new `.md` file in `collections/_security/`, e.g. `collections/_security/2026-05-05-ghsa-xxxx-yyyy-zzzz.md`
 - Run the skill `/kimai-security-advisory` with the GHSA ID as input, e.g. `/kimai-security-advisory GHSA-xxxx-yyyy-zzzz`
 
+### Prepare GitHub advisories for the CVE request
+
+- Run the skill `/kimai-github-advisory` with the GHSA ID as input, e.g. `/kimai-github-advisory GHSA-xxxx-yyyy-zzzz`: it rewrites the reported advisory without code, proof of concept and names, and proposes title, CVSS, severity and CWE. The result is printed for copy & paste, nothing is changed on GitHub
+
 ### Publish success stories
 
 - Run the skill `/kimai-publish-story` with the finished story text (German or English) and the header, person and logo images: it creates the English and German posts in `collections/_posts/`, copies the images to `images/stories/`, previews both pages locally, and after approval opens a pull request on GitHub
