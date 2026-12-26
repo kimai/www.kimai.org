@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# Creates the raw file for the skill /kimai-security-advisory from a GitHub advisory.
+# Run it BEFORE the report is replaced on GitHub: it reads the report from the description there.
+
 set -euo pipefail
 
 if [ $# -eq 0 ]; then
@@ -29,7 +32,9 @@ state="$(jq -r '.state' <<< "$DATA")"
 published_at="$(jq -r '.published_at // .created_at' <<< "$DATA")"
 affected="$(jq -r '.vulnerabilities[0].vulnerable_version_range // ""' <<< "$DATA")"
 patched="$(jq -r '.vulnerabilities[0].patched_versions // ""' <<< "$DATA")"
-publisher="$(jq -r '.publisher.login // ""' <<< "$DATA")"
+cwe="$(jq -r '[.cwes[]?.cwe_id] | join(", ")' <<< "$DATA")"
+# the publisher is unknown as long as the advisory is a draft
+developer="$(jq -r '([.credits_detailed[]? | select(.type == "remediation_developer") | .user.login] | first) // .publisher.login // ""' <<< "$DATA")"
 author="$(jq -r '(.credits_detailed[]? | select(.type == "reporter") | .user.login) // (.credits[0].user.login) // ""' <<< "$DATA")"
 description="$(jq -r '.description // ""' <<< "$DATA")"
 
@@ -45,6 +50,7 @@ if [ -f "$outfile" ]; then
     exit 1
 fi
 
+# cve_id: empty = no CVE, "pending" = requested. The skill asks which one is correct.
 cat > "$outfile" <<EOF
 ---
 title: "$(sed 's/"/\\"/g' <<< "$title")"
@@ -54,12 +60,16 @@ cve_id: $([ -n "$cve_id" ] && echo "\"${cve_id}\"")
 severity: "${severity}"
 affected_version: "${affected}"
 patched_version: "${patched}"
+cvss: "<CVSS>"
+cvss_score: "<CVSS_SCORE>"
+cwe: "${cwe}"
+patch: ""
 author: "${author}"
-developer: "${publisher}"
+developer: "${developer}"
+summary: "<SUMMARY>"
 ---
 
-<INTRO>
-<DETAILS>
+<DESCRIPTION>
 
 <!-- [START] -->
 ${description}
@@ -72,3 +82,4 @@ ${description}
 EOF
 
 echo "Created: ${outfile}"
+echo "It contains the unpublished report: do not commit it before the advisory is finished."

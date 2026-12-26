@@ -29,18 +29,20 @@ Upon receiving a new security report, our process looks like this:
 - We review the report and, if needed, contact the reporter with follow-up questions
 - We reproduce and verify the reported issue
 - We write regression tests to prevent the issue from reoccurring
-- We fix the vulnerability and create a new Kimai release (noting that security fixes are included)
-- We update the Kimai-Cloud environment
-- We write an advisory for our website that explains the issue in plain language (see the [published advisories]({% link _documentation/developer/security.md %}))
+- We fix the vulnerability
+- We write an advisory with a technical description of the issue and a summary in plain language (see the [published advisories]({% link _documentation/developer/security.md %}))
 - We request a CVE ID, if the issue qualifies for one
+- We create a new Kimai release (noting that security fixes are included)
+- We update the Kimai-Cloud environment
 - At least two weeks after the patched version has been released, we publish the advisory with its CVE ID on our website and on GitHub at the same time
 
 ## Severity levels
 
 We rate security issues using four severity levels: `Low`, `Medium`, `High`, and `Critical`.
 
-Our GitHub advisories may include CVSS scores for reference, but we do not rely on CVSS as the primary basis for grading vulnerabilities. 
+We use CVSS as a starting point, but we do not rely on it as the primary basis for grading vulnerabilities. 
 In our view, CVSS does not adequately capture all the factors and context involved in assessing real-world impact.
+That's why the advisories on our website show our own severity level. The matching GitHub advisory includes a CVSS score, which can lead to a different level.
 
 A rough guideline for how we classify security issues:
 
@@ -169,6 +171,7 @@ A missing or incorrect server configuration is the responsibility of the adminis
 If SAML is activated and a user logs in with an identifier (the `NameID` or the configured username attribute) 
 that matches the username or the email address of an existing local account, Kimai links that account on the first SAML login and migrates it to SAML authentication.
 No password of the local account is required, its roles and data are kept.
+Existing API tokens stay valid as well, so that integrations keep working.
 
 This is an intended feature. It allows existing installations to move their users to single sign-on,
 without re-creating accounts and losing all their data (timesheets, invoices and so on). 
