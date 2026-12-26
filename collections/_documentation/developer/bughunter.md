@@ -1,16 +1,19 @@
 ---
-title: Reporting security issues
+title: Security policy
 ---
 
-This document is aimed at security researchers and describes how to report vulnerabilities in Kimai.
+This policy describes how to report vulnerabilities in Kimai, how we handle reports, and what we don't consider a security issue.
 
-If you want to know how we handle security issues and which ones have been reported, visit our [Security advisories]({% link _documentation/developer/security.md %}) page.
+We take every security report seriously and act upon it as soon as possible.
+If you're a **security researcher**, please read this page before testing Kimai or submitting a report.
+
+All known vulnerabilities are listed on the [Security advisories]({% link _documentation/developer/security.md %}) page.
 
 ## Reporting a vulnerability
  
 Please do not report security vulnerabilities in the public issue tracker. Instead, use one of the following channels:
 
-- Email: [support@kimai.org](mailto:support@kimai.org)
+- Email: [security@kimai.org](mailto:security@kimai.org)
 - GitHub Security Advisory: [github.com/kimai/kimai/security/advisories](https://github.com/kimai/kimai/security/advisories)
 
 Reports submitted to other platforms will not receive a response, even if they are read.
@@ -18,6 +21,46 @@ Reports submitted to other platforms will not receive a response, even if they a
 You can expect an acknowledgment within 1–3 working days. The time to release a fix varies depending on the severity and complexity of the issue — from a few hours to several weeks.
 
 > **Note:** Requesting payment or a bounty before sharing vulnerability details will result in the report being dismissed and the sender blocked.
+
+## How we handle reports
+
+Upon receiving a new security report, our process looks like this:
+
+- We review the report and, if needed, contact the reporter with follow-up questions
+- We reproduce and verify the reported issue
+- We write regression tests to prevent the issue from reoccurring
+- We fix the vulnerability and create a new Kimai release (noting that security fixes are included)
+- We update the Kimai-Cloud environment
+- We write an advisory for our website that explains the issue in plain language (see the [published advisories]({% link _documentation/developer/security.md %}))
+- We request a CVE ID, if the issue qualifies for one
+- At least two weeks after the patched version has been released, we publish the advisory with its CVE ID on our website and on GitHub at the same time
+
+## Severity levels
+
+We rate security issues using four severity levels: `Low`, `Medium`, `High`, and `Critical`.
+
+Our GitHub advisories may include CVSS scores for reference, but we do not rely on CVSS as the primary basis for grading vulnerabilities. 
+In our view, CVSS does not adequately capture all the factors and context involved in assessing real-world impact.
+
+A rough guideline for how we classify security issues:
+
+- `Low`: read access to data that should not be accessible
+- `Medium`: write access to data that should not be accessible (e.g. XSS, CSRF)
+- `High`: permission escalation to admin level, escaping sandboxes, reading filesystem contents
+- `Critical`: system manipulation, passing authentication flows 
+
+We take additional details into account beyond this list. Each advisory is rated as a whole, and we
+particularly consider the permission level required for exploitation.
+
+For example: any issue that requires direct filesystem access or a **System-Admin** account to exploit is unlikely to be
+rated higher than `Medium`, as these preconditions significantly limit the realistic attack surface:
+- The **System-Admin** role is the Kimai equivalent of a **root** account and can easily delete all data in the system.
+- Users who already have filesystem access to the server have a variety of options to manipulate the system and do not need Kimai for that.
+
+Each of the following pre-conditions will lower the severity level:
+- requires filesystem access of some kind (e.g. hosting a HTML page on the same subdomain for an automated `POST` request)
+- the assumption of the _mysterious legacy browser_ that does not support the `samesite` cookie setting `lax`
+- requirement that the attacker is a **System-Admin** 
 
 ## Bug bounty & rewards
 
@@ -55,7 +98,7 @@ EU and German law may require service operators to report certain attacks to aut
 We regularly receive reports that don't meet the quality bar for a disclosure. Common issues include:
 
 - Demonstrations against internal APIs in ways that aren't reachable through the Kimai UI
-- Exaggerated severity levels that don't reflect realistic attack scenarios (see [Severity levels]({% link _documentation/developer/security.md %}))
+- Exaggerated severity levels that don't reflect realistic attack scenarios (see [Severity levels](#severity-levels))
 - Multi-page write-ups padded with boilerplate code and filler text (AKA unvalidated, AI output)
 
 And our favorites:

@@ -131,7 +131,7 @@ These points decide most Kimai ratings:
 ### Severity
 
 The severity follows from the CVSS score. Compare it with the severity levels in
-`collections/_documentation/developer/security.md`, which weigh preconditions differently. If they
+`collections/_documentation/developer/bughunter.md`, which weigh preconditions differently. If they
 lead to another level, name both with a reason. GitHub accepts either a vector or a manually
 selected severity, so the user has to choose one.
 
