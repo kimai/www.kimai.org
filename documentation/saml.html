@@ -827,6 +827,11 @@ Without this match, these users would get a new and empty account on their first
 Lookalike identifiers are rejected and the login fails, even if the database treats them as equal (e.g. <code class="language-plaintext highlighter-rouge">admín@example.com</code> or <code class="language-plaintext highlighter-rouge">ａdmin@example.com</code> for the account <code class="language-plaintext highlighter-rouge">admin@example.com</code>).
 Your identity provider still has to make sure that the identifiers are unique and can’t be chosen by end users.</p>
 
+<div class="alert alert-warning d-flex" role="alert"><i class="bx bx-alarm-exclamation lead me-3"></i><p><strong>Identifiers must be unique regardless of upper- and lowercase.</strong> 
+Kimai treats <code class="language-plaintext highlighter-rouge">admin@example.com</code> and <code class="language-plaintext highlighter-rouge">ADMIN@example.com</code> as the same person, because the same user is often written differently in Kimai and the identity provider. 
+If your identity provider allows both as separate users, they get access to the same Kimai account.</p>
+</div>
+
 <p>The email address of an account is managed inside Kimai: users with the permission <code class="language-plaintext highlighter-rouge">edit_own_profile</code> 
 (granted to every user by default, see <a href="/documentation/permissions.html">Roles and permissions</a>) can change their own email address.
 Since Kimai 2.75, users are informed by email when the email address of their account changes,

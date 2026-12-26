@@ -701,6 +701,19 @@ Duplicate entry 'test@example.com'
 
 <p>This will start sending the correct username and email, which Kimai needs to map the SSO user to the internal Kimai account for the authentication.</p>
 
+<h3 id="usernames-that-differ-only-in-upper--and-lowercase">Usernames that differ only in upper- and lowercase</h3>
+
+<p>By default, Authentik allows usernames that differ only in upper- and lowercase, for example <code class="language-plaintext highlighter-rouge">user1</code> and <code class="language-plaintext highlighter-rouge">User1</code>.
+Kimai treats both as the same person (<a href="/documentation/saml.html#linking-existing-accounts-by-username-or-email">read more</a>).</p>
+
+<div class="alert alert-warning d-flex" role="alert"><i class="bx bx-alarm-exclamation lead me-3"></i><p>If you use the username as <code class="language-plaintext highlighter-rouge">NameID</code>, make sure that usernames are unique regardless of upper- and lowercase. 
+Otherwise, two Authentik users can get access to the same Kimai account. 
+This is especially important if users can register themselves or change their username.</p>
+</div>
+
+<p>Authentik provides a <a href="https://docs.goauthentik.io/customize/policies/types/expression/unique_username/">policy for unique usernames</a> that you can add to your enrollment and profile flows.
+The policy only works in the flows you bind it to. It doesn’t check users that were created by an administrator, with the API or by a synchronization, so check these users yourself.</p>
+
                         </div>
                         
 
@@ -712,7 +725,7 @@ Duplicate entry 'test@example.com'
             
                 <aside class="side-nav side-nav-end d-none d-xxl-block docs-toc pe-0">
                     <h3 class="fs-lg mt-2">Jump to</h3>
-                    <ul class="nav" id="jumpToNav"><li class="nav-item"><a href="#full-example" class="nav-link">Full example</a></li><li class="nav-item"><a href="#troubleshooting" class="nav-link">Troubleshooting</a></li></ul>
+                    <ul class="nav" id="jumpToNav"><li class="nav-item"><a href="#full-example" class="nav-link">Full example</a></li><li class="nav-item"><a href="#troubleshooting" class="nav-link">Troubleshooting</a><ul><li class="nav-item"><a href="#usernames-that-differ-only-in-upper--and-lowercase" class="nav-link">Usernames that differ only in upper- and lowercase</a></li></ul></li></ul>
                     
                 </aside>
             
