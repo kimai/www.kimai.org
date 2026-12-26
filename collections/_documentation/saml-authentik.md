@@ -101,3 +101,15 @@ Duplicate entry 'test@example.com'
 On your Authentik Provider, switch to Advanced protocol settings and set the `NameID Property Mapping` to be the username. 
 
 This will start sending the correct username and email, which Kimai needs to map the SSO user to the internal Kimai account for the authentication.
+
+### Usernames that differ only in upper- and lowercase
+
+By default, Authentik allows usernames that differ only in upper- and lowercase, for example `user1` and `User1`.
+Kimai treats both as the same person ([read more]({% link _documentation/saml.md %}#linking-existing-accounts-by-username-or-email)).
+
+{% alert warning %}If you use the username as `NameID`, make sure that usernames are unique regardless of upper- and lowercase. 
+Otherwise, two Authentik users can get access to the same Kimai account. 
+This is especially important if users can register themselves or change their username.{% endalert %}
+
+Authentik provides a [policy for unique usernames](https://docs.goauthentik.io/customize/policies/types/expression/unique_username/) that you can add to your enrollment and profile flows.
+The policy only works in the flows you bind it to. It doesn't check users that were created by an administrator, with the API or by a synchronization, so check these users yourself.

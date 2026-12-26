@@ -213,6 +213,10 @@ The SAML identifier must match the username or email address exactly, only diffe
 Lookalike identifiers are rejected and the login fails, even if the database treats them as equal (e.g. `admín@example.com` or `ａdmin@example.com` for the account `admin@example.com`).
 Your identity provider still has to make sure that the identifiers are unique and can't be chosen by end users.
 
+{% alert warning %}**Identifiers must be unique regardless of upper- and lowercase.** 
+Kimai treats `admin@example.com` and `ADMIN@example.com` as the same person, because the same user is often written differently in Kimai and the identity provider. 
+If your identity provider allows both as separate users, they get access to the same Kimai account.{% endalert %}
+
 The email address of an account is managed inside Kimai: users with the permission `edit_own_profile` 
 (granted to every user by default, see [Roles and permissions]({% link _documentation/permissions.md %})) can change their own email address.
 Since Kimai 2.75, users are informed by email when the email address of their account changes,
