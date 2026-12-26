@@ -200,6 +200,11 @@ If Kimai finds such an account, it links this account to the SAML user:
 - all data of the account (timesheets, expenses, invoices and so on) is kept
 - existing [API tokens]({% link _documentation/user-api.md %}) of the account stay valid
 
+{% alert warning %}**API tokens are not deleted when an account is linked to SAML.** 
+This is intended, so that existing integrations keep working after you switch to SAML. 
+Everyone who knows such a token can still access the account through the API, with the roles that were assigned by the SAML role mapping. 
+Review the [API tokens]({% link _documentation/users.md %}#api-tokens) of existing accounts before you link them, and delete the ones you don't know or trust.{% endalert %}
+
 The match by email address is intended. 
 Many identity providers use the email address as identifier, while existing local accounts often have a different username.
 Without this match, these users would get a new and empty account on their first SAML login.
