@@ -12,11 +12,11 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://www.kimai.org/images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://www.kimai.org/images/icon_32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="https://www.kimai.org/images/icon_16x16.png">
-<title>Reporting security issues – Kimai</title>
+<title>Security policy – Kimai</title>
 <link type="application/atom+xml" rel="alternate" href="/en/feed.xml" title="Kimai Time-Tracking" />
 <meta property="og:locale" content="en">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Reporting security issues">
+<meta property="og:title" content="Security policy">
 <meta property="og:image" content="https://www.kimai.org/images/social-preview.webp">
 <link href="/assets/build/main.css?v19" rel="stylesheet" />
 
@@ -339,7 +339,7 @@
                             
                             <a href="/documentation/bughunter.html" class="list-group-item list-group-item-action border-0  active" id="docnavi-bughunter">
                                 
-                                Reporting security issues
+                                Security policy
                                 
                             </a>
                         
@@ -420,7 +420,7 @@
                         <div class="d-flex align-items-baseline justify-content-between gap-3 pb-1">
                             <div class="d-flex align-items-baseline flex-wrap gap-2">
                                 <h1 class="mb-0" data-pagefind-meta="title" data-pagefind-weight="10.0">
-                                    Reporting security issues
+                                    Security policy
                                 </h1>
                                 <div id="availability-pills" class="d-flex flex-shrink-0 gap-2">
                                     
@@ -457,16 +457,19 @@
                     <div>
                         
                         <div id="documentation-content">
-                            <p>This document is aimed at security researchers and describes how to report vulnerabilities in Kimai.</p>
+                            <p>This policy describes how to report vulnerabilities in Kimai, how we handle reports, and what we don’t consider a security issue.</p>
 
-<p>If you want to know how we handle security issues and which ones have been reported, visit our <a href="/documentation/security.html">Security advisories</a> page.</p>
+<p>We take every security report seriously and act upon it as soon as possible.
+If you’re a <strong>security researcher</strong>, please read this page before testing Kimai or submitting a report.</p>
+
+<p>All known vulnerabilities are listed on the <a href="/documentation/security.html">Security advisories</a> page.</p>
 
 <h2 id="reporting-a-vulnerability">Reporting a vulnerability</h2>
 
 <p>Please do not report security vulnerabilities in the public issue tracker. Instead, use one of the following channels:</p>
 
 <ul>
-  <li>Email: <a href="mailto:support@kimai.org">support@kimai.org</a></li>
+  <li>Email: <a href="mailto:security@kimai.org">security@kimai.org</a></li>
   <li>GitHub Security Advisory: <a href="https://github.com/kimai/kimai/security/advisories">github.com/kimai/kimai/security/advisories</a></li>
 </ul>
 
@@ -477,6 +480,54 @@
 <blockquote>
   <p><strong>Note:</strong> Requesting payment or a bounty before sharing vulnerability details will result in the report being dismissed and the sender blocked.</p>
 </blockquote>
+
+<h2 id="how-we-handle-reports">How we handle reports</h2>
+
+<p>Upon receiving a new security report, our process looks like this:</p>
+
+<ul>
+  <li>We review the report and, if needed, contact the reporter with follow-up questions</li>
+  <li>We reproduce and verify the reported issue</li>
+  <li>We write regression tests to prevent the issue from reoccurring</li>
+  <li>We fix the vulnerability and create a new Kimai release (noting that security fixes are included)</li>
+  <li>We update the Kimai-Cloud environment</li>
+  <li>We write an advisory for our website that explains the issue in plain language (see the <a href="/documentation/security.html">published advisories</a>)</li>
+  <li>We request a CVE ID, if the issue qualifies for one</li>
+  <li>At least two weeks after the patched version has been released, we publish the advisory with its CVE ID on our website and on GitHub at the same time</li>
+</ul>
+
+<h2 id="severity-levels">Severity levels</h2>
+
+<p>We rate security issues using four severity levels: <code class="language-plaintext highlighter-rouge">Low</code>, <code class="language-plaintext highlighter-rouge">Medium</code>, <code class="language-plaintext highlighter-rouge">High</code>, and <code class="language-plaintext highlighter-rouge">Critical</code>.</p>
+
+<p>Our GitHub advisories may include CVSS scores for reference, but we do not rely on CVSS as the primary basis for grading vulnerabilities. 
+In our view, CVSS does not adequately capture all the factors and context involved in assessing real-world impact.</p>
+
+<p>A rough guideline for how we classify security issues:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">Low</code>: read access to data that should not be accessible</li>
+  <li><code class="language-plaintext highlighter-rouge">Medium</code>: write access to data that should not be accessible (e.g. XSS, CSRF)</li>
+  <li><code class="language-plaintext highlighter-rouge">High</code>: permission escalation to admin level, escaping sandboxes, reading filesystem contents</li>
+  <li><code class="language-plaintext highlighter-rouge">Critical</code>: system manipulation, passing authentication flows</li>
+</ul>
+
+<p>We take additional details into account beyond this list. Each advisory is rated as a whole, and we
+particularly consider the permission level required for exploitation.</p>
+
+<p>For example: any issue that requires direct filesystem access or a <strong>System-Admin</strong> account to exploit is unlikely to be
+rated higher than <code class="language-plaintext highlighter-rouge">Medium</code>, as these preconditions significantly limit the realistic attack surface:</p>
+<ul>
+  <li>The <strong>System-Admin</strong> role is the Kimai equivalent of a <strong>root</strong> account and can easily delete all data in the system.</li>
+  <li>Users who already have filesystem access to the server have a variety of options to manipulate the system and do not need Kimai for that.</li>
+</ul>
+
+<p>Each of the following pre-conditions will lower the severity level:</p>
+<ul>
+  <li>requires filesystem access of some kind (e.g. hosting a HTML page on the same subdomain for an automated <code class="language-plaintext highlighter-rouge">POST</code> request)</li>
+  <li>the assumption of the <em>mysterious legacy browser</em> that does not support the <code class="language-plaintext highlighter-rouge">samesite</code> cookie setting <code class="language-plaintext highlighter-rouge">lax</code></li>
+  <li>requirement that the attacker is a <strong>System-Admin</strong></li>
+</ul>
 
 <h2 id="bug-bounty--rewards">Bug bounty &amp; rewards</h2>
 
@@ -523,7 +574,7 @@
 
 <ul>
   <li>Demonstrations against internal APIs in ways that aren’t reachable through the Kimai UI</li>
-  <li>Exaggerated severity levels that don’t reflect realistic attack scenarios (see <a href="/documentation/security.html">Severity levels</a>)</li>
+  <li>Exaggerated severity levels that don’t reflect realistic attack scenarios (see <a href="#severity-levels">Severity levels</a>)</li>
   <li>Multi-page write-ups padded with boilerplate code and filler text (AKA unvalidated, AI output)</li>
 </ul>
 
@@ -717,7 +768,7 @@ The common industry standard recommends using SPF as just one part of the bigger
             
                 <aside class="side-nav side-nav-end d-none d-xxl-block docs-toc pe-0">
                     <h3 class="fs-lg mt-2">Jump to</h3>
-                    <ul class="nav" id="jumpToNav"><li class="nav-item"><a href="#reporting-a-vulnerability" class="nav-link">Reporting a vulnerability</a></li><li class="nav-item"><a href="#bug-bounty--rewards" class="nav-link">Bug bounty &amp; rewards</a></li><li class="nav-item"><a href="#testing-guidelines" class="nav-link">Testing guidelines</a><ul><li class="nav-item"><a href="#permitted" class="nav-link">Permitted</a></li><li class="nav-item"><a href="#not-permitted" class="nav-link">Not permitted</a></li></ul></li><li class="nav-item"><a href="#automated-reports" class="nav-link">Automated reports</a><ul><li class="nav-item"><a href="#ai-assisted-reports" class="nav-link">AI-assisted reports</a></li></ul></li><li class="nav-item"><a href="#not-security-issues" class="nav-link">Not security issues</a><ul><li class="nav-item"><a href="#password-reset-host-header-poisoning" class="nav-link">Password reset: Host header poisoning</a></li><li class="nav-item"><a href="#saml-linking-of-existing-local-accounts" class="nav-link">SAML: Linking of existing local accounts</a></li><li class="nav-item"><a href="#csv-formula-injection" class="nav-link">CSV Formula injection</a></li><li class="nav-item"><a href="#logout-works-without-csrf-token" class="nav-link">Logout works without CSRF token</a></li><li class="nav-item"><a href="#unverified-password-change" class="nav-link">Unverified Password Change</a></li><li class="nav-item"><a href="#back-button-that-keeps-working-after-logout" class="nav-link">“Back” button that keeps working after logout</a></li><li class="nav-item"><a href="#no-dmarc-record-found" class="nav-link">No DMARC record found</a></li><li class="nav-item"><a href="#misconfigured-spf" class="nav-link">Misconfigured SPF</a></li><li class="nav-item"><a href="#missing-certificate-authority-authorization-rule" class="nav-link">Missing Certificate Authority Authorization Rule</a></li><li class="nav-item"><a href="#website-framing" class="nav-link">Website framing</a></li></ul></li></ul>
+                    <ul class="nav" id="jumpToNav"><li class="nav-item"><a href="#reporting-a-vulnerability" class="nav-link">Reporting a vulnerability</a></li><li class="nav-item"><a href="#how-we-handle-reports" class="nav-link">How we handle reports</a></li><li class="nav-item"><a href="#severity-levels" class="nav-link">Severity levels</a></li><li class="nav-item"><a href="#bug-bounty--rewards" class="nav-link">Bug bounty &amp; rewards</a></li><li class="nav-item"><a href="#testing-guidelines" class="nav-link">Testing guidelines</a><ul><li class="nav-item"><a href="#permitted" class="nav-link">Permitted</a></li><li class="nav-item"><a href="#not-permitted" class="nav-link">Not permitted</a></li></ul></li><li class="nav-item"><a href="#automated-reports" class="nav-link">Automated reports</a><ul><li class="nav-item"><a href="#ai-assisted-reports" class="nav-link">AI-assisted reports</a></li></ul></li><li class="nav-item"><a href="#not-security-issues" class="nav-link">Not security issues</a><ul><li class="nav-item"><a href="#password-reset-host-header-poisoning" class="nav-link">Password reset: Host header poisoning</a></li><li class="nav-item"><a href="#saml-linking-of-existing-local-accounts" class="nav-link">SAML: Linking of existing local accounts</a></li><li class="nav-item"><a href="#csv-formula-injection" class="nav-link">CSV Formula injection</a></li><li class="nav-item"><a href="#logout-works-without-csrf-token" class="nav-link">Logout works without CSRF token</a></li><li class="nav-item"><a href="#unverified-password-change" class="nav-link">Unverified Password Change</a></li><li class="nav-item"><a href="#back-button-that-keeps-working-after-logout" class="nav-link">“Back” button that keeps working after logout</a></li><li class="nav-item"><a href="#no-dmarc-record-found" class="nav-link">No DMARC record found</a></li><li class="nav-item"><a href="#misconfigured-spf" class="nav-link">Misconfigured SPF</a></li><li class="nav-item"><a href="#missing-certificate-authority-authorization-rule" class="nav-link">Missing Certificate Authority Authorization Rule</a></li><li class="nav-item"><a href="#website-framing" class="nav-link">Website framing</a></li></ul></li></ul>
                     
                 </aside>
             

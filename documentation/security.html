@@ -339,7 +339,7 @@
                             
                             <a href="/documentation/bughunter.html" class="list-group-item list-group-item-action border-0 " id="docnavi-bughunter">
                                 
-                                Reporting security issues
+                                Security policy
                                 
                             </a>
                         
@@ -453,60 +453,11 @@
                     <div>
                         
                         <div id="documentation-content">
-                            <p>This document describes how reported security vulnerabilities are handled for Kimai.</p>
+                            <p>This page lists all published security advisories for Kimai. You can subscribe to them via <a href="/security.xml">Atom RSS Feed</a>.</p>
 
-<p>We take every security report seriously and act upon it as soon as possible. 
-If you’re a <strong>security researcher</strong>, please read our <a href="/documentation/bughunter.html">Guidelines</a> about testing and reporting new vulnerabilities before submitting a report.</p>
-
-<p>Upon receiving a new security report, our process looks like this:</p>
-
-<ul>
-  <li>We review the report and, if needed, contact the reporter with follow-up questions</li>
-  <li>We reproduce and verify the reported issue</li>
-  <li>We write regression tests to prevent the issue from reoccurring</li>
-  <li>We fix the vulnerability and create a new Kimai release (noting that security fixes are included)</li>
-  <li>We update the Kimai-Cloud environment</li>
-  <li>We write an advisory for our website that explains the issue in plain language (see the list of published advisories below)</li>
-  <li>We request a CVE ID, if the issue qualifies for one</li>
-  <li>At least two weeks after the patched version has been released, we publish the advisory on our website and on GitHub</li>
-</ul>
-
-<h2 id="severity-levels">Severity levels</h2>
-
-<p>We rate security issues using four severity levels: <code class="language-plaintext highlighter-rouge">Low</code>, <code class="language-plaintext highlighter-rouge">Medium</code>, <code class="language-plaintext highlighter-rouge">High</code>, and <code class="language-plaintext highlighter-rouge">Critical</code>.</p>
-
-<p>Our GitHub advisories may include CVSS scores for reference, but we do not rely on CVSS as the primary basis for grading vulnerabilities. 
-In our view, CVSS does not adequately capture all the factors and context involved in assessing real-world impact.</p>
-
-<p>A rough guideline for how we classify security issues:</p>
-
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">Low</code>: read access to data that should not be accessible</li>
-  <li><code class="language-plaintext highlighter-rouge">Medium</code>: write access to data that should not be accessible (e.g. XSS, CSRF)</li>
-  <li><code class="language-plaintext highlighter-rouge">High</code>: permission escalation to admin level, escaping sandboxes, reading filesystem contents</li>
-  <li><code class="language-plaintext highlighter-rouge">Critical</code>: system manipulation, passing authentication flows</li>
-</ul>
-
-<p>We take additional details into account beyond this list. Each advisory is rated as a whole, and we
-particularly consider the permission level required for exploitation.</p>
-
-<p>For example: any issue that requires direct filesystem access or a <strong>System-Admin</strong> account to exploit is unlikely to be
-rated higher than <code class="language-plaintext highlighter-rouge">Medium</code>, as these preconditions significantly limit the realistic attack surface:</p>
-<ul>
-  <li>The <strong>System-Admin</strong> role is the Kimai equivalent of a <strong>root</strong> account and can easily delete all data in the system.</li>
-  <li>Users who already have filesystem access to the server have a variety of options to manipulate the system and do not need Kimai for that.</li>
-</ul>
-
-<p>Each of the following pre-conditions will lower the severity level:</p>
-<ul>
-  <li>requires filesystem access of some kind (e.g. hosting a HTML page on the same subdomain for an automated <code class="language-plaintext highlighter-rouge">POST</code> request)</li>
-  <li>the assumption of the <em>mysterious legacy browser</em> that does not support the <code class="language-plaintext highlighter-rouge">samesite</code> cookie setting <code class="language-plaintext highlighter-rouge">lax</code></li>
-  <li>requirement that the attacker is a <strong>System-Admin</strong></li>
-</ul>
+<p>To report a vulnerability or learn how we handle reports, read our <a href="/documentation/bughunter.html">Security policy</a>.</p>
 
 <h2 id="published-vulnerabilities">Published vulnerabilities</h2>
-
-<p>You can subscribe to all advisories via <a href="/security.xml">Atom RSS Feed</a>.</p>
 
 <ul>
   <li>2026-12-17:   <a href="/en/security/ghsa-9xx6-358f-qf46">Stolen “Remember me” cookie allowed to use management API features</a></li>
@@ -576,7 +527,7 @@ rated higher than <code class="language-plaintext highlighter-rouge">Medium</cod
             
                 <aside class="side-nav side-nav-end d-none d-xxl-block docs-toc pe-0">
                     <h3 class="fs-lg mt-2">Jump to</h3>
-                    <ul class="nav" id="jumpToNav"><li class="nav-item"><a href="#severity-levels" class="nav-link">Severity levels</a></li><li class="nav-item"><a href="#published-vulnerabilities" class="nav-link">Published vulnerabilities</a></li></ul>
+                    <ul class="nav" id="jumpToNav"><li class="nav-item"><a href="#published-vulnerabilities" class="nav-link">Published vulnerabilities</a></li></ul>
                     
                 </aside>
             
