@@ -281,7 +281,6 @@
     </li>
 </ol>
 
-
 <h2>Affected versions</h2>
 
 <ul>
@@ -290,12 +289,32 @@
 <li>Severity: <strong>Low</strong></li>
 
 <li>
+    Weakness:
+    
+    
+        
+        <a href="https://cwe.mitre.org/data/definitions/862.html" target="_blank">CWE-862</a>, 
+    
+        
+        <a href="https://cwe.mitre.org/data/definitions/863.html" target="_blank">CWE-863</a>
+    
+</li>
+
+
+<li>
 
     CVE ID: <i>Requested, pending assignment</i>
 
 </li>
 
 </ul>
+
+
+<h2>TLDR;</h2>
+
+<p>Users could skip a password change that an administrator had required, and keep using their old password.</p>
+
+
 
 <h2>Description</h2>
 
@@ -321,9 +340,31 @@ After the update, require the password change again if you need to be sure, beca
 
 <p>Users should update to <code class="language-plaintext">2.70.0</code> or newer.</p>
 
+
+<p>
+    Patch available in
+    
+    
+        
+        <a href="https://github.com/kimai/kimai/pull/6240" target="_blank">#6240</a>, 
+    
+        
+        <a href="https://github.com/kimai/kimai/pull/6257" target="_blank">#6257</a>
+    
+</p>
+
+
+
+
+
+
+
+
+
 <h2>Credits</h2>
 
 <ul>
+    
     <li>
         Reported by:
         
@@ -332,6 +373,8 @@ After the update, require the password change again if you need to be sure, beca
         
         
     </li>
+    
+    
     <li>
         Patched by:
         
@@ -339,7 +382,9 @@ After the update, require the password change again if you need to be sure, beca
             kevinpapst
         
     </li>
+    
 </ul>
+
 
 
 
