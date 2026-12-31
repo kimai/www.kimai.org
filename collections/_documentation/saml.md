@@ -62,7 +62,7 @@ kimai:
             # only set baseurl, if auto-detection doesn't work
             #baseurl: ''
             strict: true
-            debug: true
+            debug: false
             security:
                 nameIdEncrypted: false
                 authnRequestsSigned: false
@@ -71,7 +71,7 @@ kimai:
                 wantMessagesSigned: false
                 wantAssertionsSigned: false
                 wantNameIdEncrypted: false
-                requestedAuthnContext: true
+                requestedAuthnContext: false
                 signMetadata: false
                 wantXMLValidation: true
                 signatureAlgorithm: 'http://www.w3.org/2001/04/xmldsig-more#rsa-sha256'
