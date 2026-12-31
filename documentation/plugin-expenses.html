@@ -910,6 +910,13 @@ This would find all entries with the custom field <code class="language-plaintex
   <li>can only be seen by users who own the <code class="language-plaintext highlighter-rouge">view_other_timesheet</code></li>
   <li>users that own the <code class="language-plaintext highlighter-rouge">view_expense</code> permission but NOT <code class="language-plaintext highlighter-rouge">view_other_timesheet</code> will only see own expenses</li>
   <li>the visible data for non-admin users (permission <code class="language-plaintext highlighter-rouge">view_all_data</code>) is limited by team assignments</li>
+  <li>if the owner of an expense is in a team, only the teamleads of that team and users who own the <code class="language-plaintext highlighter-rouge">view_all_data</code> permission can open, edit, duplicate or delete it</li>
+</ul>
+
+<p>Exported expenses are locked, for example after you saved an invoice:</p>
+<ul>
+  <li>only users who own the <code class="language-plaintext highlighter-rouge">edit_exported_expense</code> permission can edit, duplicate or delete them</li>
+  <li>this applies to the web interface and the API</li>
 </ul>
 
 <table class="table permissions">

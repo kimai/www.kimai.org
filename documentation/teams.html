@@ -738,7 +738,7 @@ please read the <a href="/documentation/permissions.html">permissions documentat
 <ul>
   <li><code class="language-plaintext highlighter-rouge">System-Admin</code> - can see and manage all content and use all administrative functions.</li>
   <li><code class="language-plaintext highlighter-rouge">Administrator</code> - can see and manage all content, but access to system specific settings and contents (like users) are limited.</li>
-  <li><code class="language-plaintext highlighter-rouge">Teamlead</code> - can see all contents that are not restricted by a team and all contents assigned to their teams. This includes <a href="#timesheets-of-users-without-a-team">timesheets of users without a team</a>. Team specific contents can be managed for all teams where this user is the <code class="language-plaintext highlighter-rouge">Teamlead</code>.</li>
+  <li><code class="language-plaintext highlighter-rouge">Teamlead</code> - can see all contents that are not restricted by a team and all contents assigned to their teams. This includes <a href="#timesheets-of-users-without-a-team">timesheets of regular users without a team</a>. Team specific contents can be managed for all teams where this user is the <code class="language-plaintext highlighter-rouge">Teamlead</code>.</li>
   <li><code class="language-plaintext highlighter-rouge">User</code> - can see all contents that are not restricted by a team and all contents assigned to their teams. Timesheets of other users are not included.</li>
 </ul>
 
@@ -759,25 +759,25 @@ please read the <a href="/documentation/permissions.html">permissions documentat
 
 <h3 id="timesheets-of-users-without-a-team">Timesheets of users without a team</h3>
 
-<p>Timesheets are protected by teams, not by the role of their owner. 
-If a user is not a member of any team, their timesheets are not restricted.</p>
+<p>You can use Kimai without any team. If a regular user is not a member of any team, their timesheets are not restricted: 
+everyone with the matching permission for timesheets of other users (e.g. <code class="language-plaintext highlighter-rouge">view_other_timesheet</code>, <code class="language-plaintext highlighter-rouge">edit_other_timesheet</code> or <code class="language-plaintext highlighter-rouge">delete_other_timesheet</code>) can access these records. 
+By default, these are the roles <code class="language-plaintext highlighter-rouge">Teamlead</code>, <code class="language-plaintext highlighter-rouge">Administrator</code> and <code class="language-plaintext highlighter-rouge">System-Admin</code>. This is intended.</p>
 
-<p>Everyone with the matching permission for timesheets of other users (e.g. <code class="language-plaintext highlighter-rouge">view_other_timesheet</code>, <code class="language-plaintext highlighter-rouge">edit_other_timesheet</code> or <code class="language-plaintext highlighter-rouge">delete_other_timesheet</code>) can access these records. 
-By default, these are the roles <code class="language-plaintext highlighter-rouge">Teamlead</code>, <code class="language-plaintext highlighter-rouge">Administrator</code> and <code class="language-plaintext highlighter-rouge">System-Admin</code>.</p>
-
-<p>This is intended and applies to all timesheet owners, no matter which role they have. 
-A <code class="language-plaintext highlighter-rouge">Teamlead</code> can also access the timesheets of an <code class="language-plaintext highlighter-rouge">Administrator</code>, a <code class="language-plaintext highlighter-rouge">System-Admin</code> or a system account, if the owner is not a member of any team.</p>
+<p>The timesheets of privileged users are protected, even if they are not a member of any team. 
+This applies to users with the role <code class="language-plaintext highlighter-rouge">Teamlead</code>, <code class="language-plaintext highlighter-rouge">Administrator</code> or <code class="language-plaintext highlighter-rouge">System-Admin</code> and to system accounts. 
+Their timesheets can only be accessed by the owner and by users who can see all data (by default <code class="language-plaintext highlighter-rouge">Administrator</code> and <code class="language-plaintext highlighter-rouge">System-Admin</code>).</p>
 
 <p>Good to know:</p>
 
 <ul>
-  <li>These records do not show up in the timesheet listing of a <code class="language-plaintext highlighter-rouge">Teamlead</code>, but they can be opened directly and via the API</li>
+  <li>Timesheets of users without a team do not show up in the timesheet listing of a <code class="language-plaintext highlighter-rouge">Teamlead</code>, but the ones of regular users can be opened directly and via the API</li>
+  <li>Users with a custom role are treated like regular users, unless they also have one of the privileged roles</li>
   <li>If the customer, project or activity is assigned to a team, the <code class="language-plaintext highlighter-rouge">Teamlead</code> must be a member of that team as well</li>
-  <li>This rule is only about timesheets: it does not give access to the user account of the owner</li>
+  <li>If the owner is a member of a team, the team leads of that team can access their timesheets, no matter which role the owner has</li>
 </ul>
 
 <div class="alert alert-info d-flex" role="alert"><i class="bx bx-message-rounded-detail lead me-3"></i>
-<p>Do you want to protect the timesheets of a user? Add them to a team: then only the team leads of that team, and users who can see all data, have access to their timesheets.</p>
+<p>Do you want to protect the timesheets of a regular user? Add them to a team: then only the team leads of that team, and users who can see all data, have access to their timesheets.</p>
 </div>
 
 <h2 id="create-a-team">Create a team</h2>
