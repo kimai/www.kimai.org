@@ -116,6 +116,15 @@ you can contact me, [I offer paid setup support]({% link _pages/{{ page.lang }}/
 
 ## Installation FAQ
 
+### Error: Allowed memory size exhausted
+
+This is a common problem on shared hosts. You can experience this when running the `composer` or `kimai:install` commands.
+
+There are different solutions, all involve prefixing the command with a flag to increase the available memory:
+
+- `COMPOSER_MEMORY_LIMIT=-1 composer install {{ site.kimai_v2_composer_flags }}`
+- `php -d memory_limit=-1 bin/console kimai:install -n`
+
 ### Column 'TABLE_NAME' in where clause is ambiguous
 
 An error like this might occur when you have a misconfigured `serverVersion` in your `DATABASE_URL`:
