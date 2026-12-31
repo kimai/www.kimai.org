@@ -40,17 +40,17 @@ As Kimai grew, so did the workload: more requests, more customers, more responsi
 
 **For Kimai Cloud customers:** On January 1, 2027, Kimai GmbH becomes the operator of Kimai Cloud and your contract partner.
 That means your existing contracts need to be updated.
-You can preview the contracts that take effect on that date here:
+You can read the contracts that take effect on that date here:
 
-- [Terms of service]({% link _pages/en/terms-cloud-upcoming.md %})
-- [Privacy policy]({% link _pages/en/privacy-policy-upcoming.md %})
-- [Data processing agreement]({% link _pages/en/terms-gdpr-upcoming.md %})
+- [Terms of service]({% link _pages/en/terms-cloud.md %})
+- [Privacy policy]({% link _pages/en/privacy-policy.md %})
+- [Data processing agreement]({% link _pages/en/terms-gdpr.md %})
 
 **For Kimai On-Premise:** On January 1, 2027, Kimai GmbH becomes the operator of the website and your contract partner for plugin purchases.
-You can preview these changes, too:
+You can read these changes, too:
 
-- [Site notice]({% link _pages/en/site-notice-upcoming.md %})
-- [Plugin license]({% link _pages/en/terms-plugins-upcoming.md %})
+- [Site notice]({% link _pages/en/site-notice.md %})
+- [Plugin license]({% link _pages/en/terms-plugins.md %})
 
 ### What stays the same?
 
