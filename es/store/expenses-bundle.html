@@ -537,7 +537,7 @@
 <div class="card-body d-flex align-items-start p-3">
 <div class="d-flex flex-column align-items-center justify-content-center flex-shrink-0 border rounded-3 me-3 px-2 py-1" style="min-width: 4rem;" title="Votes">
 <i class="bx bx-chevron-up fs-4 lh-1 text-primary"></i>
-<span class="fw-bold text-body">3</span>
+<span class="fw-bold text-body">4</span>
 </div>
 <div class="flex-grow-1">
 <div class="d-flex flex-wrap align-items-center mb-1">
@@ -556,6 +556,18 @@
 <h3 class="h6 mb-0 me-2">Export templates for expenses with selectable data columns</h3>
 <span class="badge bg-secondary text-body fs-xs">Open</span>
 </div><p class="fs-sm text-muted mb-0">What are you trying to do and what is missing or difficult? I would like to have the same export possibilities in expenses as in time tracking. Specifically I would like to be able to...</p></div>
+</div>
+</a><a href="https://roadmap.kimai.org/posts/254/expenses-allow-auto-update-cost-field-with-category-change" class="card card-hover shadow-sm mb-3 text-decoration-none" target="_blank" rel="noopener">
+<div class="card-body d-flex align-items-start p-3">
+<div class="d-flex flex-column align-items-center justify-content-center flex-shrink-0 border rounded-3 me-3 px-2 py-1" style="min-width: 4rem;" title="Votes">
+<i class="bx bx-chevron-up fs-4 lh-1 text-primary"></i>
+<span class="fw-bold text-body">1</span>
+</div>
+<div class="flex-grow-1">
+<div class="d-flex flex-wrap align-items-center mb-1">
+<h3 class="h6 mb-0 me-2">Expenses | Allow Auto-Update cost field with category change</h3>
+<span class="badge bg-secondary text-body fs-xs">Open</span>
+</div><p class="fs-sm text-muted mb-0">What are you trying to do and what is missing or difficult? Currently, when editing an expense entry to fix an incorrect category selection, the cost field retains its old value. To trigger the correct...</p></div>
 </div>
 </a><a href="https://roadmap.kimai.org/posts/251/charges-without-vat-in-an-invoice-with-vat" class="card card-hover shadow-sm mb-3 text-decoration-none" target="_blank" rel="noopener">
 <div class="card-body d-flex align-items-start p-3">
@@ -592,18 +604,6 @@
 <h3 class="h6 mb-0 me-2">Expenses: add internal rate for expenses = distinguish between billed and internal costs</h3>
 <span class="badge bg-secondary text-body fs-xs">Open</span>
 </div><p class="fs-sm text-muted mb-0">Kimai distinguishes between hourly rates and internal rates to calculate the revenues. Expenses should also have billed and internal rates. This would make the calculation of revenues more accurate. Original GitHub issue #107 (Number of...</p></div>
-</div>
-</a><a href="https://roadmap.kimai.org/posts/227/budget-overview-with-only-total-of-billable-hourly-rates-and-total-of-billable-expenses" class="card card-hover shadow-sm mb-3 text-decoration-none" target="_blank" rel="noopener">
-<div class="card-body d-flex align-items-start p-3">
-<div class="d-flex flex-column align-items-center justify-content-center flex-shrink-0 border rounded-3 me-3 px-2 py-1" style="min-width: 4rem;" title="Votes">
-<i class="bx bx-chevron-up fs-4 lh-1 text-primary"></i>
-<span class="fw-bold text-body">1</span>
-</div>
-<div class="flex-grow-1">
-<div class="d-flex flex-wrap align-items-center mb-1">
-<h3 class="h6 mb-0 me-2">Budget overview with only total of billable hourly rates and total of billable expenses</h3>
-<span class="badge bg-secondary text-body fs-xs">Open</span>
-</div><p class="fs-sm text-muted mb-0">A simple project budget overview would be very helpful to us: Budget Total of billable hours Total of expenses % used (€… are still open) Original GitHub issue #106 (Number of comments: 0)</p></div>
 </div>
 </a><a href="https://roadmap.kimai.org/posts/226/dashboard-new-widgets-for-expenses" class="card card-hover shadow-sm mb-3 text-decoration-none" target="_blank" rel="noopener">
 <div class="card-body d-flex align-items-start p-3">
@@ -787,7 +787,27 @@ then either the directory has a wrong name (must be <strong>var/plugins/Expenses
                 <div class="tab-pane fade" id="store-changelog" role="tabpanel">
                     <h2 id="compatibility">Registro de cambios</h2>
                     
-                    <p><strong>Version 2.29.0</strong></p>
+                    <p><strong>Version 2.31.0</strong></p>
+
+<p>Compatibility: requires minimum Kimai 2.72.0</p>
+
+<ul>
+  <li>API: internal custom-fields cannot be changed and unknown custom-fields return a 404</li>
+  <li>Creating an expense from a timesheet, project or activity requires access to it</li>
+  <li>Unify permission checks, so API behaves like the Web UI</li>
+  <li>Add <code class="language-plaintext highlighter-rouge">export_expense</code> permission check for the XLSX export</li>
+</ul>
+
+<p><strong>Version 2.30.0</strong></p>
+
+<p>Compatibility: requires minimum Kimai 2.72.0</p>
+
+<ul>
+  <li>Fix API error 500 when an expense is submitted with empty date, project, category or amount</li>
+  <li>Drop PHP 8.2 support in CI</li>
+</ul>
+
+<p><strong>Version 2.29.0</strong></p>
 
 <p>Compatibility: requires minimum Kimai 2.72.0</p>
 

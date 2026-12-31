@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="msapplication-TileColor" content="#2d89ef">
+<meta name="theme-color" content="#4188c9">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="robots" content="index,follow">
+<link rel="apple-touch-icon" sizes="180x180" href="https://www.kimai.org/images/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.kimai.org/images/icon_32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.kimai.org/images/icon_16x16.png">
+<title>SAML – Kimai</title>
+<link type="application/atom+xml" rel="alternate" href="/en/feed.xml" title="Kimai Time-Tracking" />
+<meta property="og:locale" content="en">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SAML">
+<meta property="og:image" content="https://www.kimai.org/images/social-preview.webp">
+<meta property="og:description" content="How to use SAML identity provider with Kimai">
+<meta name="description" content="How to use SAML identity provider with Kimai">
+<link rel="canonical" href="https://www.kimai.org/documentation/saml.html" />
+<link rel="alternate" hreflang="en" href="https://www.kimai.org/documentation/1.14/saml.html">
+<link rel="alternate" hreflang="en" href="https://www.kimai.org/documentation/1.30.0/saml.html">
+<link rel="alternate" hreflang="en" href="https://www.kimai.org/documentation/2.78.0/saml.html">
+<link href="/assets/build/main.css?v19" rel="stylesheet" />
+
+</head>
+<body class="">
+
+
+
+
+
+
+
+
+
+
+
+<header class="header navbar navbar-expand bg-light border-bottom border-light shadow position-sticky top-0" style="z-index: 40" data-scroll-header>
+    <div class="container-fluid pe-lg-4">
+        <div class="d-flex align-items-center">
+            <a href="/" class="navbar-brand flex-shrink-0 py-1 py-lg-2">
+                <img src="/images/apple-touch-icon.png" width="32" alt="Kimai logo" class="me-2">
+                Kimai Docs
+            </a>
+            <span class="badge bg-warning">On-Premise</span>
+        </div>
+        <div class="docs-header-nav d-flex align-items-center w-100" style="padding-left: 6.75rem;">
+            <ul class="docs-primary-nav navbar-nav d-none d-lg-flex">
+                
+                    
+                    
+                    <li class="nav-item">
+                        <a href="/documentation/chapter-manual.html" class="nav-link ">
+                            User manual
+                        </a>
+                    </li>
+                
+                    
+                    
+                    <li class="nav-item">
+                        <a href="/documentation/cloud.html" class="nav-link ">
+                            Cloud
+                        </a>
+                    </li>
+                
+                    
+                    
+                    <li class="nav-item">
+                        <a href="/documentation/chapter-on-premise.html" class="nav-link  active">
+                            Self hosting
+                        </a>
+                    </li>
+                
+                    
+                    
+                    <li class="nav-item">
+                        <a href="/documentation/chapter-developer.html" class="nav-link ">
+                            Developer
+                        </a>
+                    </li>
+                
+            </ul>
+            <div class="docs-toolbar d-none d-xl-flex" data-pagefind-ignore="all">
+                <div class="docs-search-panel" data-doc-search>
+                    <label class="form-label visually-hidden" for="documentation-search">Search documentation</label>
+                    <input
+                        id="documentation-search"
+                        class="form-control"
+                        type="search"
+                        autocomplete="off"
+                        spellcheck="false"
+                        placeholder="Search the documentation"
+                        aria-describedby="documentation-search-status"
+                        data-doc-search-input
+                    >
+                    <div
+                        id="documentation-search-results"
+                        class="docs-search-results card border-0 shadow-sm"
+                        role="listbox"
+                        aria-label="Documentation search results"
+                        data-doc-search-results
+                    ></div>
+                    <div id="documentation-search-status" class="visually-hidden" aria-live="polite" data-doc-search-status></div>
+                </div>
+            </div>
+            <button type="button" class="navbar-toggler d-block d-lg-none ms-auto me-4" data-bs-toggle="offcanvas" data-bs-target="#componentsNav" aria-controls="componentsNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<aside class="bg-dark">
+    <div id="componentsNav" class="bg-dark offcanvas-lg offcanvas-start d-flex flex-column position-fixed top-0 start-0 vh-100" style="width: 19rem; z-index: 1045;">
+        <div class="offcanvas-header d-none d-lg-flex justify-content-start">
+            <a href="/" class="navbar-brand d-none d-lg-flex py-0">
+                <img src="/images/apple-touch-icon.png" width="26" alt="Kimai logo" class="me-3">
+                Kimai Docs
+            </a>
+        </div>
+        <div class="offcanvas-header d-block d-lg-none border-bottom">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h5 class="d-lg-none mb-0">Menu</h5>
+                <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#componentsNav" aria-label="Close"></button>
+            </div>
+            <div class="list-group list-group-flush mx-n4">
+                
+                    
+                    
+                    <a href="/documentation/chapter-manual.html" class="list-group-item list-group-item-action d-flex align-items-center border-0 py-1 px-4">
+                        <i class="bx bx-book opacity-70 me-1"></i>
+                        User manual
+                    </a>
+                
+                    
+                    
+                    <a href="/documentation/cloud.html" class="list-group-item list-group-item-action d-flex align-items-center border-0 py-1 px-4">
+                        <i class="bx bx-cloud opacity-70 me-1"></i>
+                        Cloud
+                    </a>
+                
+                    
+                    
+                    <a href="/documentation/chapter-on-premise.html" class="list-group-item list-group-item-action d-flex align-items-center border-0 py-1 px-4">
+                        <i class="bx bx-server opacity-70 me-1"></i>
+                        Self hosting
+                    </a>
+                
+                    
+                    
+                    <a href="/documentation/chapter-developer.html" class="list-group-item list-group-item-action d-flex align-items-center border-0 py-1 px-4">
+                        <i class="bx bx-code-alt opacity-70 me-1"></i>
+                        Developer
+                    </a>
+                
+            </div>
+        </div>
+        <div class="offcanvas-body overflow-scroll w-100 p-4">
+            <div class="h-auto docsnavi">
+                
+                    
+                    
+                    
+                    
+                    <p class="fs-sm mb-1 text-uppercase text-muted fw-semibold ps-3">Cloud setups</p>
+                    <div class="list-group list-group-flush mb-4 me-n4">
+                        
+                        
+                            
+                            
+                            <a href="/documentation/hosting-hetzner-cloud.html" class="list-group-item list-group-item-action border-0 " id="docnavi-hosting-hetzner-cloud">
+                                
+                                Hetzner Cloud
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/hosting-digital-ocean.html" class="list-group-item list-group-item-action border-0 " id="docnavi-hosting-digital-ocean">
+                                
+                                DigitalOcean
+                                
+                            </a>
+                        
+                    
+                    </div>
+                    
+                    
+                    
+                    <p class="fs-sm mb-1 text-uppercase text-muted fw-semibold ps-3">Using Docker</p>
+                    <div class="list-group list-group-flush mb-4 me-n4">
+                        
+                        
+                            
+                            
+                            <a href="/documentation/docker.html" class="list-group-item list-group-item-action border-0 " id="docnavi-docker">
+                                
+                                Docker
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/docker-compose.html" class="list-group-item list-group-item-action border-0 " id="docnavi-docker-compose">
+                                
+                                Docker Compose
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/kubernetes.html" class="list-group-item list-group-item-action border-0 " id="docnavi-kubernetes">
+                                
+                                Kubernetes
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/building-docker.html" class="list-group-item list-group-item-action border-0 " id="docnavi-building-docker">
+                                
+                                Build your image
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/docker-troubleshooting.html" class="list-group-item list-group-item-action border-0 " id="docnavi-docker-troubleshooting">
+                                
+                                Troubleshooting
+                                
+                            </a>
+                        
+                    
+                    </div>
+                    
+                    
+                    
+                    <p class="fs-sm mb-1 text-uppercase text-muted fw-semibold ps-3">Setup with SSH</p>
+                    <div class="list-group list-group-flush mb-4 me-n4">
+                        
+                        
+                            
+                            
+                            <a href="/documentation/installation.html" class="list-group-item list-group-item-action border-0 " id="docnavi-installation">
+                                
+                                Installation
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/updates.html" class="list-group-item list-group-item-action border-0 " id="docnavi-updates">
+                                
+                                Updates
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/cache.html" class="list-group-item list-group-item-action border-0 " id="docnavi-cache">
+                                
+                                Reloading cache
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/plugin-management.html" class="list-group-item list-group-item-action border-0 " id="docnavi-plugin-management">
+                                
+                                Plugins
+                                
+                            </a>
+                        
+                    
+                    </div>
+                    
+                    
+                    
+                    <p class="fs-sm mb-1 text-uppercase text-muted fw-semibold ps-3">Other setups</p>
+                    <div class="list-group list-group-flush mb-4 me-n4">
+                        
+                        
+                            
+                            
+                            <a href="/documentation/fresh-ubuntu-22.html" class="list-group-item list-group-item-action border-0 " id="docnavi-fresh-ubuntu-22">
+                                
+                                Ubuntu 22.04
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/webserver-configuration.html" class="list-group-item list-group-item-action border-0 " id="docnavi-webserver-configuration">
+                                
+                                Webserver & Proxy
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/synology.html" class="list-group-item list-group-item-action border-0 " id="docnavi-synology">
+                                
+                                Synology NAS
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/shared-hosting.html" class="list-group-item list-group-item-action border-0 " id="docnavi-shared-hosting">
+                                
+                                Shared hosting
+                                
+                            </a>
+                        
+                    
+                    </div>
+                    
+                    
+                    
+                    <p class="fs-sm mb-1 text-uppercase text-muted fw-semibold ps-3">DevOps</p>
+                    <div class="list-group list-group-flush mb-4 me-n4">
+                        
+                        
+                            
+                            
+                            <a href="/documentation/backups.html" class="list-group-item list-group-item-action border-0 " id="docnavi-backups">
+                                
+                                Backups
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/local-yaml.html" class="list-group-item list-group-item-action border-0 " id="docnavi-local-yaml">
+                                
+                                Configuration files
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/emails.html" class="list-group-item list-group-item-action border-0 " id="docnavi-emails">
+                                
+                                Emails
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/logging.html" class="list-group-item list-group-item-action border-0 " id="docnavi-logging">
+                                
+                                Logging
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/commands.html" class="list-group-item list-group-item-action border-0 " id="docnavi-commands">
+                                
+                                Commands
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/faq-onpremise.html" class="list-group-item list-group-item-action border-0 " id="docnavi-faq-onpremise">
+                                
+                                FAQ
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/migration-v1.html" class="list-group-item list-group-item-action border-0 " id="docnavi-migration-v1">
+                                
+                                Migrate from Kimai v1
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/versions.html" class="list-group-item list-group-item-action border-0 " id="docnavi-versions">
+                                
+                                Kimai versions
+                                
+                            </a>
+                        
+                    
+                    </div>
+                    
+                    
+                    
+                    <p class="fs-sm mb-1 text-uppercase text-muted fw-semibold ps-3">Authenticator</p>
+                    <div class="list-group list-group-flush mb-4 me-n4">
+                        
+                        
+                            
+                            
+                            <a href="/documentation/ldap.html" class="list-group-item list-group-item-action border-0 " id="docnavi-ldap">
+                                
+                                LDAP
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/saml.html" class="list-group-item list-group-item-action border-0  active" id="docnavi-saml">
+                                
+                                SAML
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/saml-azure.html" class="list-group-item list-group-item-action border-0 " id="docnavi-saml-azure">
+                                
+                                Azure SAML
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/saml-google.html" class="list-group-item list-group-item-action border-0 " id="docnavi-saml-google">
+                                
+                                Google SAML
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/saml-keycloak.html" class="list-group-item list-group-item-action border-0 " id="docnavi-saml-keycloak">
+                                
+                                Keycloak SAML
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/saml-authentik.html" class="list-group-item list-group-item-action border-0 " id="docnavi-saml-authentik">
+                                
+                                Authentik SAML
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/saml-adfs.html" class="list-group-item list-group-item-action border-0 " id="docnavi-saml-adfs">
+                                
+                                Microsoft ADFS
+                                
+                            </a>
+                        
+                    
+                    </div>
+                    
+                    
+                    
+                    <p class="fs-sm mb-1 text-uppercase text-muted fw-semibold ps-3">Plugins</p>
+                    <div class="list-group list-group-flush mb-4 me-n4">
+                        
+                        
+                            
+                            
+                            <a href="/documentation/plugin-faq.html" class="list-group-item list-group-item-action border-0 " id="docnavi-plugin-faq">
+                                
+                                FAQ - Downloads, Subscriptions, and Refunds
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/lemonsqueezy.html" class="list-group-item list-group-item-action border-0 " id="docnavi-lemonsqueezy">
+                                
+                                LemonSqueezy Invoices
+                                
+                            </a>
+                        
+                    
+                        
+                            
+                            
+                            <a href="/documentation/plugin-contract.html" class="list-group-item list-group-item-action border-0 " id="docnavi-plugin-contract">
+                                
+                                Working contract
+                                
+                            </a>
+                        
+                    
+                    </div>
+                    
+                    <div class="list-group list-group-flush pb-3 mb-4 mx-n4">
+                
+                    <a href="/en/" class="list-group-item list-group-item-action border-0 py-1 fs-sm px-4">Kimai Home</a>
+                    <a href="/en/site-notice.html" class="list-group-item list-group-item-action border-0 py-1 fs-sm px-4">Site notice</a>
+                    <a href="/en/privacy-policy.html" class="list-group-item list-group-item-action border-0 py-1 fs-sm px-4">Privacy policy</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</aside>
+<script>
+    document.addEventListener("DOMContentLoaded", function(event) {
+        const dpm = document.getElementById('docnavi-saml');
+        if (dpm !== null) {
+            dpm.scrollIntoView({ behavior: "smooth", block: "end", inline: "nearest" });
+        }
+    });
+</script>
+<main class="docs-container">
+    <div class="container-fluid px-xxl-3 px-lg-2 pt-4 pt-lg-5 pb-2 pb-lg-4">
+        <div class="docs-layout">
+            <div class="docs-article">
+                <div class="d-sm-flex align-items-baseline justify-content-between ps-lg-2 ps-xxl-0 mt-2 mt-lg-0 mb-n3 gap-4">
+                    <div class="w-100">
+                        <div class="d-flex align-items-baseline justify-content-between gap-3 pb-1">
+                            <div class="d-flex align-items-baseline flex-wrap gap-2">
+                                <h1 class="mb-0" data-pagefind-meta="title" data-pagefind-weight="10.0">
+                                    SAML
+                                </h1>
+                                <div id="availability-pills" class="d-flex flex-shrink-0 gap-2">
+                                    
+                                    
+                                </div>
+                            </div>
+                            <div class="d-none d-lg-flex">
+                            
+
+
+
+    <div class="dropdown">
+        <a class="btn btn-outline-secondary btn-sm dropdown-toggle rounded-3 px-3" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            Latest
+        </a>
+        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuLink">
+            
+                
+                <a class="dropdown-item" href="/documentation/2.78.0/saml.html">Kimai 2.78.0</a>
+                
+                <a class="dropdown-item" href="/documentation/1.30.0/saml.html">Kimai 1.30.0</a>
+                
+                <a class="dropdown-item" href="/documentation/1.14/saml.html">Kimai 1.14</a>
+                
+                
+                <a class="dropdown-item" href="/documentation/saml.html">Latest (2.79.0)</a>
+            
+        </div>
+    </div>
+
+                            </div>
+                        </div>
+                        
+                        <p class="text-muted fs-lg mb-2" data-pagefind-meta="description">How to use SAML identity provider with Kimai</p>
+                        
+                    </div>
+                </div>
+
+                <div class="markdown py-5 ps-lg-2 ps-xxl-0">
+                    <div>
+                        
+                        <div id="documentation-content">
+                            
+<div class="alert alert-danger d-flex" role="alert"><i class="bx bx-info-circle lead me-3"></i>
+<p>You are viewing an older version of this documentation page. A newer version is available <a href="/documentation/saml.html">here</a>.</p>
+</div>
+
+<p>Kimai supports authentication via a SAML provider of your choice (for now it was tested with G Suite and MS Azure accounts).
+SAML users will be imported during the first login with their attributes and groups.</p>
+
+<h2 id="installation">Installation</h2>
+
+<p>In order to use the SAML authentication, you have to add the following configuration to your
+<a href="/documentation/local-yaml.html">local.yaml</a>
+and <a href="/documentation/cache.html">reload the cache</a> afterwards:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">kimai</span><span class="pi">:</span>
+    <span class="na">saml</span><span class="pi">:</span>
+        <span class="na">provider</span><span class="pi">:</span> <span class="s">google</span>
+        <span class="na">activate</span><span class="pi">:</span> <span class="kc">true</span>
+        <span class="na">title</span><span class="pi">:</span> <span class="s">Login with SAML</span>
+        <span class="na">mapping</span><span class="pi">:</span>
+            <span class="pi">-</span> <span class="pi">{</span> <span class="nv">saml</span><span class="pi">:</span> <span class="nv">$Email</span><span class="pi">,</span> <span class="nv">kimai</span><span class="pi">:</span> <span class="nv">email</span> <span class="pi">}</span>
+            <span class="pi">-</span> <span class="pi">{</span> <span class="nv">saml</span><span class="pi">:</span> <span class="nv">$FirstName $LastName</span><span class="pi">,</span> <span class="nv">kimai</span><span class="pi">:</span> <span class="nv">alias</span> <span class="pi">}</span>
+        <span class="na">roles</span><span class="pi">:</span>
+            <span class="na">resetOnLogin</span><span class="pi">:</span> <span class="kc">true</span>
+            <span class="na">attribute</span><span class="pi">:</span> <span class="s">Groups</span>
+            <span class="na">mapping</span><span class="pi">:</span>
+                <span class="c1"># Insert your role-mapping here (ROLE_USER is added automatically)</span>
+                <span class="pi">-</span> <span class="pi">{</span> <span class="nv">saml</span><span class="pi">:</span> <span class="nv">Admin</span><span class="pi">,</span> <span class="nv">kimai</span><span class="pi">:</span> <span class="nv">ROLE_SUPER_ADMIN</span> <span class="pi">}</span>
+                <span class="pi">-</span> <span class="pi">{</span> <span class="nv">saml</span><span class="pi">:</span> <span class="nv">Manager</span><span class="pi">,</span> <span class="nv">kimai</span><span class="pi">:</span> <span class="nv">ROLE_ADMIN</span> <span class="pi">}</span>
+                <span class="pi">-</span> <span class="pi">{</span> <span class="nv">saml</span><span class="pi">:</span> <span class="nv">Teamlead</span><span class="pi">,</span> <span class="nv">kimai</span><span class="pi">:</span> <span class="nv">ROLE_TEAMLEAD</span> <span class="pi">}</span>
+        <span class="na">connection</span><span class="pi">:</span>
+            <span class="na">idp</span><span class="pi">:</span>
+                <span class="na">entityId</span><span class="pi">:</span> <span class="s1">'</span><span class="s">https://accounts.google.com/o/saml2?idpid=your-google-id'</span>
+                <span class="na">singleSignOnService</span><span class="pi">:</span>
+                    <span class="na">url</span><span class="pi">:</span> <span class="s1">'</span><span class="s">https://accounts.google.com/o/saml2/idp?idpid=your-google-id'</span>
+                    <span class="na">binding</span><span class="pi">:</span> <span class="s1">'</span><span class="s">urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect'</span>
+                <span class="c1">#singleLogoutService:</span>
+                <span class="c1">#    url: 'https://www.example.com/logout'</span>
+                <span class="c1">#    binding: 'urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect'</span>
+                <span class="na">x509cert</span><span class="pi">:</span> <span class="s1">'</span><span class="s">ADD</span><span class="nv"> </span><span class="s">YOUR</span><span class="nv"> </span><span class="s">MULTI-LINE</span><span class="nv"> </span><span class="s">CERTIFICATE</span><span class="nv"> </span><span class="s">CONTENT</span><span class="nv"> </span><span class="s">HERE</span>
+                           <span class="s">ADD</span><span class="nv"> </span><span class="s">YOUR</span><span class="nv"> </span><span class="s">MULTI-LINE</span><span class="nv"> </span><span class="s">CERTIFICATE</span><span class="nv"> </span><span class="s">CONTENT</span><span class="nv"> </span><span class="s">HERE</span>
+                           <span class="s">ADD</span><span class="nv"> </span><span class="s">YOUR</span><span class="nv"> </span><span class="s">MULTI-LINE</span><span class="nv"> </span><span class="s">CERTIFICATE</span><span class="nv"> </span><span class="s">CONTENT</span><span class="nv"> </span><span class="s">HERE</span>
+                           <span class="s">ADD</span><span class="nv"> </span><span class="s">YOUR</span><span class="nv"> </span><span class="s">MULTI-LINE</span><span class="nv"> </span><span class="s">CERTIFICATE</span><span class="nv"> </span><span class="s">CONTENT</span><span class="nv"> </span><span class="s">HERE</span>
+                           <span class="s">ADD</span><span class="nv"> </span><span class="s">YOUR</span><span class="nv"> </span><span class="s">MULTI-LINE</span><span class="nv"> </span><span class="s">CERTIFICATE</span><span class="nv"> </span><span class="s">CONTENT</span><span class="nv"> </span><span class="s">HERE'</span>
+            <span class="c1"># Your Kimai: replace https://www.example.com with your base URL</span>
+            <span class="na">sp</span><span class="pi">:</span>
+                <span class="na">entityId</span><span class="pi">:</span> <span class="s1">'</span><span class="s">https://www.example.com/auth/saml/metadata'</span>
+                <span class="na">assertionConsumerService</span><span class="pi">:</span>
+                    <span class="na">url</span><span class="pi">:</span> <span class="s1">'</span><span class="s">https://www.example.com/auth/saml/acs'</span>
+                    <span class="na">binding</span><span class="pi">:</span> <span class="s1">'</span><span class="s">urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST'</span>
+                <span class="na">singleLogoutService</span><span class="pi">:</span>
+                    <span class="na">url</span><span class="pi">:</span> <span class="s1">'</span><span class="s">https://www.example.com/auth/saml/logout'</span>
+                    <span class="na">binding</span><span class="pi">:</span> <span class="s1">'</span><span class="s">urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect'</span>
+                <span class="c1">#privateKey: ''</span>
+            <span class="c1"># only set baseurl, if auto-detection doesn't work</span>
+            <span class="c1">#baseurl: ''</span>
+            <span class="na">strict</span><span class="pi">:</span> <span class="kc">true</span>
+            <span class="na">debug</span><span class="pi">:</span> <span class="kc">false</span>
+            <span class="na">security</span><span class="pi">:</span>
+                <span class="na">nameIdEncrypted</span><span class="pi">:</span> <span class="kc">false</span>
+                <span class="na">authnRequestsSigned</span><span class="pi">:</span> <span class="kc">false</span>
+                <span class="na">logoutRequestSigned</span><span class="pi">:</span> <span class="kc">false</span>
+                <span class="na">logoutResponseSigned</span><span class="pi">:</span> <span class="kc">false</span>
+                <span class="na">wantMessagesSigned</span><span class="pi">:</span> <span class="kc">false</span>
+                <span class="na">wantAssertionsSigned</span><span class="pi">:</span> <span class="kc">false</span>
+                <span class="na">wantNameIdEncrypted</span><span class="pi">:</span> <span class="kc">false</span>
+                <span class="na">requestedAuthnContext</span><span class="pi">:</span> <span class="kc">false</span>
+                <span class="na">signMetadata</span><span class="pi">:</span> <span class="kc">false</span>
+                <span class="na">wantXMLValidation</span><span class="pi">:</span> <span class="kc">true</span>
+                <span class="na">signatureAlgorithm</span><span class="pi">:</span> <span class="s1">'</span><span class="s">http://www.w3.org/2001/04/xmldsig-more#rsa-sha256'</span>
+                <span class="na">digestAlgorithm</span><span class="pi">:</span> <span class="s1">'</span><span class="s">http://www.w3.org/2001/04/xmlenc#sha256'</span>
+            <span class="na">contactPerson</span><span class="pi">:</span>
+                <span class="na">technical</span><span class="pi">:</span>
+                    <span class="na">givenName</span><span class="pi">:</span> <span class="s1">'</span><span class="s">Kimai</span><span class="nv"> </span><span class="s">Admin'</span>
+                    <span class="na">emailAddress</span><span class="pi">:</span> <span class="s1">'</span><span class="s">admin@example.com'</span>
+                <span class="na">support</span><span class="pi">:</span>
+                    <span class="na">givenName</span><span class="pi">:</span> <span class="s1">'</span><span class="s">Kimai</span><span class="nv"> </span><span class="s">Support'</span>
+                    <span class="na">emailAddress</span><span class="pi">:</span> <span class="s1">'</span><span class="s">support@example.com'</span>
+            <span class="na">organization</span><span class="pi">:</span>
+                <span class="na">en</span><span class="pi">:</span>
+                    <span class="na">name</span><span class="pi">:</span> <span class="s1">'</span><span class="s">Kimai'</span>
+                    <span class="na">displayname</span><span class="pi">:</span> <span class="s1">'</span><span class="s">Kimai'</span>
+                    <span class="na">url</span><span class="pi">:</span> <span class="s1">'</span><span class="s">https://www.example.com'</span>
+</code></pre></div></div>
+
+<p>More information about the connection configs can be used in the <a href="https://github.com/onelogin/php-saml#how-it-works">onelogin/php-saml</a> library, which is used internally for the SAML connections.</p>
+
+<h2 id="configuration-details">Configuration details</h2>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">kimai</span><span class="pi">:</span>
+    <span class="na">saml</span><span class="pi">:</span>
+        <span class="na">provider</span><span class="pi">:</span> <span class="s">google</span>
+        <span class="na">activate</span><span class="pi">:</span> <span class="kc">true</span>
+        <span class="na">title</span><span class="pi">:</span> <span class="s">Login with SAML</span>
+        <span class="c1"># usernameAttribute: NameID</span>
+        <span class="na">mapping</span><span class="pi">:</span>
+            <span class="pi">-</span> <span class="pi">{</span> <span class="nv">saml</span><span class="pi">:</span> <span class="nv">$Email</span><span class="pi">,</span> <span class="nv">kimai</span><span class="pi">:</span> <span class="nv">email</span> <span class="pi">}</span>
+            <span class="pi">-</span> <span class="pi">{</span> <span class="nv">saml</span><span class="pi">:</span> <span class="nv">$FirstName $LastName</span><span class="pi">,</span> <span class="nv">kimai</span><span class="pi">:</span> <span class="nv">alias</span> <span class="pi">}</span>
+            <span class="pi">-</span> <span class="pi">{</span> <span class="nv">saml</span><span class="pi">:</span> <span class="nv">SAML User</span><span class="pi">,</span> <span class="nv">kimai</span><span class="pi">:</span> <span class="nv">title</span> <span class="pi">}</span>
+        <span class="na">roles</span><span class="pi">:</span>
+            <span class="na">resetOnLogin</span><span class="pi">:</span> <span class="kc">true</span>
+            <span class="na">attribute</span><span class="pi">:</span> <span class="s">Roles</span>
+            <span class="na">mapping</span><span class="pi">:</span>
+                <span class="pi">-</span> <span class="pi">{</span> <span class="nv">saml</span><span class="pi">:</span> <span class="nv">Admin</span><span class="pi">,</span> <span class="nv">kimai</span><span class="pi">:</span> <span class="nv">ROLE_ADMIN</span> <span class="pi">}</span>
+                <span class="pi">-</span> <span class="pi">{</span> <span class="nv">saml</span><span class="pi">:</span> <span class="nv">Manager</span><span class="pi">,</span> <span class="nv">kimai</span><span class="pi">:</span> <span class="nv">ROLE_TEAMLEAD</span> <span class="pi">}</span>
+        <span class="na">connection</span><span class="pi">:</span>
+            <span class="na">cleanupLongRelayState</span><span class="pi">:</span> <span class="kc">false</span>
+</code></pre></div></div>
+
+<p>A brief description of the available fields:</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">activate</code> (bool) activates the SAML authentication flow</li>
+  <li><code class="language-plaintext highlighter-rouge">provider</code> (string) this is a free string, whose ONLY use-case is to show an icon: you have to define a name from the <a href="https://fontawesome.com/v5/search?o=r&amp;m=free&amp;f=brands">fontawesome brand icons</a>, e.g. <code class="language-plaintext highlighter-rouge">microsoft</code>, <code class="language-plaintext highlighter-rouge">google</code>, <code class="language-plaintext highlighter-rouge">aws</code>)</li>
+  <li><code class="language-plaintext highlighter-rouge">title</code> (string) the name of the Login button in the authentication screen</li>
+  <li><code class="language-plaintext highlighter-rouge">mapping</code> (array) an array of attributes that will be synced with Kimai:
+    <ul>
+      <li>The <code class="language-plaintext highlighter-rouge">kimai</code> value can be one of the following: <code class="language-plaintext highlighter-rouge">email</code>, <code class="language-plaintext highlighter-rouge">alias</code>, <code class="language-plaintext highlighter-rouge">title</code>, <code class="language-plaintext highlighter-rouge">avatar</code>, <code class="language-plaintext highlighter-rouge">accountnumber</code>, <code class="language-plaintext highlighter-rouge">timezone</code></li>
+      <li>The <code class="language-plaintext highlighter-rouge">saml</code> key (<code class="language-plaintext highlighter-rouge">$Email</code> and <code class="language-plaintext highlighter-rouge">$FirstName $LastName</code>) are the attributes from the SAML response</li>
+      <li>You can assign static values to every user (like <code class="language-plaintext highlighter-rouge">title</code> = <code class="language-plaintext highlighter-rouge">SAML User</code>)</li>
+      <li>You can fetch one value from the SAML message: <code class="language-plaintext highlighter-rouge">$Email</code> refers to the SAML attribute <code class="language-plaintext highlighter-rouge">Email</code></li>
+      <li>You can use multiple SAML values <code class="language-plaintext highlighter-rouge">$FirstName $LastName</code> and assign them to one Kimai field</li>
+      <li>If any of those attributes are missing, an authentication exception will be thrown (most common source of problems)</li>
+      <li>You can make the SAML attributes optional by using two <code class="language-plaintext highlighter-rouge">$$</code>, for example the optional field <code class="language-plaintext highlighter-rouge">title</code> could be fetched from the SAML attribute <code class="language-plaintext highlighter-rouge">Title</code> with <code class="language-plaintext highlighter-rouge">$$Title</code>
+        <ul>
+          <li>If the optional SAML attribute <code class="language-plaintext highlighter-rouge">Title</code> is missing, it will be ignored</li>
+          <li>If you manually configured the title, it will not be overwritten if the SAML attribute <code class="language-plaintext highlighter-rouge">Title</code> is missing</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">roles</code> (array) settings related to the user roles syncing
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">attribute</code> (string) the SAML attribute whose values are used for syncing the groups</li>
+      <li><code class="language-plaintext highlighter-rouge">mapping</code> (array) an array of role name mappings. The <code class="language-plaintext highlighter-rouge">saml</code> key is your SAML role name (here <code class="language-plaintext highlighter-rouge">Admin</code> and <code class="language-plaintext highlighter-rouge">Manager</code>) and the key <code class="language-plaintext highlighter-rouge">kimai</code> (here <code class="language-plaintext highlighter-rouge">ROLE_ADMIN</code> and <code class="language-plaintext highlighter-rouge">ROLE_TEAMLEAD</code>) is the role name in Kimai. Unmapped roles from the SAML message will be IGNORED even if they are existing in Kimai.</li>
+      <li><code class="language-plaintext highlighter-rouge">resetOnLogin</code> (bool) if <code class="language-plaintext highlighter-rouge">true</code> all user roles will be reset upon login and synced with the SAML roles. Otherwise (<code class="language-plaintext highlighter-rouge">false</code>) you configure user roles in Kimai and only the mapped ones will be forced upon login.</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">cleanupLongRelayState</code> - the protocol defines max 80 byte for RelayState, even if most IdP support more (if activated, cuts the URL to be 80 character, but only after the <code class="language-plaintext highlighter-rouge">?</code>)</li>
+  <li><code class="language-plaintext highlighter-rouge">usernameAttribute</code> - Kimai uses the SAML <code class="language-plaintext highlighter-rouge">NameID</code> be default to identify the user, which can lead to problems if <code class="language-plaintext highlighter-rouge">transient</code> mode is active, this allows you to configure a different SAML attribute for the login</li>
+</ul>
+
+<div class="alert alert-danger d-flex" role="alert"><i class="bx bx-info-circle lead me-3"></i><p>The role reset via <code class="language-plaintext highlighter-rouge">kimai.saml.roles.resetOnLogin</code> only works if a <code class="language-plaintext highlighter-rouge">kimai.saml.roles.attribute</code> is configured and exists in the SAML response. If it is missing from the config or the configured role attribute is absent, roles will not be reset.</p>
+</div>
+<div class="alert alert-info d-flex" role="alert"><i class="bx bx-message-rounded-detail lead me-3"></i><p>User data and roles are synchronized during each login.</p>
+</div>
+<div class="alert alert-info d-flex" role="alert"><i class="bx bx-message-rounded-detail lead me-3"></i><p>Every user automatically owns the <strong>ROLE_USER</strong> role, you don’t have to create a mapping for it.</p>
+</div>
+<div class="alert alert-warning d-flex" role="alert"><i class="bx bx-alarm-exclamation lead me-3"></i><p>Every user needs a username and email address, you cannot activate SAML without a mapping for the email. The username cannot be set from SAML attributes, but will always be taken from the SAML request.</p>
+</div>
+
+<h3 id="multiline-certificate---x509cert">Multiline Certificate - x509cert</h3>
+
+<p>The certificate looks like this:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>-----BEGIN CERTIFICATE-----
+MIIDdDCCAlygAwIBAgIGAW/OIR0dMA0GCSqGSIb3DQEBCwUAMHsxFDASBgNVBAoTC0dvb2dsZSBJ
+... multiple lines here ... 
+ys6QpDx0SFtUTm65ZmgT0zspicoRhsfWHsJsXWh/KR0C
+-----END CERTIFICATE-----
+</code></pre></div></div>
+
+<p>This certificate can be converted into one line by removing the first line (<code class="language-plaintext highlighter-rouge">BEGIN CERTIFICATE</code>) and 
+the last line (<code class="language-plaintext highlighter-rouge">END CERTIFICATE</code>) and then removing all line-breaks.
+Using multi and single line has proven to work, but using a multi-line certificate in yaml has caused issues in the past.</p>
+
+<h2 id="identity-provider">Identity provider</h2>
+
+<h3 id="google-workspace">Google Workspace</h3>
+
+<p>For Google, please check the <a href="/documentation/saml-google.html">Google SAML documentation</a></p>
+
+<h3 id="azure">Azure</h3>
+
+<p>For Azure AD, please check the <a href="/documentation/saml-azure.html">Azure SAML documentation</a></p>
+
+<h3 id="keycloak">Keycloak</h3>
+
+<p>For Keycloak, please check the <a href="/documentation/saml-keycloak.html">Keycloak SAML documentation</a></p>
+
+<h3 id="authentik">Authentik</h3>
+
+<p>For Authentik, please check the <a href="/documentation/saml-authentik.html">Authentik SAML documentation</a></p>
+
+<h3 id="zitadel">Zitadel</h3>
+
+<p>We don’t have documentation about it yet, but <a href="https://blog.vasi.li/setting-up-saml-for-kimai-time-tracker-using-zitadel-idp/">Vasili wrote a blog article about his journey</a>.</p>
+
+<h2 id="change-existing-accounts">Change existing accounts</h2>
+
+<h3 id="migrate-internal-accounts-to-saml">Migrate internal accounts to SAML</h3>
+
+<p>A manually registered user can log in via SAML, but their account is then migrated to <strong>SAML only</strong>,
+so they can’t log in via password any longer.
+Additionally, all configured SAML attributes will be applied.</p>
+
+<p>This is an intended feature and not a security issue, <a href="/documentation/bughunter.html#saml-linking-of-existing-local-accounts">read why</a>.</p>
+
+<h3 id="linking-existing-accounts-by-username-or-email">Linking existing accounts by username or email</h3>
+
+<p>During the first SAML login of a person, Kimai searches for an existing account whose <strong>username or email address</strong> 
+matches the SAML identifier (the <code class="language-plaintext highlighter-rouge">NameID</code> or the configured <code class="language-plaintext highlighter-rouge">usernameAttribute</code>).
+If Kimai finds such an account, it links this account to the SAML user:</p>
+
+<ul>
+  <li>the username is changed to the SAML identifier</li>
+  <li>the authentication is switched to SAML, the local password can’t be used anymore</li>
+  <li>the configured SAML attributes and the role mapping are applied</li>
+  <li>all data of the account (timesheets, expenses, invoices and so on) is kept</li>
+  <li>existing <a href="/documentation/user-api.html">API tokens</a> of the account stay valid</li>
+</ul>
+
+<div class="alert alert-warning d-flex" role="alert"><i class="bx bx-alarm-exclamation lead me-3"></i><p><strong>API tokens are not deleted when an account is linked to SAML.</strong> 
+This is intended, so that existing integrations keep working after you switch to SAML. 
+Everyone who knows such a token can still access the account through the API, with the roles that were assigned by the SAML role mapping. 
+Review the <a href="/documentation/users.html#api-tokens">API tokens</a> of existing accounts before you link them, and delete the ones you don’t know or trust.</p>
+</div>
+
+<p>The match by email address is intended. 
+Many identity providers use the email address as identifier, while existing local accounts often have a different username.
+Without this match, these users would get a new and empty account on their first SAML login.</p>
+
+<p>The SAML identifier must match the username or email address exactly, only differences in upper- and lowercase of ASCII characters are accepted.
+Lookalike identifiers are rejected and the login fails, even if the database treats them as equal (e.g. <code class="language-plaintext highlighter-rouge">admín@example.com</code> or <code class="language-plaintext highlighter-rouge">ａdmin@example.com</code> for the account <code class="language-plaintext highlighter-rouge">admin@example.com</code>).
+Your identity provider still has to make sure that the identifiers are unique and can’t be chosen by end users.</p>
+
+<div class="alert alert-warning d-flex" role="alert"><i class="bx bx-alarm-exclamation lead me-3"></i><p><strong>Identifiers must be unique regardless of upper- and lowercase.</strong> 
+Kimai treats <code class="language-plaintext highlighter-rouge">admin@example.com</code> and <code class="language-plaintext highlighter-rouge">ADMIN@example.com</code> as the same person, because the same user is often written differently in Kimai and the identity provider. 
+If your identity provider allows both as separate users, they get access to the same Kimai account.</p>
+</div>
+
+<p>The email address of an account is managed inside Kimai: users with the permission <code class="language-plaintext highlighter-rouge">edit_own_profile</code> 
+(granted to every user by default, see <a href="/documentation/permissions.html">Roles and permissions</a>) can change their own email address.
+Since Kimai 2.75, users are informed by email when the email address of their account changes,
+so an email address can’t be added to another account without anyone noticing.</p>
+
+<p>Moving users to SAML is an organizational process, which you as administrator are responsible for. 
+We recommend the following steps:</p>
+
+<ul>
+  <li>Before you activate SAML, check the user list and make sure that every email address belongs to the correct person</li>
+  <li>Do the same check, before a new SAML user logs in to Kimai for the first time (for example when a new employee joins)</li>
+  <li>Remove API tokens of local accounts that you don’t trust, before these accounts are linked to SAML</li>
+  <li>After the first SAML login, check the username, roles and API tokens of linked accounts</li>
+  <li>If your users don’t need to edit their profile, remove the permission <code class="language-plaintext highlighter-rouge">edit_own_profile</code> from the role <code class="language-plaintext highlighter-rouge">User</code></li>
+</ul>
+
+<div class="alert alert-warning d-flex" role="alert"><i class="bx bx-alarm-exclamation lead me-3"></i><p>A SAML user is linked to the account that owns the matching email address. 
+If this email address was stored in the wrong account, the SAML user receives that account, including its data and API tokens.</p>
+</div>
+
+<h3 id="migrate-saml-accounts-to-internal">Migrate SAML accounts to internal</h3>
+
+<p>To change a <code class="language-plaintext highlighter-rouge">SAML</code> account to “password login” follow these steps:</p>
+
+<ul>
+  <li>Activate the toggle in <a href="/documentation/configurations.html">System → Settings</a> in <code class="language-plaintext highlighter-rouge">Authentication</code> called <code class="language-plaintext highlighter-rouge">Change authentication of users with external login</code></li>
+  <li>Edit the user profile, there is now a new dropdown below the <code class="language-plaintext highlighter-rouge">Request new password</code> checkbox</li>
+  <li>Update the <code class="language-plaintext highlighter-rouge">Authentication</code> dropdown and select <code class="language-plaintext highlighter-rouge">Internal</code></li>
+  <li>Set a password for the user account or better activate <code class="language-plaintext highlighter-rouge">Request new password</code></li>
+</ul>
+
+<p>Be aware that this will switch back to <code class="language-plaintext highlighter-rouge">SAML</code> if the user logs-in again using it.</p>
+
+<h2 id="using-saml-only">Using SAML only</h2>
+
+<p>If SAML is activated, you can hide the login form entirely by unchecking the <code class="language-plaintext highlighter-rouge">Login form</code> configuration under <code class="language-plaintext highlighter-rouge">Authentication</code> at <a href="/documentation/configurations.html">System → Settings</a>.</p>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+
+<h3 id="api-access-does-not-work-after-changing-to-saml">API access does not work after changing to SAML</h3>
+
+<p>If you previously used local accounts and then switched to SAML. 
+Your user account might be migrated to a new username, which is used during the API authentication.</p>
+
+<p>Please check the username in your user profile and use it for API authentication.</p>
+
+<h3 id="proxy-and-url-mismatch">Proxy and URL mismatch</h3>
+
+<p>The error messages can vary, depending on your setup. Both protocol and port are important to consider!</p>
+
+<p><strong>Errors</strong></p>
+
+<ul>
+  <li>The response was received at <code class="language-plaintext highlighter-rouge">http://kimai-test.example.com/auth/saml/acs</code> instead of <code class="language-plaintext highlighter-rouge">https://kimai-test.example.com/auth/saml/acs</code></li>
+  <li>The response was received at <code class="language-plaintext highlighter-rouge">https://kimai-test.example.com:8001/auth/saml/acs</code> instead of <code class="language-plaintext highlighter-rouge">https://kimai-test.example.com/auth/saml/acs</code></li>
+</ul>
+
+<p><strong>Solutions</strong></p>
+
+<p>As there are multiple possible causes, we need to look at multiple configurations:</p>
+
+<ol>
+  <li>You’ve configured the <code class="language-plaintext highlighter-rouge">baseurl</code> incorrectly. It should be <code class="language-plaintext highlighter-rouge">https://kimai-test.example.com/auth/saml/</code> (flush the cache after changing it)</li>
+  <li>You’ve misconfigured the <code class="language-plaintext highlighter-rouge">TRUSTED_PROXIES</code> property. Make sure it’s configured correctly, e.g. include Dockers internal network IPs!</li>
+  <li>Your proxy is not setting the <code class="language-plaintext highlighter-rouge">X-Forwarded-*</code> headers. Make sure your proxy is setting all the headers <code class="language-plaintext highlighter-rouge">X-Forwarded-Proto</code>, <code class="language-plaintext highlighter-rouge">X-Forwarded-Host</code>, <code class="language-plaintext highlighter-rouge">X-Forwarded-For</code> and <code class="language-plaintext highlighter-rouge">X-Forwarded-Port</code>. E.g. the proxy Caddy does not set the <code class="language-plaintext highlighter-rouge">X-Forwarded-Port</code> header by default (<a href="https://github.com/kimai/kimai/discussions/5658#discussioncomment-14749244">see here</a>)</li>
+</ol>
+
+<p>To make Caddy set the <code class="language-plaintext highlighter-rouge">X-Forwarded-Port</code> header add it with the <code class="language-plaintext highlighter-rouge">header_up</code> config in your Caddyfile as follows:</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>&lt;our-domain&gt; {
+  reverse_proxy kimai:8001 {
+    header_up X-Forwarded-Port {http.request.local.port}
+  }
+}
+</code></pre></div></div>
+
+
+
+                        </div>
+                        
+
+                        
+                        <div data-pagefind-ignore="all">
+                            <h2 id="related-articles" class="fs-4 mt-5">Related articles</h2>
+                            <ul>
+                                
+                                
+                                <li>
+                                    <a href="/documentation/saml-authentik.html">Authentik SAML</a> &ndash; How to use Authentik as identity provider for Kimai
+                                </li>
+                                
+                                
+                                <li>
+                                    <a href="/documentation/saml-azure.html">Azure SAML</a> &ndash; How to use Azure AD SAML identity provider with Kimai
+                                </li>
+                                
+                                
+                                <li>
+                                    <a href="/documentation/saml-google.html">Google SAML</a> &ndash; How to use Google Workspace SAML identity provider with Kimai
+                                </li>
+                                
+                                
+                                <li>
+                                    <a href="/documentation/saml-keycloak.html">Keycloak SAML</a> &ndash; Use Keycloak as SAML identity provider for Kimai
+                                </li>
+                                
+                            </ul>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+
+            
+                <aside class="side-nav side-nav-end d-none d-xxl-block docs-toc pe-0">
+                    <h3 class="fs-lg mt-2">Jump to</h3>
+                    <ul class="nav" id="jumpToNav"><li class="nav-item"><a href="#installation" class="nav-link">Installation</a></li><li class="nav-item"><a href="#configuration-details" class="nav-link">Configuration details</a><ul><li class="nav-item"><a href="#multiline-certificate---x509cert" class="nav-link">Multiline Certificate - x509cert</a></li></ul></li><li class="nav-item"><a href="#identity-provider" class="nav-link">Identity provider</a><ul><li class="nav-item"><a href="#google-workspace" class="nav-link">Google Workspace</a></li><li class="nav-item"><a href="#azure" class="nav-link">Azure</a></li><li class="nav-item"><a href="#keycloak" class="nav-link">Keycloak</a></li><li class="nav-item"><a href="#authentik" class="nav-link">Authentik</a></li><li class="nav-item"><a href="#zitadel" class="nav-link">Zitadel</a></li></ul></li><li class="nav-item"><a href="#change-existing-accounts" class="nav-link">Change existing accounts</a><ul><li class="nav-item"><a href="#migrate-internal-accounts-to-saml" class="nav-link">Migrate internal accounts to SAML</a></li><li class="nav-item"><a href="#linking-existing-accounts-by-username-or-email" class="nav-link">Linking existing accounts by username or email</a></li><li class="nav-item"><a href="#migrate-saml-accounts-to-internal" class="nav-link">Migrate SAML accounts to internal</a></li></ul></li><li class="nav-item"><a href="#using-saml-only" class="nav-link">Using SAML only</a></li><li class="nav-item"><a href="#troubleshooting" class="nav-link">Troubleshooting</a><ul><li class="nav-item"><a href="#api-access-does-not-work-after-changing-to-saml" class="nav-link">API access does not work after changing to SAML</a></li><li class="nav-item"><a href="#proxy-and-url-mismatch" class="nav-link">Proxy and URL mismatch</a></li></ul></li></ul>
+                    
+                    <ul class="nav">
+                        <li>
+                            <a href="#related-articles" class="nav-link">Related articles</a>
+                        </li>
+                    </ul>
+                    
+                </aside>
+            
+        </div>
+    </div>
+</main>
+<script type="module" src="/assets/js/documentation-search.js?v1"></script>
+
+
+<a href="#top" class="btn-scroll-top" data-scroll>
+    <span class="btn-scroll-top-tooltip text-muted fs-sm me-2">Top</span>
+    <i class="btn-scroll-top-icon bx bx-chevron-up"></i>
+</a>
+
+<script src="/assets/build/main.js?v5"></script>
+
+<script defer src="https://u.kimai.org/script.js" data-website-id="e26bef12-9527-43bc-83fd-660e237f3526"></script>
+
+</body>
+</html>

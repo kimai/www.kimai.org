@@ -586,6 +586,8 @@
         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuLink">
             
                 
+                <a class="dropdown-item" href="/documentation/2.78.0/saml.html">Kimai 2.78.0</a>
+                
                 <a class="dropdown-item" href="/documentation/1.30.0/saml.html">Kimai 1.30.0</a>
                 
                 <a class="dropdown-item" href="/documentation/1.14/saml.html">Kimai 1.14</a>
@@ -639,8 +641,9 @@ and <a href="/documentation/cache.html">reload the cache</a> afterwards:</p>
                 <span class="na">singleSignOnService</span><span class="pi">:</span>
                     <span class="na">url</span><span class="pi">:</span> <span class="s1">'</span><span class="s">https://accounts.google.com/o/saml2/idp?idpid=your-google-id'</span>
                     <span class="na">binding</span><span class="pi">:</span> <span class="s1">'</span><span class="s">urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect'</span>
+                <span class="c1"># only for Single Logout: the logout URL of your identity provider</span>
                 <span class="c1">#singleLogoutService:</span>
-                <span class="c1">#    url: 'https://www.example.com/logout'</span>
+                <span class="c1">#    url: 'https://idp.example.com/saml/logout'</span>
                 <span class="c1">#    binding: 'urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect'</span>
                 <span class="na">x509cert</span><span class="pi">:</span> <span class="s1">'</span><span class="s">ADD</span><span class="nv"> </span><span class="s">YOUR</span><span class="nv"> </span><span class="s">MULTI-LINE</span><span class="nv"> </span><span class="s">CERTIFICATE</span><span class="nv"> </span><span class="s">CONTENT</span><span class="nv"> </span><span class="s">HERE</span>
                            <span class="s">ADD</span><span class="nv"> </span><span class="s">YOUR</span><span class="nv"> </span><span class="s">MULTI-LINE</span><span class="nv"> </span><span class="s">CERTIFICATE</span><span class="nv"> </span><span class="s">CONTENT</span><span class="nv"> </span><span class="s">HERE</span>
@@ -688,7 +691,8 @@ and <a href="/documentation/cache.html">reload the cache</a> afterwards:</p>
                     <span class="na">url</span><span class="pi">:</span> <span class="s1">'</span><span class="s">https://www.example.com'</span>
 </code></pre></div></div>
 
-<p>More information about the connection configs can be used in the <a href="https://github.com/onelogin/php-saml#how-it-works">onelogin/php-saml</a> library, which is used internally for the SAML connections.</p>
+<p>Kimai uses the <a href="https://github.com/SAML-Toolkits/php-saml#settings">php-saml</a> library for the SAML connection.
+The most important connection settings are explained in <a href="#connection-settings">Connection settings</a>.</p>
 
 <h2 id="configuration-details">Configuration details</h2>
 
@@ -698,17 +702,20 @@ and <a href="/documentation/cache.html">reload the cache</a> afterwards:</p>
         <span class="na">activate</span><span class="pi">:</span> <span class="kc">true</span>
         <span class="na">title</span><span class="pi">:</span> <span class="s">Login with SAML</span>
         <span class="c1"># usernameAttribute: NameID</span>
-        <span class="na">cleanupLongRelayState</span><span class="pi">:</span> <span class="kc">false</span>
+        <span class="na">rememberMe</span><span class="pi">:</span> <span class="kc">true</span>
         <span class="na">mapping</span><span class="pi">:</span>
             <span class="pi">-</span> <span class="pi">{</span> <span class="nv">saml</span><span class="pi">:</span> <span class="nv">$Email</span><span class="pi">,</span> <span class="nv">kimai</span><span class="pi">:</span> <span class="nv">email</span> <span class="pi">}</span>
             <span class="pi">-</span> <span class="pi">{</span> <span class="nv">saml</span><span class="pi">:</span> <span class="nv">$FirstName $LastName</span><span class="pi">,</span> <span class="nv">kimai</span><span class="pi">:</span> <span class="nv">alias</span> <span class="pi">}</span>
             <span class="pi">-</span> <span class="pi">{</span> <span class="nv">saml</span><span class="pi">:</span> <span class="nv">SAML User</span><span class="pi">,</span> <span class="nv">kimai</span><span class="pi">:</span> <span class="nv">title</span> <span class="pi">}</span>
         <span class="na">roles</span><span class="pi">:</span>
             <span class="na">resetOnLogin</span><span class="pi">:</span> <span class="kc">true</span>
+            <span class="na">resetOnMissingAttribute</span><span class="pi">:</span> <span class="kc">false</span>
             <span class="na">attribute</span><span class="pi">:</span> <span class="s">Roles</span>
             <span class="na">mapping</span><span class="pi">:</span>
                 <span class="pi">-</span> <span class="pi">{</span> <span class="nv">saml</span><span class="pi">:</span> <span class="nv">Admin</span><span class="pi">,</span> <span class="nv">kimai</span><span class="pi">:</span> <span class="nv">ROLE_ADMIN</span> <span class="pi">}</span>
                 <span class="pi">-</span> <span class="pi">{</span> <span class="nv">saml</span><span class="pi">:</span> <span class="nv">Manager</span><span class="pi">,</span> <span class="nv">kimai</span><span class="pi">:</span> <span class="nv">ROLE_TEAMLEAD</span> <span class="pi">}</span>
+        <span class="na">connection</span><span class="pi">:</span>
+            <span class="na">cleanupLongRelayState</span><span class="pi">:</span> <span class="kc">false</span>
 </code></pre></div></div>
 
 <p>A brief description of the available fields:</p>
@@ -737,14 +744,25 @@ and <a href="/documentation/cache.html">reload the cache</a> afterwards:</p>
       <li><code class="language-plaintext highlighter-rouge">attribute</code> (string) the SAML attribute whose values are used for syncing the groups</li>
       <li><code class="language-plaintext highlighter-rouge">mapping</code> (array) an array of role name mappings. The <code class="language-plaintext highlighter-rouge">saml</code> key is your SAML role name (here <code class="language-plaintext highlighter-rouge">Admin</code> and <code class="language-plaintext highlighter-rouge">Manager</code>) and the key <code class="language-plaintext highlighter-rouge">kimai</code> (here <code class="language-plaintext highlighter-rouge">ROLE_ADMIN</code> and <code class="language-plaintext highlighter-rouge">ROLE_TEAMLEAD</code>) is the role name in Kimai. Unmapped roles from the SAML message will be IGNORED even if they are existing in Kimai.</li>
       <li><code class="language-plaintext highlighter-rouge">resetOnLogin</code> (bool) if <code class="language-plaintext highlighter-rouge">true</code> all user roles will be reset upon login and synced with the SAML roles. Otherwise (<code class="language-plaintext highlighter-rouge">false</code>) you configure user roles in Kimai and only the mapped ones will be forced upon login.</li>
+      <li><code class="language-plaintext highlighter-rouge">resetOnMissingAttribute</code> (bool, default: <code class="language-plaintext highlighter-rouge">false</code>, since Kimai 2.79) if <code class="language-plaintext highlighter-rouge">true</code>, a SAML response without the role attribute is handled like one without roles. It only has an effect together with <code class="language-plaintext highlighter-rouge">resetOnLogin</code> and a configured <code class="language-plaintext highlighter-rouge">attribute</code>. Read the warning below before you activate it.</li>
     </ul>
   </li>
-  <li><code class="language-plaintext highlighter-rouge">cleanupLongRelayState</code> - the protocol defines max 80 byte for RelayState, even if most IdP support more (if activated, cuts the URL to be 80 character, but only after the <code class="language-plaintext highlighter-rouge">?</code>)</li>
+  <li><code class="language-plaintext highlighter-rouge">connection.cleanupLongRelayState</code> - the protocol defines max 80 byte for RelayState, even if most IdP support more (if activated, cuts the URL to be 80 character, but only after the <code class="language-plaintext highlighter-rouge">?</code>)</li>
   <li><code class="language-plaintext highlighter-rouge">usernameAttribute</code> - Kimai uses the SAML <code class="language-plaintext highlighter-rouge">NameID</code> be default to identify the user, which can lead to problems if <code class="language-plaintext highlighter-rouge">transient</code> mode is active, this allows you to configure a different SAML attribute for the login</li>
+  <li><code class="language-plaintext highlighter-rouge">rememberMe</code> (bool, default: <code class="language-plaintext highlighter-rouge">true</code>, since Kimai 2.79) - see <a href="#remember-me">Remember me</a></li>
 </ul>
 
-<div class="alert alert-danger d-flex" role="alert"><i class="bx bx-info-circle lead me-3"></i><p>The role reset via <code class="language-plaintext highlighter-rouge">kimai.saml.roles.resetOnLogin</code> only works if a <code class="language-plaintext highlighter-rouge">kimai.saml.roles.attribute</code> is configured and exists in the SAML response. If it is missing from the config or the configured role attribute is absent, roles will not be reset.</p>
+<div class="alert alert-danger d-flex" role="alert"><i class="bx bx-info-circle lead me-3"></i><p>By default, the role reset via <code class="language-plaintext highlighter-rouge">kimai.saml.roles.resetOnLogin</code> only works if a <code class="language-plaintext highlighter-rouge">kimai.saml.roles.attribute</code> is configured and exists in the SAML response. If it is missing from the config or the configured role attribute is absent, roles will not be reset.</p>
 </div>
+
+<p>Many identity providers don’t send an attribute that has no values.
+If you remove a user from all groups, the role attribute is then missing in the SAML response and the user keeps all roles in Kimai.
+To prevent this, set <code class="language-plaintext highlighter-rouge">kimai.saml.roles.resetOnMissingAttribute</code> to <code class="language-plaintext highlighter-rouge">true</code>: users without the role attribute only have the <code class="language-plaintext highlighter-rouge">User</code> role after their next login.</p>
+
+<div class="alert alert-warning d-flex" role="alert"><i class="bx bx-alarm-exclamation lead me-3"></i><p>Before you activate <code class="language-plaintext highlighter-rouge">resetOnMissingAttribute</code>, make sure that the name in <code class="language-plaintext highlighter-rouge">kimai.saml.roles.attribute</code> is correct and that your identity provider sends it.
+With a wrong attribute name all SAML users lose their roles during the next login, including your administrators.</p>
+</div>
+
 <div class="alert alert-info d-flex" role="alert"><i class="bx bx-message-rounded-detail lead me-3"></i><p>User data and roles are synchronized during each login.</p>
 </div>
 <div class="alert alert-info d-flex" role="alert"><i class="bx bx-message-rounded-detail lead me-3"></i><p>Every user automatically owns the <strong>ROLE_USER</strong> role, you don’t have to create a mapping for it.</p>
@@ -763,9 +781,257 @@ ys6QpDx0SFtUTm65ZmgT0zspicoRhsfWHsJsXWh/KR0C
 -----END CERTIFICATE-----
 </code></pre></div></div>
 
-<p>This certificate can be converted into one line by removing the first line (<code class="language-plaintext highlighter-rouge">BEGIN CERTIFICATE</code>) and 
+<p>This certificate can be converted into one line by removing the first line (<code class="language-plaintext highlighter-rouge">BEGIN CERTIFICATE</code>) and
 the last line (<code class="language-plaintext highlighter-rouge">END CERTIFICATE</code>) and then removing all line-breaks.
 Using multi and single line has proven to work, but using a multi-line certificate in yaml has caused issues in the past.</p>
+
+<h2 id="connection-settings">Connection settings</h2>
+
+<p>All settings below <code class="language-plaintext highlighter-rouge">kimai.saml.connection</code> are passed to the <a href="https://github.com/SAML-Toolkits/php-saml#settings">php-saml</a> library.
+Kimai only accepts settings that it knows, a typo or an unknown setting causes a configuration error.
+The most important settings are explained here.</p>
+
+<div class="alert alert-warning d-flex" role="alert"><i class="bx bx-alarm-exclamation lead me-3"></i><p>A wrong connection setting can lock out all SAML users.
+Change one setting at a time, test the login in a private browser window and keep your current session open until the login works.</p>
+</div>
+
+<h3 id="general-settings">General settings</h3>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">strict</code> (bool) must always be <code class="language-plaintext highlighter-rouge">true</code>. Without it, Kimai only checks the signature of a SAML response, but not its issuer, audience, destination and time limits.</li>
+  <li><code class="language-plaintext highlighter-rouge">debug</code> (bool) prints the reason of a rejected SAML message into the page, which every visitor can see. Since Kimai 2.79 this only works in the <code class="language-plaintext highlighter-rouge">dev</code> environment. In production, you find the reason in the <a href="/documentation/logging.html">logfile</a>.</li>
+  <li><code class="language-plaintext highlighter-rouge">baseurl</code> (string) the URL of the SAML endpoints, e.g. <code class="language-plaintext highlighter-rouge">https://www.example.com/auth/saml/</code>. Only needed if Kimai can’t detect its own URL, see <a href="#proxy-and-url-mismatch">Proxy and URL mismatch</a>.</li>
+  <li><code class="language-plaintext highlighter-rouge">idp.entityId</code> (string) must be the same value that your identity provider sends as issuer.</li>
+  <li><code class="language-plaintext highlighter-rouge">idp.x509cert</code> (string) the certificate that Kimai uses to verify the signature of your identity provider.</li>
+  <li><code class="language-plaintext highlighter-rouge">idp.x509certMulti.signing</code> (array) a list of certificates, replaces <code class="language-plaintext highlighter-rouge">x509cert</code>. Use it to add the new certificate before your identity provider changes its certificate, so the login works with the old and the new one.</li>
+  <li><code class="language-plaintext highlighter-rouge">idp.certFingerprint</code> (string) don’t use it: a fingerprint is less secure than the certificate.</li>
+  <li><code class="language-plaintext highlighter-rouge">idp.singleLogoutService.url</code> (string) see <a href="#single-logout">Single Logout</a>.</li>
+  <li><code class="language-plaintext highlighter-rouge">idp.singleLogoutService.responseUrl</code> (string, since Kimai 2.79) only needed if your identity provider expects the logout response at a different URL.</li>
+  <li><code class="language-plaintext highlighter-rouge">sp.x509cert</code> and <code class="language-plaintext highlighter-rouge">sp.privateKey</code> (string) the certificate and private key of Kimai. You only need them for signed requests, signed metadata and encrypted responses.</li>
+  <li><code class="language-plaintext highlighter-rouge">sp.x509certNew</code> (string, since Kimai 2.79) the next certificate of Kimai, which is published in the metadata before you replace <code class="language-plaintext highlighter-rouge">sp.x509cert</code>.</li>
+  <li><code class="language-plaintext highlighter-rouge">sp.NameIDFormat</code> (string) the format of the <code class="language-plaintext highlighter-rouge">NameID</code> that Kimai requests from the identity provider.</li>
+</ul>
+
+<p>Kimai always sends the login request with the <code class="language-plaintext highlighter-rouge">HTTP-Redirect</code> binding and expects the response with the <code class="language-plaintext highlighter-rouge">HTTP-POST</code> binding, other values for <code class="language-plaintext highlighter-rouge">binding</code> have no effect.</p>
+
+<h3 id="security-settings">Security settings</h3>
+
+<p>These settings belong to <code class="language-plaintext highlighter-rouge">kimai.saml.connection.security</code>.</p>
+
+<p>Kimai always rejects a SAML response that has no valid signature of your identity provider.
+The settings in this table add more checks. Most of them only work if your identity provider is configured for it.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Default</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">wantAssertionsSigned</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td>Requires a signature for the assertion, which contains the user and the attributes. Otherwise a signature for the complete message is enough.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">wantMessagesSigned</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td>Requires a signature for the complete message. Applies to login responses, logout requests and logout responses.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">rejectUnsolicitedResponsesWithInResponseTo</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td>Rejects a response to a login that was started in another browser, see <a href="#logins-of-other-browsers">Logins of other browsers</a>. Since Kimai 2.79.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">requireDestination</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td>Rejects messages which don’t name the URL they were sent to. Only useful with <code class="language-plaintext highlighter-rouge">wantMessagesSigned</code>, otherwise this value isn’t signed. Since Kimai 2.79.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">destinationStrictlyMatches</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td>By default, the destination of a message must start with the URL of Kimai. With <code class="language-plaintext highlighter-rouge">true</code>, the URL of Kimai must start with the destination. Since Kimai 2.79.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">relaxDestinationValidation</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td>Accepts messages with an empty destination. Since Kimai 2.79.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">requestedAuthnContext</code></td>
+      <td><code class="language-plaintext highlighter-rouge">true</code></td>
+      <td><code class="language-plaintext highlighter-rouge">true</code> asks the identity provider for a login with a password. Kimai doesn’t check which method was used, and logins with multi-factor authentication, passkeys or certificates can fail. Use <code class="language-plaintext highlighter-rouge">false</code> to let the identity provider decide.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">requestedAuthnContextComparison</code></td>
+      <td><code class="language-plaintext highlighter-rouge">exact</code></td>
+      <td>How the identity provider compares the requested login method: <code class="language-plaintext highlighter-rouge">exact</code>, <code class="language-plaintext highlighter-rouge">minimum</code>, <code class="language-plaintext highlighter-rouge">maximum</code> or <code class="language-plaintext highlighter-rouge">better</code>. Since Kimai 2.79.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">wantNameId</code></td>
+      <td><code class="language-plaintext highlighter-rouge">true</code></td>
+      <td>Rejects a response without <code class="language-plaintext highlighter-rouge">NameID</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">allowRepeatAttributeName</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td>Accepts responses that contain the same attribute name multiple times. Since Kimai 2.79.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">wantXMLValidation</code></td>
+      <td><code class="language-plaintext highlighter-rouge">true</code></td>
+      <td>Validates the structure of every message.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">authnRequestsSigned</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td>Kimai signs the login request. Needs <code class="language-plaintext highlighter-rouge">sp.x509cert</code> and <code class="language-plaintext highlighter-rouge">sp.privateKey</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">logoutRequestSigned</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td>Kimai signs its logout requests. Needs <code class="language-plaintext highlighter-rouge">sp.x509cert</code> and <code class="language-plaintext highlighter-rouge">sp.privateKey</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">logoutResponseSigned</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td>Kimai signs its logout responses. Needs <code class="language-plaintext highlighter-rouge">sp.x509cert</code> and <code class="language-plaintext highlighter-rouge">sp.privateKey</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">signMetadata</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td>Kimai signs its metadata. Needs <code class="language-plaintext highlighter-rouge">sp.x509cert</code> and <code class="language-plaintext highlighter-rouge">sp.privateKey</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">signatureAlgorithm</code></td>
+      <td>RSA-SHA256</td>
+      <td>The algorithm for the signatures that Kimai creates. Don’t use SHA-1.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">digestAlgorithm</code></td>
+      <td>SHA256</td>
+      <td>The digest algorithm for the signatures that Kimai creates. Don’t use SHA-1.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">lowercaseUrlencoding</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td>Needed for ADFS to verify the signature of logout messages.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">wantAssertionsEncrypted</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td>Requires an encrypted assertion. Needs <code class="language-plaintext highlighter-rouge">sp.x509cert</code> and <code class="language-plaintext highlighter-rouge">sp.privateKey</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">wantNameIdEncrypted</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td>Requires an encrypted <code class="language-plaintext highlighter-rouge">NameID</code>. Needs <code class="language-plaintext highlighter-rouge">sp.x509cert</code> and <code class="language-plaintext highlighter-rouge">sp.privateKey</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">nameIdEncrypted</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td>Kimai encrypts the <code class="language-plaintext highlighter-rouge">NameID</code> in its logout requests.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">encryption_algorithm</code></td>
+      <td>AES128-CBC</td>
+      <td>The algorithm that Kimai uses to encrypt the <code class="language-plaintext highlighter-rouge">NameID</code>, e.g. <code class="language-plaintext highlighter-rouge">http://www.w3.org/2009/xmlenc11#aes128-gcm</code>. Since Kimai 2.79.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">allowCBCEncryption</code></td>
+      <td><code class="language-plaintext highlighter-rouge">true</code></td>
+      <td>Accepts encrypted data that uses CBC. Set it to <code class="language-plaintext highlighter-rouge">false</code> if your identity provider supports AES-GCM. Since Kimai 2.79.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">allowRSA15KeyTransport</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td>Accepts keys that are encrypted with RSA 1.5. Only activate it for old identity providers. Since Kimai 2.79.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The signature of your identity provider can still use SHA-1, because some older identity providers need it. Configure your identity provider to sign with SHA-256 or better.</p>
+
+<p>Encryption is not needed in most setups, because the SAML response is already sent with HTTPS.
+If you use it, also activate <code class="language-plaintext highlighter-rouge">wantMessagesSigned</code> and set <code class="language-plaintext highlighter-rouge">allowCBCEncryption</code> to <code class="language-plaintext highlighter-rouge">false</code>.</p>
+
+<h3 id="recommended-settings">Recommended settings</h3>
+
+<p>We recommend the following settings, if your identity provider supports them:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">kimai</span><span class="pi">:</span>
+    <span class="na">saml</span><span class="pi">:</span>
+        <span class="na">roles</span><span class="pi">:</span>
+            <span class="na">resetOnLogin</span><span class="pi">:</span> <span class="kc">true</span>
+            <span class="na">resetOnMissingAttribute</span><span class="pi">:</span> <span class="kc">true</span>
+        <span class="na">connection</span><span class="pi">:</span>
+            <span class="na">strict</span><span class="pi">:</span> <span class="kc">true</span>
+            <span class="na">debug</span><span class="pi">:</span> <span class="kc">false</span>
+            <span class="na">security</span><span class="pi">:</span>
+                <span class="na">requestedAuthnContext</span><span class="pi">:</span> <span class="kc">false</span>
+                <span class="na">wantAssertionsSigned</span><span class="pi">:</span> <span class="kc">true</span>
+                <span class="na">wantMessagesSigned</span><span class="pi">:</span> <span class="kc">true</span>
+                <span class="na">requireDestination</span><span class="pi">:</span> <span class="kc">true</span>
+                <span class="na">rejectUnsolicitedResponsesWithInResponseTo</span><span class="pi">:</span> <span class="kc">true</span>
+</code></pre></div></div>
+
+<p>Before you change the settings, check the following points:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">wantAssertionsSigned</code> and <code class="language-plaintext highlighter-rouge">wantMessagesSigned</code>: most identity providers only sign one of them by default, the assertion or the message. The login fails until your identity provider signs both. Activate the one that your identity provider already signs, then change your identity provider and activate the second one.</li>
+  <li><code class="language-plaintext highlighter-rouge">requireDestination</code>: only activate it together with <code class="language-plaintext highlighter-rouge">wantMessagesSigned</code>.</li>
+  <li><code class="language-plaintext highlighter-rouge">rejectUnsolicitedResponsesWithInResponseTo</code>: needs HTTPS, see <a href="#logins-of-other-browsers">Logins of other browsers</a>.</li>
+  <li><code class="language-plaintext highlighter-rouge">resetOnMissingAttribute</code>: needs a correct role attribute, see the warning in <a href="#configuration-details">Configuration details</a>.</li>
+</ul>
+
+<h3 id="logins-of-other-browsers">Logins of other browsers</h3>
+
+<p>Kimai remembers every SAML login that is started with the login button in the cookie <code class="language-plaintext highlighter-rouge">__Host-KIMAI_SAML</code>, for a maximum of one hour.
+The response of the identity provider names the login that it answers.</p>
+
+<p>With <code class="language-plaintext highlighter-rouge">rejectUnsolicitedResponsesWithInResponseTo: true</code> such a response is only accepted in the browser that started the login.
+A SAML response that was stolen or that was created for another person can’t be used in a different browser.</p>
+
+<ul>
+  <li>By default (<code class="language-plaintext highlighter-rouge">false</code>) these responses are accepted, and Kimai writes a message to the logfile. You can use these messages to check your setup before you activate the setting.</li>
+  <li>Logins that are started at the identity provider (e.g. from an app overview) don’t answer a login of Kimai. They are always accepted.</li>
+  <li>Browsers only store this cookie with HTTPS. If you use Kimai with HTTP and activate the setting, every login that is started with the login button fails.</li>
+</ul>
+
+<h3 id="single-logout">Single Logout</h3>
+
+<p>By default, the logout in Kimai only ends the Kimai session. The user is still logged in at the identity provider.</p>
+
+<p>If you configure <code class="language-plaintext highlighter-rouge">kimai.saml.connection.idp.singleLogoutService.url</code>, Kimai uses the Single Logout of your identity provider:</p>
+
+<ul>
+  <li>A user who logs out in Kimai is sent to the identity provider, which ends its own session and sends the user back to Kimai.</li>
+  <li>A user who logs out at the identity provider is sent to Kimai by the identity provider. Kimai ends the session of this browser and sends the user back.</li>
+</ul>
+
+<p>Your identity provider needs the logout URL of Kimai, which is the value of <code class="language-plaintext highlighter-rouge">kimai.saml.connection.sp.singleLogoutService.url</code>: <code class="language-plaintext highlighter-rouge">https://www.example.com/auth/saml/logout</code>.</p>
+
+<ul>
+  <li>Kimai only supports the <code class="language-plaintext highlighter-rouge">HTTP-Redirect</code> binding for logout messages. Sessions in other browsers and <a href="/documentation/user-api.html">API tokens</a> are not affected.</li>
+  <li>Without <code class="language-plaintext highlighter-rouge">idp.singleLogoutService.url</code> Kimai rejects logout requests of the identity provider.</li>
+  <li>Activate <code class="language-plaintext highlighter-rouge">wantMessagesSigned</code> if your identity provider signs its logout messages. Kimai then rejects logout messages without a valid signature.</li>
+  <li>Before Kimai 2.79 the logout URL of Kimai returned an error, so the Single Logout only works since this version.</li>
+</ul>
+
+<h3 id="remember-me">Remember me</h3>
+
+<p>Like every other user, SAML users receive a “remember me” cookie, which logs them in again for 7 days after their session expired.
+During this time Kimai doesn’t ask the identity provider.</p>
+
+<p>If you set <code class="language-plaintext highlighter-rouge">kimai.saml.rememberMe</code> to <code class="language-plaintext highlighter-rouge">false</code>, SAML users don’t receive this cookie.
+When their session expired, they need to use the SAML login button again, and your identity provider decides if they have to authenticate.</p>
+
+<div class="alert alert-info d-flex" role="alert"><i class="bx bx-message-rounded-detail lead me-3"></i><p>A user who was deleted or deactivated at the identity provider can’t start a new SAML login.
+Existing sessions and API tokens of this user keep working, so you should also deactivate the user in Kimai.</p>
+</div>
 
 <h2 id="identity-provider">Identity provider</h2>
 
@@ -801,7 +1067,7 @@ Additionally, all configured SAML attributes will be applied.</p>
 
 <h3 id="linking-existing-accounts-by-username-or-email">Linking existing accounts by username or email</h3>
 
-<p>During the first SAML login of a person, Kimai searches for an existing account whose <strong>username or email address</strong> 
+<p>During the first SAML login of a person, Kimai searches for an existing account whose <strong>username or email address</strong>
 matches the SAML identifier (the <code class="language-plaintext highlighter-rouge">NameID</code> or the configured <code class="language-plaintext highlighter-rouge">usernameAttribute</code>).
 If Kimai finds such an account, it links this account to the SAML user:</p>
 
@@ -813,13 +1079,13 @@ If Kimai finds such an account, it links this account to the SAML user:</p>
   <li>existing <a href="/documentation/user-api.html">API tokens</a> of the account stay valid</li>
 </ul>
 
-<div class="alert alert-warning d-flex" role="alert"><i class="bx bx-alarm-exclamation lead me-3"></i><p><strong>API tokens are not deleted when an account is linked to SAML.</strong> 
-This is intended, so that existing integrations keep working after you switch to SAML. 
-Everyone who knows such a token can still access the account through the API, with the roles that were assigned by the SAML role mapping. 
+<div class="alert alert-warning d-flex" role="alert"><i class="bx bx-alarm-exclamation lead me-3"></i><p><strong>API tokens are not deleted when an account is linked to SAML.</strong>
+This is intended, so that existing integrations keep working after you switch to SAML.
+Everyone who knows such a token can still access the account through the API, with the roles that were assigned by the SAML role mapping.
 Review the <a href="/documentation/users.html#api-tokens">API tokens</a> of existing accounts before you link them, and delete the ones you don’t know or trust.</p>
 </div>
 
-<p>The match by email address is intended. 
+<p>The match by email address is intended.
 Many identity providers use the email address as identifier, while existing local accounts often have a different username.
 Without this match, these users would get a new and empty account on their first SAML login.</p>
 
@@ -827,17 +1093,17 @@ Without this match, these users would get a new and empty account on their first
 Lookalike identifiers are rejected and the login fails, even if the database treats them as equal (e.g. <code class="language-plaintext highlighter-rouge">admín@example.com</code> or <code class="language-plaintext highlighter-rouge">ａdmin@example.com</code> for the account <code class="language-plaintext highlighter-rouge">admin@example.com</code>).
 Your identity provider still has to make sure that the identifiers are unique and can’t be chosen by end users.</p>
 
-<div class="alert alert-warning d-flex" role="alert"><i class="bx bx-alarm-exclamation lead me-3"></i><p><strong>Identifiers must be unique regardless of upper- and lowercase.</strong> 
-Kimai treats <code class="language-plaintext highlighter-rouge">admin@example.com</code> and <code class="language-plaintext highlighter-rouge">ADMIN@example.com</code> as the same person, because the same user is often written differently in Kimai and the identity provider. 
+<div class="alert alert-warning d-flex" role="alert"><i class="bx bx-alarm-exclamation lead me-3"></i><p><strong>Identifiers must be unique regardless of upper- and lowercase.</strong>
+Kimai treats <code class="language-plaintext highlighter-rouge">admin@example.com</code> and <code class="language-plaintext highlighter-rouge">ADMIN@example.com</code> as the same person, because the same user is often written differently in Kimai and the identity provider.
 If your identity provider allows both as separate users, they get access to the same Kimai account.</p>
 </div>
 
-<p>The email address of an account is managed inside Kimai: users with the permission <code class="language-plaintext highlighter-rouge">edit_own_profile</code> 
+<p>The email address of an account is managed inside Kimai: users with the permission <code class="language-plaintext highlighter-rouge">edit_own_profile</code>
 (granted to every user by default, see <a href="/documentation/permissions.html">Roles and permissions</a>) can change their own email address.
 Since Kimai 2.75, users are informed by email when the email address of their account changes,
 so an email address can’t be added to another account without anyone noticing.</p>
 
-<p>Moving users to SAML is an organizational process, which you as administrator are responsible for. 
+<p>Moving users to SAML is an organizational process, which you as administrator are responsible for.
 We recommend the following steps:</p>
 
 <ul>
@@ -848,7 +1114,7 @@ We recommend the following steps:</p>
   <li>If your users don’t need to edit their profile, remove the permission <code class="language-plaintext highlighter-rouge">edit_own_profile</code> from the role <code class="language-plaintext highlighter-rouge">User</code></li>
 </ul>
 
-<div class="alert alert-warning d-flex" role="alert"><i class="bx bx-alarm-exclamation lead me-3"></i><p>A SAML user is linked to the account that owns the matching email address. 
+<div class="alert alert-warning d-flex" role="alert"><i class="bx bx-alarm-exclamation lead me-3"></i><p>A SAML user is linked to the account that owns the matching email address.
 If this email address was stored in the wrong account, the SAML user receives that account, including its data and API tokens.</p>
 </div>
 
@@ -873,10 +1139,22 @@ If this email address was stored in the wrong account, the SAML user receives th
 
 <h3 id="api-access-does-not-work-after-changing-to-saml">API access does not work after changing to SAML</h3>
 
-<p>If you previously used local accounts and then switched to SAML. 
+<p>If you previously used local accounts and then switched to SAML.
 Your user account might be migrated to a new username, which is used during the API authentication.</p>
 
 <p>Please check the username in your user profile and use it for API authentication.</p>
+
+<h3 id="the-response-answers-a-login-that-was-not-started-in-this-browser">The response answers a login that was not started in this browser</h3>
+
+<p>You activated <code class="language-plaintext highlighter-rouge">rejectUnsolicitedResponsesWithInResponseTo</code> and the logfile contains the message <code class="language-plaintext highlighter-rouge">SAML response answers a login that was not started in this browser</code>.</p>
+
+<ul>
+  <li>Kimai must be used with HTTPS, otherwise the browser doesn’t store the required cookie</li>
+  <li>The user needs to finish the login in the same browser and within one hour</li>
+  <li>The browser must accept cookies from Kimai</li>
+</ul>
+
+<p>See <a href="#logins-of-other-browsers">Logins of other browsers</a> for details.</p>
 
 <h3 id="proxy-and-url-mismatch">Proxy and URL mismatch</h3>
 
@@ -945,7 +1223,7 @@ Your user account might be migrated to a new username, which is used during the 
             
                 <aside class="side-nav side-nav-end d-none d-xxl-block docs-toc pe-0">
                     <h3 class="fs-lg mt-2">Jump to</h3>
-                    <ul class="nav" id="jumpToNav"><li class="nav-item"><a href="#installation" class="nav-link">Installation</a></li><li class="nav-item"><a href="#configuration-details" class="nav-link">Configuration details</a><ul><li class="nav-item"><a href="#multiline-certificate---x509cert" class="nav-link">Multiline Certificate - x509cert</a></li></ul></li><li class="nav-item"><a href="#identity-provider" class="nav-link">Identity provider</a><ul><li class="nav-item"><a href="#google-workspace" class="nav-link">Google Workspace</a></li><li class="nav-item"><a href="#azure" class="nav-link">Azure</a></li><li class="nav-item"><a href="#keycloak" class="nav-link">Keycloak</a></li><li class="nav-item"><a href="#authentik" class="nav-link">Authentik</a></li><li class="nav-item"><a href="#zitadel" class="nav-link">Zitadel</a></li></ul></li><li class="nav-item"><a href="#change-existing-accounts" class="nav-link">Change existing accounts</a><ul><li class="nav-item"><a href="#migrate-internal-accounts-to-saml" class="nav-link">Migrate internal accounts to SAML</a></li><li class="nav-item"><a href="#linking-existing-accounts-by-username-or-email" class="nav-link">Linking existing accounts by username or email</a></li><li class="nav-item"><a href="#migrate-saml-accounts-to-internal" class="nav-link">Migrate SAML accounts to internal</a></li></ul></li><li class="nav-item"><a href="#using-saml-only" class="nav-link">Using SAML only</a></li><li class="nav-item"><a href="#troubleshooting" class="nav-link">Troubleshooting</a><ul><li class="nav-item"><a href="#api-access-does-not-work-after-changing-to-saml" class="nav-link">API access does not work after changing to SAML</a></li><li class="nav-item"><a href="#proxy-and-url-mismatch" class="nav-link">Proxy and URL mismatch</a></li></ul></li></ul>
+                    <ul class="nav" id="jumpToNav"><li class="nav-item"><a href="#installation" class="nav-link">Installation</a></li><li class="nav-item"><a href="#configuration-details" class="nav-link">Configuration details</a><ul><li class="nav-item"><a href="#multiline-certificate---x509cert" class="nav-link">Multiline Certificate - x509cert</a></li></ul></li><li class="nav-item"><a href="#connection-settings" class="nav-link">Connection settings</a><ul><li class="nav-item"><a href="#general-settings" class="nav-link">General settings</a></li><li class="nav-item"><a href="#security-settings" class="nav-link">Security settings</a></li><li class="nav-item"><a href="#recommended-settings" class="nav-link">Recommended settings</a></li><li class="nav-item"><a href="#logins-of-other-browsers" class="nav-link">Logins of other browsers</a></li><li class="nav-item"><a href="#single-logout" class="nav-link">Single Logout</a></li><li class="nav-item"><a href="#remember-me" class="nav-link">Remember me</a></li></ul></li><li class="nav-item"><a href="#identity-provider" class="nav-link">Identity provider</a><ul><li class="nav-item"><a href="#google-workspace" class="nav-link">Google Workspace</a></li><li class="nav-item"><a href="#azure" class="nav-link">Azure</a></li><li class="nav-item"><a href="#keycloak" class="nav-link">Keycloak</a></li><li class="nav-item"><a href="#authentik" class="nav-link">Authentik</a></li><li class="nav-item"><a href="#zitadel" class="nav-link">Zitadel</a></li></ul></li><li class="nav-item"><a href="#change-existing-accounts" class="nav-link">Change existing accounts</a><ul><li class="nav-item"><a href="#migrate-internal-accounts-to-saml" class="nav-link">Migrate internal accounts to SAML</a></li><li class="nav-item"><a href="#linking-existing-accounts-by-username-or-email" class="nav-link">Linking existing accounts by username or email</a></li><li class="nav-item"><a href="#migrate-saml-accounts-to-internal" class="nav-link">Migrate SAML accounts to internal</a></li></ul></li><li class="nav-item"><a href="#using-saml-only" class="nav-link">Using SAML only</a></li><li class="nav-item"><a href="#troubleshooting" class="nav-link">Troubleshooting</a><ul><li class="nav-item"><a href="#api-access-does-not-work-after-changing-to-saml" class="nav-link">API access does not work after changing to SAML</a></li><li class="nav-item"><a href="#the-response-answers-a-login-that-was-not-started-in-this-browser" class="nav-link">The response answers a login that was not started in this browser</a></li><li class="nav-item"><a href="#proxy-and-url-mismatch" class="nav-link">Proxy and URL mismatch</a></li></ul></li></ul>
                     
                     <ul class="nav">
                         <li>
