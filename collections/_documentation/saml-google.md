@@ -100,6 +100,6 @@ This screenshot is a showcase of the attribute mapping including groups:
 
 ## Single Logout
 
-Google does not support single logout, so it needs to be commented in the configuration.
+Google does not support Single Logout, so `idp.singleLogoutService` must stay commented in the configuration.
 
-The "single logout" feature was not yet tested, if you want to help, please let me know!
+The logout in Kimai only ends the Kimai session, see [Single Logout]({% link _documentation/saml.md %}#single-logout).
