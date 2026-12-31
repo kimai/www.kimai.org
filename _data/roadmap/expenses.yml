@@ -8,7 +8,7 @@ items:
     slug: expenses-in-reports
     title: 'Expenses in Reports'
     status: open
-    votesCount: 3
+    votesCount: 4
     description: |-
       Would like to see Expenses in Report view.
 
@@ -39,6 +39,30 @@ items:
       **Do you have any examples, screenshots or ideas that would help us understand your request?**
 
       It would be great if we could have the same buttons in the expenses view as in the export view of the time tracking:![](fider-image:attachments/2HiUEtV1v8qSDpt4ICoqrU4NjU7irZ3ecrxFNS16A7zPToqjoIm9KiV1CXl5J9nL-grafik.png)
+  -
+    id: 254
+    number: 254
+    slug: expenses-allow-auto-update-cost-field-with-category-change
+    title: 'Expenses | Allow Auto-Update cost field with category change'
+    status: open
+    votesCount: 1
+    description: |-
+      **What are you trying to do and what is missing or difficult?**
+
+      Currently, when editing an expense entry to fix an incorrect category selection, the cost field retains its old value. To trigger the correct price associated with the new category, we have to manually delete the existing cost, save the empty field, and let it repopulate. This multi-step workaround is easy to overlook during bulk reviews and can result in incorrect prices being saved.
+
+      **In what situation does this matter and why?**
+
+      At the end of the month, we review and correct expense entries where employees accidentally selected the wrong category. Because the final stored expense values are exported to our external accounting system, the price tied to the category must match our master Excel pricing sheet. If a category is updated without clearing the old cost field, it leads to inaccurate billing and accounting errors.
+
+      **Do you have any examples, screenshots or ideas that would help us understand your request?**
+
+      **Ideal Workflow:** When changing the category (highlighted in **red** in the attached screenshot), the cost field (highlighted in **orange**) should automatically and silently update to the new category's default price—eliminating the need to manually clear the field, just edit and re-save.  
+
+      **Suggested Backend Setting:** Since other users might prefer to keep manually entered prices when changing categories, we suggest adding an admin/backend toggle for Expenses: *"Allow category dropdown changes to automatically overwrite existing cost values."*
+
+      **Why no confirmation popup:** While a confirmation prompt (*"Category changed—update price?"*) could work for some, a silent auto-update (controlled by the backend setting) avoids extra clicks and speeds up end-of-month auditing.  
+      ![](fider-image:attachments/kSemcybjZnNskbkWoh2GnDd3TOxzc0xlHIiLo2AkrHf1zswh4240u8zNP2h7hA4e-screenshot-2026-12-02-155159.png)
   -
     id: 251
     number: 251
@@ -88,25 +112,6 @@ items:
       ---
 
       [Original GitHub issue #107](https://github.com/kimai/Paid-plugins/issues/107) (Number of comments: 2)
-  -
-    id: 227
-    number: 227
-    slug: budget-overview-with-only-total-of-billable-hourly-rates-and-total-of-billable-expenses
-    title: 'Budget overview with only total of billable hourly rates and total of billable expenses'
-    status: open
-    votesCount: 1
-    description: |-
-      A simple project budget overview would be very helpful to us:
-
-      - Budget
-      - Total of billable hours
-      - Total of expenses
-
-      % used (€... are still open)
-
-      ---
-
-      [Original GitHub issue #106](https://github.com/kimai/Paid-plugins/issues/106) (Number of comments: 0)
   -
     id: 226
     number: 226
@@ -206,37 +211,6 @@ items:
       ---
 
       [Original GitHub issue #258](https://github.com/kimai/Paid-plugins/issues/258) (Number of comments: 3)
-  -
-    id: 130
-    number: 130
-    slug: expenses-plugin-expenses-total-export-or-pdf
-    title: 'Expenses PlugIn | Expenses Total | Export or PDF'
-    status: open
-    votesCount: 1
-    description: |-
-      ### Describe the problem
-
-      Hello,
-
-      when i export/print/pdf the expense list it doesn't include the Sum of those expenses
-
-      In Kimai 1 version of the expenses pug-in that field at the end of the report existed.
-
-      ### Describe the solution you'd like
-
-      Can you include on the report the total/sum of the expenses ?
-
-      ### Describe alternatives you've considered
-
-      _No response_
-
-      ### Screenshots
-
-      _No response_
-
-      ---
-
-      [Original GitHub issue #225](https://github.com/kimai/Paid-plugins/issues/225) (Number of comments: 1)
   -
     id: 128
     number: 128
@@ -377,3 +351,21 @@ items:
       ---
 
       [Original GitHub issue #21](https://github.com/kimai/Paid-plugins/issues/21) (Number of comments: 0)
+  -
+    id: 77
+    number: 77
+    slug: v2-expenses-in-reports
+    title: 'V2 Expenses in Reports'
+    status: open
+    votesCount: 1
+    description: |-
+      Filtering in Expenses works good, but there are no totals: weekly, monthly and yearly like in the dashboard.
+
+      Describe the solution you'd like:
+      Add in the Symbol Menu with the stacked three sheets Expenses totals
+
+      ---
+
+      [Original GitHub issue #20](https://github.com/kimai/Paid-plugins/issues/20) (Number of comments: 0)
+
+      ![](fider-image:attachments/RtDGDHVqllMpDhV7xo21SSQ2J5SUWlDnhh16ySC339K66NgoEfnuVyihqKROGs3s-screenshot-1.png)

@@ -8,7 +8,7 @@ items:
     slug: break-times-manual-and-automatic
     title: 'Break times (manual and automatic)'
     status: planned
-    votesCount: 8
+    votesCount: 9
     description: |-
       ## Manually
 
@@ -52,7 +52,7 @@ items:
     slug: monthly-and-yearly-employee-reports-work-time-balance-leave-overview
     title: 'Monthly & Yearly Employee Reports (Work Time, Balance, Leave Overview)'
     status: open
-    votesCount: 6
+    votesCount: 7
     description: |-
       Description  
       It would be highly valuable to have monthly and yearly reports for each employee that consolidate all relevant working‑time and absence information in one place.
@@ -140,6 +140,21 @@ items:
 
       [Original GitHub issue #133](https://github.com/kimai/Paid-plugins/issues/133) (Number of comments: 6)
   -
+    id: 150
+    number: 150
+    slug: overtime-capping
+    title: 'Overtime Capping'
+    status: open
+    votesCount: 5
+    description: |-
+      We would like to investigate the possibility to cap overtime to an upper limit, cutting off any additional hours. 
+
+
+
+      ---
+
+      [Original GitHub issue #301](https://github.com/kimai/Paid-plugins/issues/301) (Number of comments: 10)
+  -
     id: 107
     number: 107
     slug: deletion-of-manual-bookings
@@ -158,21 +173,6 @@ items:
       ---
 
       [Original GitHub issue #132](https://github.com/kimai/Paid-plugins/issues/132) (Number of comments: 7)
-  -
-    id: 150
-    number: 150
-    slug: overtime-capping
-    title: 'Overtime Capping'
-    status: open
-    votesCount: 4
-    description: |-
-      We would like to investigate the possibility to cap overtime to an upper limit, cutting off any additional hours. 
-
-
-
-      ---
-
-      [Original GitHub issue #301](https://github.com/kimai/Paid-plugins/issues/301) (Number of comments: 10)
   -
     id: 155
     number: 155
@@ -372,76 +372,92 @@ items:
 
       ![](fider-image:attachments/U6wE9J0Q2YsiYZI0K9dPbIjHGTWK5VBv0kFbau20Z4HfosMk2YdzU013pGvoiCd0-screenshot-1.png)
   -
-    id: 138
-    number: 138
-    slug: notify-user-about-missing-timesheet
-    title: 'Notify user about missing timesheet'
+    id: 253
+    number: 253
+    slug: include-count-as-expected-hours-toggle-in-absence-type-setting
+    title: 'Include "Count as expected hours" toggle in absence type setting'
     status: open
     votesCount: 1
     description: |-
-      If the user has a work-contract setting and the last working day has no timesheet/absence/public holiday, show a notification to the user.
+      **What are you trying to do and what is missing or difficult?**
+
+      When creating or editing an absence type from Absences, you should be able to switch on/off the toggle for "Count as expected hours". Best solution would be to remove this setting completely in the Settings and only show it in Absences
+
+      **In what situation does this matter and why?**
+
+      This setting belongs to the other settings for each absence type that you can create. Therefore it should be show in the same place
+
+      **Do you have any examples, screenshots or ideas that would help us understand your request?**
+
+      Screenshot![](fider-image:attachments/ta0jTu6HJl9KSiMl35NzhvQ5ecGwPoqTxi1RYW4lqfpyqUKRf1G88fiB0IpDoHqN-proposal.png)
+  -
+    id: 222
+    number: 222
+    slug: hide-absence-reason-in-the-absence-calendar-regular-user
+    title: 'Hide absence reason in the absence calendar (regular user)'
+    status: open
+    votesCount: 1
+    description: |-
+      Currently, users with the `view_team_absence` permission can see the absences of their team members in the absence calendar, including the absence types (vacation, sickness, etc.).
+
+      We would like regular users to see **who is absent and when, but not the reason for the absence**.
+
+      Ideally:
+      - **Regular users** with `view_team_absence`: see a generic "Absent" label, without type-specific colors, icons or tooltips.
+      - **Teamleads/Admins** with the appropriate permissions: continue to see the actual absence types.
+
+      This would be particularly useful for privacy reasons, especially when displaying sickness-related absences.
+
+      Would it be possible to introduce a separate permission or configuration option for this? Ideally, the absence type would also be filtered server-side rather than just hidden in the UI.
+
+      Thanks!
 
       ---
 
-      [Original GitHub issue #253](https://github.com/kimai/Paid-plugins/issues/253) (Number of comments: 0)
+      [Original GitHub issue #369](https://github.com/kimai/Paid-plugins/issues/369) (Number of comments: 0)
   -
-    id: 136
-    number: 136
-    slug: locking-month-for-multiple-employees-at-once
-    title: 'Locking month for multiple employees at once'
+    id: 164
+    number: 164
+    slug: api-endpoint-to-query-expected-working-hours-actually-worked-hours-over-undertime
+    title: 'API endpoint to query expected working hours + actually worked hours + over-undertime'
     status: open
     votesCount: 1
     description: |-
+      A working hours endpoint would be great.
+
+      I would like to know for a given person the expected working hours, their actually worked working hours and their over- or undertime. Ideally this can happen for a given date or period, so that we can also look at a past quarter (we'd need it for a quarterly report).
+
+      ---
+
+      [Original GitHub issue #358](https://github.com/kimai/Paid-plugins/issues/358) (Number of comments: 5)
+  -
+    id: 142
+    number: 142
+    slug: working-contract-permission-to-see-time-off
+    title: 'Working Contract: permission to see time-off'
+    status: open
+    votesCount: 1
+    description: |-
+      ### Describe the feature request
+
+      - It would be very helpful, if a permission would exists, that defines, if a role is allowed to see "time off" or not
+        - `view_other_timeoff` or similar
+        - maybe also, if timeoff is allowed to be requested by others (but this could be a different issue, I guess)
+
       ### Describe the problem
 
-      When closing month, I have to go through each employee and close the month separately. It can be time-consuming, when there are many employees. 
+      Current status for time off is, that everybody is able to see the extra hours/time off for colleagues, if the permission exists to view other absences. We would like to be able to differentiate between holiday and time off. The holidays where signed via "contract" by everybody, that these are shown to all, but for time off we can not arrange that.
 
       ### Describe the solution you'd like
 
-      It would be great to close the month for all employes assigned to the project at once. It could be available e.g. in project details view. 
+      It would be very helpful, if a permission would exist, that defines, if a role is allowed to see "time off" for others or not, similar to the current existing permission for all absences.
 
       ### Describe alternatives you've considered
 
-      Alternatively, there could be another view, similar to "Working times" but for all employes, with ability to filter them by project. 
+      Alternatively, we will currently consider, to hide that widget for all the others in the team, except the personal overview, via plugin "custom content" (but this is only a workaround and more or less a client "vulnerability" in that case)
 
-      ### Screenshots
-
-      _No response_
+      ### 
 
       ---
 
-      [Original GitHub issue #243](https://github.com/kimai/Paid-plugins/issues/243) (Number of comments: 8)
-  -
-    id: 118
-    number: 118
-    slug: show-per-day-working-hour-stats-on-dashboard
-    title: 'Show per day working-hour stats on dashboard'
-    status: open
-    votesCount: 1
-    description: |-
-      Extend bar chart on dashboard with time statistics
-
-      ---
-
-      [Original GitHub issue #173](https://github.com/kimai/Paid-plugins/issues/173) (Number of comments: 0)
-  -
-    id: 112
-    number: 112
-    slug: status-page-to-showe-active-users-and-their-task
-    title: 'Status page to showe active users and their task'
-    status: open
-    votesCount: 1
-    description: |-
-      Similar to the screen from the kiosk plugin where it can be seen if someone is punched in or not I would like to have a widget that shows the users that have an active time sheet and the task of that time sheet. Maybe there already is something like it and I haven't found it.
-
-      I guess this can be seen for roles that have the view_other_timesheet permission but this is something that not all users should have at least in my case.
-
-      The idea behind it is to allow all users to know if colleagues are currently working and for example therefore should be reachable by phone. This would prevent phone calls that begin with: "Do you have a day off ore are you working from home?" as well as would give a hint if someone is in his lunch break.
-
-      Knowing the task would give you a hint on if it might be a better idea to not disturb the other person at the moment. DSGVO vise it might be good to have the visibility of the active task configurable or limit the whole visibility to people in the same team.
-
-      I would love to see such a feature with the working contract plugin but I think it might also be interesting for the base KIMAI.
-
-      ---
-
-      [Original GitHub issue #146](https://github.com/kimai/Paid-plugins/issues/146) (Number of comments: 2)
+      [Original GitHub issue #264](https://github.com/kimai/Paid-plugins/issues/264) (Number of comments: 0)
