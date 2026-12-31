@@ -111,5 +111,10 @@ The following restrictions are in place for accessing another user's data:
 - can only be seen by users who own the `view_other_timesheet`
 - users that own the `view_expense` permission but NOT `view_other_timesheet` will only see own expenses
 - the visible data for non-admin users (permission `view_all_data`) is limited by team assignments
+- if the owner of an expense is in a team, only the teamleads of that team and users who own the `view_all_data` permission can open, edit, duplicate or delete it
+
+Exported expenses are locked, for example after you saved an invoice:
+- only users who own the `edit_exported_expense` permission can edit, duplicate or delete them
+- this applies to the web interface and the API
 
 {% include documentation/permissions.md id="expenses" howto=true all_roles=true %}
