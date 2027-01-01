@@ -5,8 +5,9 @@ The data is calculated every time the report is opened, so a saved "This month" 
 
 ## Features
 
-- **Filters**: period (today, this/last week, month, quarter, year, last 7/30 days or fixed dates), customers, projects, activities, users, teams, tags, billable and exported
+- **Filters**: period (today, this/last week, month, quarter, year, last 7/30 days or fixed dates), customers, projects, activities, users, teams, tags, billable, exported and the custom fields of time entries
 - **Grouping**: up to four nested levels in any order - customer, project, activity, user, tag, day, week, month, year, billable, exported
+- **Sorting**: groups by name or date, duration or revenue, ascending or descending
 - **Display**: duration, optionally revenue, internal costs and profit, the individual time entries with descriptions, rounding per entry and a bar or pie chart
 - **Stepping**: arrows move the report one period back or forth (month by month for a monthly report) without changing the saved report
 - **Exports**: XLSX, CSV and PDF, always for the period that is shown

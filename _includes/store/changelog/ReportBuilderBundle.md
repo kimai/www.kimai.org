@@ -1,3 +1,10 @@
+## 1.2.0
+
+Compatible with Kimai 2.78.0 and newer.
+
+- Sort the groups by name or date, duration or revenue, ascending or descending. The sorting applies to every grouping level, the chart and the exports.
+- Filter by custom fields of time entries: yes-no fields with "All / Yes / No", other fields by a text they contain
+
 ## 1.0.1
 
 Compatible with Kimai 2.78.0 and newer.
