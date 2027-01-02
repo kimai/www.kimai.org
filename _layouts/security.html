@@ -105,10 +105,14 @@ layout: page
 </ul>
 {% endif %}
 
-{% if page.ghsa_id != nil and page.cve_id != "pending" %}
-<p>
-    First reported in GitHub advisory: <a href="https://github.com/kimai/kimai/security/advisories/{{ page.ghsa_id }}" target="_blank">{{ page.ghsa_id }}</a>
-</p>
+{% if page.ghsa_id != nil %}
+    <p>
+    {% if page.cve_id == "pending" %}
+        CVE requested at <a href="https://github.com/kimai/kimai/security/advisories/{{ page.ghsa_id }}" target="_blank" rel="nofollow">GitHub</a> <i>(not yet published, link doesn't work)</i>
+    {% else %}
+        First reported in GitHub advisory: <a href="https://github.com/kimai/kimai/security/advisories/{{ page.ghsa_id }}" target="_blank" rel="nofollow">{{ page.ghsa_id }}</a>
+    {% endif %}
+    </p>
 {% endif %}
 
         </div>
