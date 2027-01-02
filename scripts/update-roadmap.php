@@ -21,7 +21,7 @@ $token = getenv('FIDER_API_TOKEN');
 if ($token === false || trim($token) === '') {
     fwrite(STDERR, 'Error: Missing Fider API token. Please set the environment variable FIDER_API_TOKEN, e.g.' . PHP_EOL);
     fwrite(STDERR, '       FIDER_API_TOKEN=your-token php scripts/update-roadmap.php' . PHP_EOL);
-    fwrite(STDERR, '       You can create an API key in Fider at ' . FIDER_URL . '/settings/api' . PHP_EOL);
+    fwrite(STDERR, '       You can create an API key in Fider at ' . FIDER_URL . '/settings' . PHP_EOL);
     exit(1);
 }
 $token = trim($token);

@@ -1,3 +1,25 @@
+**Version 2.31.0**
+
+Compatibility: requires minimum Kimai 2.72.0
+
+- API: internal custom-fields cannot be changed and unknown custom-fields return a 404
+- Creating an expense from a timesheet, project or activity requires access to it
+- Unify permission checks, so API behaves like the Web UI
+- Add `export_expense` permission check for the XLSX export
+
+**Version 2.30.0**
+
+Compatibility: requires minimum Kimai 2.72.0
+
+- Fix API error 500 when an expense is submitted with empty date, project, category or amount
+- Drop PHP 8.2 support in CI
+
+**Version 2.29.0**
+
+Compatibility: requires minimum Kimai 2.72.0
+
+- Fix PDF export of expenses with Kimai 2.77 and newer
+
 **Version 2.28.0**
 
 Compatibility: requires minimum Kimai 2.72.0

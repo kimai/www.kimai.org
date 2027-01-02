@@ -1,3 +1,12 @@
+**Version 2.6.0**
+
+Compatibility: requires minimum Kimai 2.5.0
+
+- Users can only change the contents (CSS, Javascript, alert, news) for which they have the permission
+- Drop PHP 8.2 support in CI
+- Added tests and run them in CI
+- Added functional tests for all controller routes
+
 **Version 2.5.0**
 
 Compatibility: requires minimum Kimai 2.5.0

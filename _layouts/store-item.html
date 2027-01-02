@@ -248,6 +248,7 @@ shopping: article
                                 <a class="btn btn-success btn-lg w-100 btn-buy" href="{{ buyLink }}" target="_blank"><i class="{{ buyBtnIcon }} fs-4 me-2"></i> {{ buyTitle }}</a>
                             </div>
 
+                            {% comment %}
                             {% if isFree == false %}
                             <div class="row align-items-center mb-3 text-muted fs-sm">
                                 <div class="col-auto">
@@ -262,6 +263,7 @@ shopping: article
                                 </div>
                             </div>
                             {% endif %}
+                            {% endcomment %}
 
                             {% if is_ppp %}
                             <div class="row align-items-center text-muted fs-sm">

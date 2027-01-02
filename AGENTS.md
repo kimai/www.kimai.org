@@ -48,7 +48,7 @@ Most collections map to a specific content type and often use locale subdirector
 - `collections/_landingpage` - campaign and audience-specific landing pages such as discount-code, and community offers
 - `collections/_pages` - the main site pages for each locale, including homepage, pricing, support, legal pages, and section index pages
 - `collections/_posts` - blog posts published under localized blog routes; currently organized primarily in English and German
-- `collections/_security/` - security advisory pages published under `/security/`; these are linked from the bughunter documentation page
+- `collections/_security/` - security advisory pages published under `/security/`; these are listed on the "Security advisories" documentation page (`collections/_documentation/developer/security.md`)
 - `collections/_store` - marketplace entries for plugins, bundles, integrations, apps, and other Kimai ecosystem add-ons; heavily translated across locales
 - `collections/_stories` - customer stories and case studies with company background, quotes, results, and product usage details
 
@@ -97,10 +97,20 @@ Committed scripts in `scripts/` should be considered part of the supported workf
 
 - Before replacing script-based behavior with manual edits, check whether an existing script already owns that workflow.
 
-### Generate Security advisories
+### Publish security advisories
 
-- Run `./scripts/security-advisory.sh GHSA-xxxx-yyyy-zzzz`: this creates a new `.md` file in `collections/_security/`, e.g. `collections/_security/2026-05-05-ghsa-xxxx-yyyy-zzzz.md`
-- Run the skill `/kimai-security-advisory` with the GHSA ID as input, e.g. `/kimai-security-advisory GHSA-xxxx-yyyy-zzzz`
+One skill writes the advisory for the website and for GitHub. Every advisory consists of an introduction, a bullet list with details and the `## Solution`. Description and Solution are identical in both places, only the link to the website is added on GitHub.
+
+1. Verify the report and develop the fix, both not public
+2. Run `./scripts/security-advisory.sh GHSA-xxxx-yyyy-zzzz`: this creates a new `.md` file in `collections/_security/`, e.g. `collections/_security/2026-05-05-ghsa-xxxx-yyyy-zzzz.md`. It reads the report from the description on GitHub, so it has to run before that text is replaced
+3. Run the skill `/kimai-security-advisory` with the GHSA ID or the filename as input, e.g. `/kimai-security-advisory GHSA-xxxx-yyyy-zzzz`: it writes the website page and prints text and form values for GitHub, nothing is changed on GitHub
+4. Replace the report in the GitHub draft with the printed text
+5. Request the CVE ID from GitHub, or reserve it as own CNA, and add it to the file and the GitHub advisory
+6. Publish the release
+7. At least two weeks later, publish the website page and the GitHub advisory at the same time
+8. As own CNA: publish the CVE Record within 24 hours, with the page on kimai.org as reference
+
+Never commit a file in `collections/_security/` before its advisory is finished: until then it contains the raw report with its proof of concept.
 
 ### Publish success stories
 

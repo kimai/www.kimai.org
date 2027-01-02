@@ -32,8 +32,8 @@ First, we will have a look at the available user roles and how their permission 
 
 - `System-Admin` - can see and manage all content and use all administrative functions.
 - `Administrator` - can see and manage all content, but access to system specific settings and contents (like users) are limited. 
-- `Teamlead` - can see all un-privileged contents and all contents assigned to his teams. Team specific contents can be managed for all teams where this user is the `Teamlead`. 
-- `User` - can see all un-privileged contents and all contents assigned to his teams.
+- `Teamlead` - can see all contents that are not restricted by a team and all contents assigned to their teams. This includes [timesheets of regular users without a team](#timesheets-of-users-without-a-team). Team specific contents can be managed for all teams where this user is the `Teamlead`. 
+- `User` - can see all contents that are not restricted by a team and all contents assigned to their teams. Timesheets of other users are not included.
 
 Next step is to understand the difference between the user role `Teamlead` and the `teamlead` of a user team:
 
@@ -44,6 +44,28 @@ Contents:
 
 - `Customers` - access can be limited by assigning one or more teams. Customers without any team assignment can be seen by every user. Projects for this customer will be limited as well, if a team is assigned 
 - `Projects` - access can be limited by assigning at least one team. Projects without any team assignment can be seen by every user, which has access to the related customer
+- `Timesheets` - access to the timesheets of other users is limited by the teams of the timesheet owner and by the teams of the customer, project and activity
+
+### Timesheets of users without a team
+
+You can use Kimai without any team. If a regular user is not a member of any team, their timesheets are not restricted: 
+everyone with the matching permission for timesheets of other users (e.g. `view_other_timesheet`, `edit_other_timesheet` or `delete_other_timesheet`) can access these records. 
+By default, these are the roles `Teamlead`, `Administrator` and `System-Admin`. This is intended.
+
+The timesheets of privileged users are protected, even if they are not a member of any team. 
+This applies to users with the role `Teamlead`, `Administrator` or `System-Admin` and to system accounts. 
+Their timesheets can only be accessed by the owner and by users who can see all data (by default `Administrator` and `System-Admin`).
+
+Good to know:
+
+- Timesheets of users without a team do not show up in the timesheet listing of a `Teamlead`, but the ones of regular users can be opened directly and via the API
+- Users with a custom role are treated like regular users, unless they also have one of the privileged roles
+- If the customer, project or activity is assigned to a team, the `Teamlead` must be a member of that team as well
+- If the owner is a member of a team, the team leads of that team can access their timesheets, no matter which role the owner has
+
+{% alert info %}
+Do you want to protect the timesheets of a regular user? Add them to a team: then only the team leads of that team, and users who can see all data, have access to their timesheets.
+{% endalert %}
 
 ## Create a team
 

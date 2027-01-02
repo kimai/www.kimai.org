@@ -428,25 +428,90 @@ Use this debug template to find out which variables are available:
 </head>
 <body>
 <div class="wrapper">
-    <h3>The following list of variables is available for this invoice:</h3>
-    <p>Please note, that the available variables will change depending on your search. E.g. the {{ '{{ project }}' }} variables are only available if you selected a project in your search filter.</p>
-    <table class="items">
-        <tr>
-            <th>Variable</th>
-            <th>Value</th>
-        </tr>
-        {% for name, value in invoice %}
-            <tr class="{{ cycle(['odd', 'even'], loop.index0) }}">
-                <td>{{ "{{ invoice['" ~ name ~ "'] }}" }}</td>
-                <td>{{ invoice[name] }}</td>
+    {% set sections = {
+        'invoice' : 'Invoice details',
+        'template' : 'Details of the selected invoice template',
+        'issuer' : 'Invoice isser (your own company)',
+        'customer' : 'Invoice recipient (Customer)',
+        'project' : 'Project',
+        'activity' : 'Activity',
+        'user' : 'Current user',
+        'query' : 'Search information',
+    } %}
+    <h1>List of variables for this invoice</h1>
+
+    <p>Please note, that the available variables will change depending on your search. E.g. the <code>{{ '{{ project }}' }}</code> variables are only available if you selected a project in your search filter.</p>
+
+    {% for section, title in sections %}
+        <h2>{{ title }}</h2>
+
+        <table class="items">
+            <tr>
+                <th style="width: 30%">Variable</th>
+                <th>Value</th>
             </tr>
-        {% endfor %}
-    </table>
-    <h3>The following list is available for all timesheet entries, which can be rendered like this:</h3>
+            {% for name, value in invoice|filter((a,b) => b starts with section) %}
+                {% set class = cycle(['odd', 'even'], loop.index0) %}
+                <tr class="{{ class }}">
+                    <td><code>{{ "{{ invoice['" ~ name ~ "'] }}" }}</code></td>
+                    <td>
+                        {% if invoice[name] is iterable %}
+                            <pre>
+{{ '{%' }} for tax_row in invoice['{{ name }}'] {{ '%}' }}
+&lt;ul&gt;
+{{ '{%' }} for name, value in tax_row {{ '%}' }}
+&lt;li&gt;{{ '{{ name }}' }}: {{ '{{ value }}' }}&lt;/li&gt;
+{{ '{%' }} endfor {{ '%}' }}
+&lt;/ul&gt;
+{{ '{%' }} endfor {{ '%}' }}
+</pre>
+                        {% else %}
+                            {% if invoice[name] is same as (false) %}
+                                <code>false</code>
+                            {% else %}
+                                {{ invoice[name] }}
+                            {% endif %}
+                        {% endif %}
+                    </td>
+                </tr>
+                {% if invoice[name] is iterable %}
+                    {% for name2, value2 in invoice[name] %}
+                        <tr class="{{ class }}">
+                            <td>{{ "{{ invoice['" ~ name ~ "'][" ~ name2 ~ "] }}" }}</td>
+                            <td>
+                                {% if value2 is iterable %}
+                                    <ul>
+                                    {% for t_name, t_value in value2 %}
+                                        <li>
+                                            {{ t_name }}:
+                                            {% if t_value is same as (false) %}
+                                                <code>false</code>
+                                            {% else %}
+                                                {{ t_value }}
+                                            {% endif %}
+                                        </li>
+                                    {% endfor %}
+                                    </ul>
+                                {% else %}
+                                    {{ value2 }}
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% endif %}
+            {% endfor %}
+        </table>
+
+    {% endfor %}
+
+    <h2>Invoice items</h2>
+
+    <p>The following list is available for all invoice items (timesheets). They can be rendered like this:</p>
+
     <pre>
-    {{ '{%' }} for entry in entries {{ '%}' }}
+    {{ '{%' }} for line in entries {{ '%}' }}
     &lt;ul&gt;
-        {{ '{%' }} for name, value in entry {{ '%}' }}
+        {{ '{%' }} for name, value in line {{ '%}' }}
             &lt;li&gt;{{ '{{ name }}' }}: {{ '{{ value }}' }}&lt;/li&gt;
         {{ '{%' }} endfor {{ '%}' }}
     &lt;/ul&gt;
@@ -455,14 +520,24 @@ Use this debug template to find out which variables are available:
     <p>The table below contains only the first timesheet record:</p>
     <table class="items">
         <tr>
-            <th>Variable</th>
+            <th style="width: 30%">Variable</th>
             <th>Value</th>
         </tr>
         {% for entry in entries|slice(1) %}
             {% for name, value in entry %}
                 <tr class="{{ cycle(['odd', 'even'], loop.index0) }}">
-                    <td>{{ "{{ entry['" ~ name ~ "'] }}" }}</td>
-                    <td>{{ value }}</td>
+                    <td><code>{{ "{{ line['" ~ name ~ "'] }}" }}</code></td>
+                    <td>
+                        {% if value is iterable %}
+                            <ul>
+                                {% for x, y in value %}
+                                    <li>{{ x }}: {{ y is iterable ? y|json_encode : y }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            {{ value }}
+                        {% endif %}
+                    </td>
                 </tr>
             {% endfor %}
         {% endfor %}

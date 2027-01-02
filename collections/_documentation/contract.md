@@ -2,6 +2,7 @@
 title: Working times
 description: Contract management and working times
 related:
+- contract-team
 - absence
 - public-holiday
 plugin: controlling

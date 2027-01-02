@@ -23,7 +23,7 @@ Now you have two accounts on two different websites:
 
 **Kimai** – it has the custom domain you chose like `https://company.kimai.cloud` in our example and every new user you add in Kimai to track time can log in with username and password by opening this page.
 
-**My Kimai Cloud** – it has a fixed domain [https://www.kimai.cloud/my-cloud/](https://www.kimai.cloud/my-cloud/) and only the person who registered the Cloud can log in with email and password (or Google/GitHub).
+**My Kimai Cloud** – it has a fixed domain [https://www.kimai.cloud/]({{ site.cloud.my_cloud }}) and only the person who registered the Cloud can log in with email and password (or Google/GitHub).
 
 You can access Cloud from Kimai Time-Tracker interface by going to "System" -&gt; "Kimai-Cloud" and clicking on the license field:
 
@@ -31,7 +31,7 @@ You can access Cloud from Kimai Time-Tracker interface by going to "System" -&gt
 
 ### Cloud management
 
-To manage your Cloud, subscription, number of licenses etc, you need to log in to My Kimai Cloud ([https://www.kimai.cloud/my-cloud/)](https://www.kimai.cloud/my-cloud/))
+To manage your Cloud, subscription, number of licenses etc, you need to log in to [My Kimai Cloud]({{ site.cloud.my_cloud }}))
 
 ### Common problems
 
@@ -45,7 +45,7 @@ You registered for the first time by providing email and choosing password. Your
 
 Next, you confirmed email and named your Cloud – now a window to create a new user password for Kimai popped up. You entered new password and saved it in your password manager.
 
-Now you try to log in to [https://www.kimai.cloud/my-cloud/](https://www.kimai.cloud/my-cloud/) and let the password manager fill in the password. But you get "invalid credentials".
+Now you try to log in to [My Cloud]({{ site.cloud.my_cloud }}) and let the password manager fill in the password. But you get "invalid credentials".
 
 {% include docs-image.html src="/images/documentation/cloud-login/invalid-credentials-cloud.png" title="Invalid credentials" %}
 

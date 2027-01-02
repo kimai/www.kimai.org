@@ -40,17 +40,17 @@ Mit dem Wachstum sind auch die Aufgaben gewachsen: mehr Anfragen, mehr Kunden, m
 
 **Für Kimai Cloud Kunden:** Ab dem 1. Januar 2027 ist die Kimai GmbH Betreiber der Kimai Cloud und euer Vertragspartner. 
 Dies bedeutet, dass die bestehenden Verträge angepasst werden müssen. 
-Die ab diesem Datum geltenden Verträge könnt ihr unter diesen Links als Vorschau einsehen: 
+Die ab diesem Datum geltenden Verträge könnt ihr unter diesen Links einsehen: 
 
-- [AGB]({% link _pages/de/terms-cloud-upcoming.md %})
-- [Datenschutz]({% link _pages/de/privacy-policy-upcoming.md %})
-- [Auftragsverarbeitungsvertrag]({% link _pages/de/terms-gdpr-upcoming.md %})
+- [AGB]({% link _pages/de/terms-cloud.md %})
+- [Datenschutz]({% link _pages/de/privacy-policy.md %})
+- [Auftragsverarbeitungsvertrag]({% link _pages/de/terms-gdpr.md %})
 
 **Für Kimai On Premise:** Ab dem 1. Januar 2027 ist die Kimai GmbH Betreiber der Webseite und Vertragspartner bei Plugin-Käufen.
-Auch hier könnt ihr die anstehenden Änderungen als Vorschau einsehen:
+Auch hier könnt ihr die Änderungen einsehen:
 
-- [Impressum]({% link _pages/de/site-notice-upcoming.md %})
-- [Plugin Lizenz]({% link _pages/de/terms-plugins-upcoming.md %})
+- [Impressum]({% link _pages/de/site-notice.md %})
+- [Plugin Lizenz]({% link _pages/de/terms-plugins.md %})
 
 ### Was bleibt?
 

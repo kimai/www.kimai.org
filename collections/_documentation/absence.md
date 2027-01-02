@@ -3,6 +3,7 @@ title: Absence
 description: Managing absences
 related:
 - contract
+- contract-team
 - public-holiday
 plugin: controlling
 cloud: pro

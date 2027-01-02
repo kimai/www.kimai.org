@@ -1,3 +1,14 @@
+**Version 2.16.0**
+
+Compatibility: requires minimum Kimai 2.72.0
+
+- Added stricter validations for custom-field type values
+- Editing a custom-field requires full authentication
+- API: choices of dependent dropdowns respect the permission of the custom-field
+- Creating a custom-field for an unknown type returns a 404 instead of an error 500
+- Drop PHP 8.2 support in CI
+- Added functional tests for all controller and API routes and run them in CI
+
 **Version 2.15.0**
 
 Compatibility: requires minimum Kimai 2.69.0

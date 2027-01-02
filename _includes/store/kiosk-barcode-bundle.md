@@ -65,3 +65,7 @@ I tried the linked products and even though all scanner are rather cheap, they w
 - [Barcode scanner](https://amzn.to/2Q9KWAy) classic hand-held version
 
 Above are affiliate links for Amazon (Germany) where I bought them myself. 
+
+## Roadmap
+
+{% include roadmap-items.html roadmap_category="kiosk" %}

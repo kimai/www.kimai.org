@@ -1,3 +1,11 @@
+**Version 2.16.0**
+
+Compatibility: requires minimum Kimai 2.34.0
+
+- Log entries of timesheets now respect the difference between `audit_own_timesheet` and `audit_other_timesheet`
+- Drop PHP 8.2 support in CI
+- Added functional tests for all controller routes and run them in CI
+
 **Version 2.15.1**
 
 Compatibility: requires minimum Kimai 2.34.0

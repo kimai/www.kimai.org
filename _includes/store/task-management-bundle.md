@@ -105,3 +105,7 @@ Or tasks can be shared, so every team member can start them.
 For integrations, tasks can also be managed through the API.
 
 {% endif %}
+
+## Roadmap
+
+{% include roadmap-items.html roadmap_category="tasks-and-boards" %}

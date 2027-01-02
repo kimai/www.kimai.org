@@ -7,27 +7,28 @@
 The European Commission provides a platform for online dispute resolution (OS):
 [https://ec.europa.eu/consumers/odr](https://ec.europa.eu/consumers/odr).
 
-I do not take part in online dispute resolutions at consumer arbitration boards.
+Our services are intended exclusively for B2B customers. 
+We do not participate in online dispute resolutions at consumer arbitration boards.
 
 **Liability for Contents**
 
-As service providers, I am liable for own contents of these websites. However, service providers are not obligated
+As service providers, we are liable for our own contents of these websites. However, service providers are not obligated
 to permanently monitor submitted or stored information or to search for evidences that indicate illegal activities.
 
 Legal obligations to removing information or to blocking the use
 of information remain unchallenged. In this case, liability is only possible at the time of knowledge about a
-specific violation of law. Illegal contents will be removed immediately at the time I get knowledge of them.
+specific violation of law. Illegal contents will be removed immediately at the time we get knowledge of them.
 
 **Liability for Links**
 
-The webpages includes links to external third party websites. I have no influence on the
-contents of those websites, therefore I cannot guarantee for those contents. Providers or administrators of linked
+The webpages includes links to external third party websites. We have no influence on the
+contents of those websites, therefore we cannot guarantee for those contents. Providers or administrators of linked
 websites are always responsible for their own contents.
 
 The linked websites had been checked for possible
 violations of law at the time of the establishment of the link. Illegal contents were not detected at the time of
 the linking. A permanent monitoring of the contents of linked websites cannot be imposed without reasonable
-indications that there has been a violation of law. Illegal links will be removed immediately at the time I get
+indications that there has been a violation of law. Illegal links will be removed immediately at the time we get
 knowledge of them.
 
 **Copyright**
@@ -44,6 +45,7 @@ However, if you notice any violations of copyright law, please inform us. Such c
 
 **Changelog**
 
+- **01 Jan 2027**: Change of Ownership from `Kevin Papst` to `Kimai GmbH`
 - **28 Okt 2024**: Moving the content from `www.kimai.cloud` to `www.kimai.org` without changing the content
 - **21 Sep 2023**: Change address `Kevin Papst, Engerthstraße 171/13, 1020 Wien, Österreich` to `Kevin Papst, Schweidlgasse 46/1/13, 1020 Wien, Österreich`
 - **26 Mar 2021**: Clarification that Austrian law applies (references to German paragraphs removed)
