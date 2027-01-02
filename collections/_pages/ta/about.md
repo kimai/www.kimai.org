@@ -5,4 +5,3 @@ hero: none
 ---
 
 {% include pages/about.md %}
- 
