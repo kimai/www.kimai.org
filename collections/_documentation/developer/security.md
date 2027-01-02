@@ -10,5 +10,5 @@ To report a vulnerability or learn how we handle reports, read our [Security pol
 
 {% assign advisories = site.security | reverse -%}
 {% for advisory in advisories -%}
-- {{ advisory.date | date: "%Y-%m-%d" }}: {% if advisory.severity == 'high' %}⚠️{% elsif advisory.severity == 'critical' %}🚨{% endif %}  [{{ advisory.title }}]({{ advisory.url }})
+- {{ advisory.date | date: "%Y-%m-%d" }}: [{{ advisory.title }}]({{ advisory.url }})
 {% endfor %}
